@@ -1,0 +1,12 @@
+[17:08:46.8958] [INFO] Loaded monitor commands from: /home/agent/linux-tc/renode/scripts/monitor.py
+[17:08:46.9703] [INFO] Including script(s): /home/agent/pqc-linux/build/renode/cm0p-32k_kem_32k/run.resc
+[17:08:46.9791] [INFO] System bus created.
+[17:08:47.2059] [WARNING] Translation cache size 536870912 is larger than maximum allowed 134217728. It will be clamped to maximum
+[17:08:47.5731] [INFO] sysbus: Loading block of 16212 bytes length at 0x0.
+[17:08:47.5776] [INFO] sysbus: Loading block of 3296 bytes length at 0x3F54.
+[17:08:47.6218] [INFO] cpu: Guessing VectorTableOffset value to be 0x0.
+[17:08:47.6270] [INFO] cpu: Setting initial values: PC = 0x2DCD, SP = 0x20008000.
+[17:08:47.6282] [INFO] pqc: Machine started.
+[17:08:47.6552] [INFO] Pseudorandom Number Generator was created with seed: 1782729610
+[17:08:57.1309] [INFO] pqc: Machine paused.
+[17:08:57.1458] [INFO] pqc: Disposed.

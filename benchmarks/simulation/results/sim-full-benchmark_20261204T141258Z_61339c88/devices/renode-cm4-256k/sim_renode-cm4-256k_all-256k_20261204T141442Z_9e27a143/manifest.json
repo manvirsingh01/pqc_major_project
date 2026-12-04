@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "run_id": "9e27a143",
+  "environment": "simulation",
+  "board": "renode-cm4-256k",
+  "profile": "all-256k",
+  "role": "all",
+  "stages": [
+    "A",
+    "D"
+  ],
+  "created_utc": "2026-12-04T14:14:42+00:00",
+  "status": "complete",
+  "outcome": "ok",
+  "platform": {
+    "arch": "cortex-m",
+    "cpu": "cortex-m4",
+    "cflags": [
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-mfloat-abi=soft"
+    ],
+    "mhz": 64,
+    "flash_kib": 1024,
+    "ram_kib": 256,
+    "like": "nRF52840 DK (M4F, 256 KiB / 1 MiB)",
+    "fabricated": true
+  },
+  "simulator": {
+    "name": "renode",
+    "version": "Renode v1.17.1",
+    "command": "/home/agent/pqc-linux/.toolchains/renode/renode --disable-gui --plain -P -1 /home/agent/pqc-linux/build/renode/cm4-256k_all_256k/run.resc",
+    "performance_in_mips": 64
+  },
+  "simulation_caveat": "Renode is an instruction-set simulator: cycles = executed instructions at IPC=1, t_ns = cycles / declared clock (simulated time). Not physical timing; the platform is fabricated (core + memory sizes only)",
+  "emulation_host": {
+    "os": "Linux-7.0.14-sailor.8-arm64-16k-aarch64-with-glibc2.41",
+    "machine": "aarch64"
+  },
+  "firmware": {
+    "compiler": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+    "flags": [
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-mfloat-abi=soft",
+      "-O2",
+      "-std=gnu11",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wno-unused-function",
+      "-DMLK_CONFIG_PARAMETER_SET=512",
+      "-DMLK_CONFIG_NAMESPACE_PREFIX=mlkem",
+      "-DMLK_CONFIG_INTERNAL_API_QUALIFIER=static",
+      "-DMLD_CONFIG_PARAMETER_SET=44",
+      "-DMLD_CONFIG_NAMESPACE_PREFIX=mldsa",
+      "-DMLD_CONFIG_INTERNAL_API_QUALIFIER=static",
+      "-DPQC_ROLE_ALL",
+      "-DPQC_ROLE=\"all\"",
+      "-DPQC_PROFILE=\"cm4-256k\"",
+      "-DPQC_CPU_MHZ=64",
+      "-DWARMUPS=10",
+      "-DITERATIONS=100"
+    ],
+    "command": "/usr/bin/arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -O2 -std=gnu11 -ffunction-sections -fdata-sections -Wall -Wno-unused-function -DMLK_CONFIG_PARAMETER_SET=512 -DMLK_CONFIG_NAMESPACE_PREFIX=mlkem -DMLK_CONFIG_INTERNAL_API_QUALIFIER=static -DMLD_CONFIG_PARAMETER_SET=44 -DMLD_CONFIG_NAMESPACE_PREFIX=mldsa -DMLD_CONFIG_INTERNAL_API_QUALIFIER=static -DPQC_ROLE_ALL '-DPQC_ROLE=\"all\"' '-DPQC_PROFILE=\"cm4-256k\"' -DPQC_CPU_MHZ=64 -DWARMUPS=10 -DITERATIONS=100 -I/home/agent/pqc-linux/shared -I/home/agent/pqc-linux/third_party/mlkem-native/mlkem -I/home/agent/pqc-linux/third_party/mldsa-native/mldsa -I/home/agent/pqc-linux/third_party/micro-ecc -I/home/agent/pqc-linux/firmware/main -nostartfiles --specs=nosys.specs -T/home/agent/pqc-linux/build/renode/cm4-256k_all_256k/link.ld -Wl,--gc-sections -Wl,-Map=/home/agent/pqc-linux/build/renode/cm4-256k_all_256k/fw.map -o /home/agent/pqc-linux/build/renode/cm4-256k_all_256k/fw.elf /home/agent/pqc-linux/third_party/mlkem-native/mlkem/mlkem_native.c /home/agent/pqc-linux/third_party/mldsa-native/mldsa/mldsa_native.c /home/agent/pqc-linux/third_party/micro-ecc/uECC.c /home/agent/pqc-linux/shared/crypto_adapter.c /home/agent/pqc-linux/shared/bench.c /home/agent/pqc-linux/shared/firmware_verify.c /home/agent/pqc-linux/shared/sha256_portable.c /home/agent/pqc-linux/sim/renode/startup.c /home/agent/pqc-linux/sim/renode/main_renode.c /home/agent/pqc-linux/sim/renode/random_renode.c /home/agent/pqc-linux/sim/renode/mini_printf.c",
+    "linked": true,
+    "link_errors": [],
+    "elf": "/home/agent/pqc-linux/build/renode/cm4-256k_all_256k/fw.elf",
+    "elf_sha256": "7885698959ebaa37e444407cd4acd269443627fc72ff03419f3bf586aad783aa",
+    "sections": {
+      "text": 51640,
+      "data": 0,
+      "bss": 9912,
+      "flash_bytes": 51640,
+      "static_ram_bytes": 9912
+    }
+  },
+  "memory": {
+    "ram_bytes": 262144,
+    "flash_bytes": 1048576,
+    "static_ram_bytes": 9912,
+    "peak_stack_bytes": 51392,
+    "peak_ram_bytes": 61304,
+    "heap_requested_bytes": 0,
+    "stack_hwm_definition": "bytes below the top of RAM ever written during an op (includes start-up, main and harness frames)"
+  },
+  "error": null,
+  "records": 1320,
+  "warmup_records": 120,
+  "host_wall_seconds": 102.8,
+  "rng_caveat": "STM32 RNG peripheral model driven by Renode's PRNG; not entropy",
+  "not_measured": {
+    "energy_uj": "no power model; see scripts/estimate_energy.py for labelled estimates"
+  }
+}

@@ -1,0 +1,79 @@
+Executing action: all (aliases: build)
+Running ninja in directory /home/agent/pqc-linux/build/firmware-net
+Executing "ninja all"...
+[1/4] cd /home/agent/pqc-linux/build/firmware-net/esp-idf/esptool_py && /home/agent/pqc-linux/.toolchains/espressif/python_env/idf5.5_py3.12_env/bin/python /Users/manvirsingh/Developer/pqc/.toolchains/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/agent/pqc-linux/build/firmware-net/partition_table/partition-table.bin /home/agent/pqc-linux/build/firmware-net/pqc_iot_selftest.bin
+pqc_iot_selftest.bin binary size 0x691f0 bytes. Smallest app partition is 0x177000 bytes. 0x10de10 bytes (72%) free.
+[2/4] Performing build step for 'bootloader'
+[1/1] cd /home/agent/pqc-linux/build/firmware-net/bootloader/esp-idf/esptool_py && /home/agent/pqc-linux/.toolchains/espressif/python_env/idf5.5_py3.12_env/bin/python /Users/manvirsingh/Developer/pqc/.toolchains/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /home/agent/pqc-linux/build/firmware-net/bootloader/bootloader.bin
+Bootloader binary size 0x6680 bytes. 0x980 bytes (8%) free.
+[3/4] No install step for 'bootloader'
+[4/4] Completed 'bootloader'
+
+Project build complete. To flash, run:
+ idf.py flash
+or
+ idf.py -p PORT flash
+or
+ python -m esptool --chip esp32 -b 460800 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_size 4MB --flash_freq 40m 0x1000 build/firmware-net/bootloader/bootloader.bin 0x8000 build/firmware-net/partition_table/partition-table.bin 0x10000 build/firmware-net/pqc_iot_selftest.bin
+or from the "/home/agent/pqc-linux/build/firmware-net" directory
+ python -m esptool --chip esp32 -b 460800 --before default_reset --after hard_reset write_flash "@flash_args"
+booting pqc_iot_selftest.bin (net) in QEMU emulator version 9.0.0 (esp_develop_9.0.0_20240606) (timeout 7200 s)
+   INFO {"event":"start","stage":"A","platform":"esp32","clock":"esp_timer_us","warmups":10,"iterations":100,"crypto":"mlkem-native v2.1.0 / mldsa-native v2.1.0 / 
+  ... 141 records
+  ... 341 records
+  ... 541 records
+  ... 741 records
+  ... 941 records
+   INFO {"event":"start","stage":"D","platform":"esp32","clock":"esp_timer_us","warmups":10,"iterations":100,"crypto":"mlkem-native v2.1.0 / mldsa-native v2.1.0 / 
+  ... 1139 records
+   INFO {"event":"start","stage":"B","platform":"esp32","clock":"esp_timer_us","warmups":10,"iterations":100,"crypto":"mlkem-native v2.1.0 / mldsa-native v2.1.0 / 
+  ... 1337 records
+  ... 1537 records
+  ... 1737 records
+  ... 1937 records
+  ... 2137 records
+  ... 2337 records
+   INFO {"event":"net_up","ok":true,"esp_err":0,"ip":"10.0.2.15","gateway":"10.0.2.2:8765","link_bringup_us":1160813,"link":"openeth (emulated Ethernet, QEMU only)
+   INFO {"event":"start","stage":"C","platform":"esp32","clock":"esp_timer_us","warmups":10,"iterations":100,"crypto":"mlkem-native v2.1.0 / mldsa-native v2.1.0 / 
+  ... 2526 records
+   INFO {"event":"start","stage":"E","platform":"esp32","clock":"esp_timer_us","warmups":10,"iterations":100,"crypto":"mlkem-native v2.1.0 / mldsa-native v2.1.0 / 
+  ... 2724 records
+  ... 2924 records
+  ... 3124 records
+  ... 3324 records
+  ... 3524 records
+
+run folder: /Users/manvirsingh/Developer/pqc/results/raw/sim_esp32-qemu_net_20261204T172058Z_8bdff6cf
+status=complete_with_failures  records=3555  wall=25s  elf_match=True
+stage alg                  op                            n fail   median_us      p95_us  stack_B
+A     ML-KEM-512           keygen                      100    0       517.5       634.0   9728.0
+A     ML-KEM-512           encaps                      100    0       462.5       518.0  12384.0
+A     ML-KEM-512           decaps                      100    0       451.0       487.0  15872.0
+A     ML-DSA-44            keygen                      100    0      1250.0      1329.0  28448.0
+A     ML-DSA-44            sign                        100    0      2384.0      5645.0  50944.0
+A     ML-DSA-44            verify                      100    0      1097.5      1145.0  30352.0
+A     ECDH-P256            keygen                      100    0      5626.0      5998.0   1104.0
+A     ECDH-P256            shared                      100    0      5531.0      5904.0   1040.0
+A     ECDSA-P256           sign                        100    0      5782.0      6145.0   1120.0
+A     ECDSA-P256           verify                      100    0      6266.5      6698.0   1088.0
+D     ML-DSA-44+SHA-256    fw_verify_valid             100    0      9902.0     10906.0  31760.0
+D     ML-DSA-44+SHA-256    fw_verify_tampered          100    0      9899.0     10946.0  31760.0
+B     ML-KEM-512           keygen                      100    0       537.5       632.0   9728.0
+B     ML-KEM-512           encaps                      100    0       468.0       522.0  12384.0
+B     ML-KEM-512           decaps                      100    0       462.0       509.0  15872.0
+B     ML-DSA-44            keygen                      100    0      1253.0      1362.0  28448.0
+B     ML-DSA-44            sign                        100    0      2531.0      6975.0  50944.0
+B     ML-DSA-44            verify                      100    0      1099.5      1216.0  30352.0
+B     ECDH-P256            keygen                      100    0      5703.0      6125.0   1104.0
+B     ECDH-P256            shared                      100    0      5661.0      6120.0   1040.0
+B     ECDSA-P256           sign                        100    0      5848.0      6108.0   1152.0
+B     ECDSA-P256           verify                      100    0      6433.5      6807.0   1088.0
+B     sensor-1Hz           job_response                  4    1       377.0      1003.0     None
+C     ML-KEM-512+ML-DSA-44 session                     100    0      7488.5      8044.0  31296.0
+E     ML-KEM-512+ML-DSA-44 session                    1000    0      7488.5      8021.0  31296.0
+E     ML-KEM-512+ML-DSA-44 session_interrupt_injected   10    0      2507.5      2779.0  10240.0
+
+environment=simulation (Espressif QEMU): NOT physical ESP32 timing.
+Phase 3 gate: FAIL {'timed_operation_recorded': True, 'valid_image_accepted': True, 'modified_image_rejected': True}
+Stage B sensor: FAIL {'jobs': 5, 'deadline_misses': 1, 'clock_anomalies': 0, 'worst_response_ns': 40215000, 'all_deadlines_met': False}
+Phase 4 (simulated, NOT the hardware gate): FAIL {'stage_c_sessions_all_acked': True, 'stage_e_sessions_recorded': 1000, 'stage_e_injected_interruptions': 10, 'stage_e_recovered_after_each_interruption': True, 'gateway_logged_sessions': 1120, 'gateway_records_queued': 1120, 'gateway_records_queue_full': 0, 'gateway_records_drained': 1120}

@@ -1,0 +1,16 @@
+# "Works reliably within defined limits": the thresholds the analysis uses to
+# decide whether a board can run a use case. Adjust to your application.
+
+# Fraction of iterations (and negative tests) that must succeed.
+min_success_rate = 1.0
+
+# Device compute time per handshake (both device steps together).
+session_max_ms = 1000.0
+
+# SHAKE256 over the configured image plus signature verification.
+fw_verify_max_ms = 2000.0
+
+# Share of usable RAM / flash that crypto may take; the rest belongs to the
+# application (RTOS, radio stack, buffers).
+ram_budget_fraction = 0.75
+flash_budget_fraction = 0.5

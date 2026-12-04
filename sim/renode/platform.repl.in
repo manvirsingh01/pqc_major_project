@@ -1,0 +1,15 @@
+// Generated per profile by scripts/run_renode.py from sim/renode/platform.repl.in.
+// FABRICATED platform: CPU core + memory sizes from sim/renode/profiles.json, a PL011
+// UART and an STM32 RNG model. It is not a model of any real board's peripherals.
+flash: Memory.MappedMemory @ sysbus @FLASH_ORIGIN@
+    size: @FLASH_SIZE@
+
+sram: Memory.MappedMemory @ sysbus @RAM_ORIGIN@
+    size: @RAM_SIZE@
+
+uart: UART.PL011 @ sysbus 0x4000C000
+
+rng: Miscellaneous.STM32_RNG @ sysbus 0x50060800
+    series: STM32Series.F4
+
+@CPU_BLOCK@

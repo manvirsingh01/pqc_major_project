@@ -1,0 +1,7 @@
+line_no,kind,detail
+1,info,"{""counter"": ""SysTick (Renode virtual time, IPC=1 model)"", ""cpu_mhz"": 64, ""event"": ""boot"", ""profile"": ""cm4-256k"", ""ram_bytes"": 262144, ""rng"": ""STM32 RNG peripheral model (Renode PRNG): NOT entropy"", ""role"": ""all"", ""stack_capacity_bytes"": 252232, ""static_ram_bytes"": 9912}"
+2,info,"{""clock"": ""renode_counter_ns"", ""crypto"": ""mlkem-native v2.1.0 / mldsa-native v2.1.0 / micro-ecc v2.1"", ""event"": ""start"", ""failures"": 0, ""iterations"": 100, ""platform"": ""cm4-256k"", ""sha256"": ""portable-c"", ""stage"": ""A"", ""warmups"": 10}"
+1103,info,"{""clock"": ""renode_counter_ns"", ""crypto"": ""mlkem-native v2.1.0 / mldsa-native v2.1.0 / micro-ecc v2.1"", ""event"": ""done"", ""failures"": 0, ""iterations"": 100, ""platform"": ""cm4-256k"", ""sha256"": ""portable-c"", ""stage"": ""A"", ""warmups"": 10}"
+1104,info,"{""clock"": ""renode_counter_ns"", ""crypto"": ""mlkem-native v2.1.0 / mldsa-native v2.1.0 / micro-ecc v2.1"", ""event"": ""start"", ""failures"": 0, ""iterations"": 100, ""platform"": ""cm4-256k"", ""sha256"": ""portable-c"", ""stage"": ""D"", ""warmups"": 10}"
+1325,info,"{""clock"": ""renode_counter_ns"", ""crypto"": ""mlkem-native v2.1.0 / mldsa-native v2.1.0 / micro-ecc v2.1"", ""event"": ""done"", ""failures"": 0, ""iterations"": 100, ""platform"": ""cm4-256k"", ""sha256"": ""portable-c"", ""stage"": ""D"", ""warmups"": 10}"
+1326,info,"{""event"": ""selftest_done"", ""failures"": 0, ""heap_requested_bytes"": 0, ""peak_stack_bytes"": 51336}"

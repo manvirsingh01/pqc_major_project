@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "run_id": "5328dfc8",
+  "environment": "simulation",
+  "board": "esp32-qemu-icount",
+  "profile": "selftest",
+  "clock_model": "icount",
+  "stages": [
+    "A",
+    "B",
+    "D"
+  ],
+  "created_utc": "2026-12-04T17:08:58+00:00",
+  "status": "complete",
+  "simulator": {
+    "name": "espressif qemu-system-xtensa",
+    "version": "QEMU emulator version 9.0.0 (esp_develop_9.0.0_20240606)",
+    "machine": "esp32 -m 4M",
+    "command": "/home/agent/pqc-linux/.toolchains/espressif/tools/qemu-xtensa/esp_develop_9.0.0_20240606/qemu/bin/qemu-system-xtensa -M esp32 -m 4M -drive file=/home/agent/pqc-linux/build/firmware/qemu_flash.bin,if=mtd,format=raw -drive file=/home/agent/pqc-linux/build/firmware/qemu_efuse.bin,if=none,format=raw,id=efuse -global driver=nvram.esp32.efuse,property=drive,value=efuse -global driver=timer.esp32.timg,property=wdt_disable,value=true -nic none -nographic -serial mon:stdio -icount shift=2"
+  },
+  "simulation_caveat": "t_ns, cycles and stack figures come from emulation; they are not physical ESP32 timings and must not be reported as hardware results",
+  "emulation_host": {
+    "os": "Linux-7.0.14-sailor.8-arm64-16k-aarch64-with-glibc2.41",
+    "machine": "aarch64",
+    "note": "icount: virtual time = instructions x 4 ns, host-independent"
+  },
+  "firmware": {
+    "elf_sha256": "3ccea8a40b99a0f09652e62a6aba7d2ed3e2852b39f4dc197964ee54d91fabaa",
+    "elf_sha256_matches_boot_log": true,
+    "app_bin_bytes": 253024,
+    "idf": "v5.5.1",
+    "optimization": "-O2 (CONFIG_COMPILER_OPTIMIZATION_PERF)"
+  },
+  "boot": {
+    "app_version": "1",
+    "bench_stack_bytes": 65536,
+    "board": "esp32",
+    "core": 1,
+    "cpu_mhz": 240,
+    "elf_sha256_prefix": "3ccea8a40",
+    "event": "boot",
+    "fixture_image_sha256": "f16ee87d38c088aeb2144b79046cfd58f7c263ed572c6299ea49bc57592e1051",
+    "idf": "v5.5.1",
+    "rng": "esp_fill_random (hardware RNG, SAR-ADC entropy via bootloader_random_enable)"
+  },
+  "records": 2453,
+  "warmup_records": 220,
+  "host_wall_seconds": 38.5,
+  "phase3_gate": {
+    "timed_operation_recorded": true,
+    "valid_image_accepted": true,
+    "modified_image_rejected": true
+  },
+  "stage_b_sensor": {
+    "jobs": 33,
+    "deadline_misses": 0,
+    "clock_anomalies": 0,
+    "worst_response_ns": 24000,
+    "all_deadlines_met": true,
+    "caveat": "QEMU timers follow host wall time; a host stall shows up as sensor lateness. Few jobs per run (Stage B lasts only a few seconds): weak evidence either way."
+  },
+  "network": null,
+  "phase4_sim_gate": null,
+  "rng_caveat": "QEMU emulates the RNG register; simulated randomness is not evidence of entropy quality",
+  "not_measured": {
+    "heap_peak_bytes": "firmware does not instrument heap (adapter does not allocate)",
+    "energy_uj": "no power instrument; simulation never yields measured energy",
+    "phy_bytes": "no link-layer capture; only application frame bytes are counted"
+  }
+}

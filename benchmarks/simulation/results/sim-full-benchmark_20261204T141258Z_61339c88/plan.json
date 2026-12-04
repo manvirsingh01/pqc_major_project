@@ -1,0 +1,115 @@
+{
+  "suite": {
+    "name": "sim-full-benchmark",
+    "description": "Complete simulated benchmark: every simulated device, PQC (ML-KEM-512, ML-DSA-44) and classical (ECDH/ECDSA P-256), every UART line, event and per-iteration record captured. SIMULATION ONLY: no number here is a physical timing, energy or hardware minimum.",
+    "repetitions": {
+      "warmups": 10,
+      "iterations": 100
+    },
+    "devices": [
+      {
+        "id": "esp32-qemu-icount",
+        "label": "ESP32 (Espressif QEMU, icount)",
+        "runner": "qemu",
+        "profile": "selftest",
+        "clock": "icount",
+        "boots": 1,
+        "stages": "A (primitives) + D (firmware verify) + B (primitives with a 1 Hz sensor task)",
+        "arch": "Xtensa LX6",
+        "clock_model": "instructions x 4 ns (~250 MHz at IPC 1); CCOUNT reported at 240 MHz"
+      },
+      {
+        "id": "esp32-qemu-net",
+        "label": "ESP32 networked (QEMU, wall clock)",
+        "runner": "qemu",
+        "profile": "net",
+        "clock": "wall",
+        "boots": 1,
+        "stages": "C (100 authenticated sessions) + E (1000 sessions, 10 injected interruptions) vs the host gateway",
+        "arch": "Xtensa LX6",
+        "clock_model": "host wall clock (the gateway is a real-time host process)"
+      },
+      {
+        "id": "renode-cm4-256k",
+        "label": "Cortex-M4 64 MHz, 256 KiB (Renode)",
+        "runner": "renode",
+        "profile": "cm4-256k",
+        "roles": [
+          [
+            "all",
+            256
+          ]
+        ],
+        "boots": 3,
+        "stages": "A + D",
+        "arch": "ARMv7E-M",
+        "clock_model": "instructions at IPC 1"
+      },
+      {
+        "id": "renode-cm0p-32k",
+        "label": "Cortex-M0+ 48 MHz, 32 KiB (Renode)",
+        "runner": "renode",
+        "profile": "cm0p-32k",
+        "roles": [
+          [
+            "kem",
+            32
+          ],
+          [
+            "verify",
+            32
+          ],
+          [
+            "classical",
+            32
+          ],
+          [
+            "sign",
+            32
+          ],
+          [
+            "sign",
+            64
+          ]
+        ],
+        "boots": 3,
+        "stages": "A + D per role image; sign does not fit 32 KiB (recorded), also run at 64 KiB",
+        "arch": "ARMv6-M",
+        "clock_model": "instructions at IPC 1"
+      },
+      {
+        "id": "renode-rv32-400k",
+        "label": "RV32IMAC 160 MHz, 400 KiB (Renode)",
+        "runner": "renode",
+        "profile": "rv32-400k",
+        "roles": [
+          [
+            "all",
+            400
+          ]
+        ],
+        "boots": 3,
+        "stages": "A + D",
+        "arch": "RV32IMAC",
+        "clock_model": "instructions at IPC 1"
+      },
+      {
+        "id": "unor3-simavr",
+        "label": "Arduino Uno R3, ATmega328P 16 MHz (simavr)",
+        "runner": "simavr",
+        "boots": 1,
+        "stages": "A classical only; PQC UNSUPPORTED (experiments/boundaries/unor3-pqc.json)",
+        "arch": "AVR8",
+        "clock_model": "AVR core cycles (simavr)"
+      }
+    ]
+  },
+  "suite_sha256": "825321434c0c15a855ad8fedd2452ff557861ae94e6307189fc80f8e06f08e8d",
+  "started_utc": "2026-12-04T14:12:58Z",
+  "host": {
+    "os": "Linux-7.0.14-sailor.8-arm64-16k-aarch64-with-glibc2.41",
+    "machine": "aarch64",
+    "python": "3.14.10"
+  },
+  "raw_root": "/Users/manvirsingh/Developer/pqc/results/raw"
+}

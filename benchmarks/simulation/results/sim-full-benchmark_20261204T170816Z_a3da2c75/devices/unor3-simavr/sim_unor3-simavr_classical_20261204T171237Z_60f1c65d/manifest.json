@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "run_id": "60f1c65d",
+  "environment": "simulation",
+  "board": "unor3-simavr",
+  "profile": "classical",
+  "stages": [
+    "A"
+  ],
+  "created_utc": "2026-12-04T17:12:37+00:00",
+  "status": "complete",
+  "simulator": {
+    "name": "simavr",
+    "version": "simavr 1.6+dfsg-3+b3",
+    "mcu": "atmega328p",
+    "f_cpu_hz": 16000000,
+    "command": "/usr/bin/simavr -m atmega328p -f 16000000 /home/agent/pqc-linux/build/avr/uno_classical.elf"
+  },
+  "simulation_caveat": "cycles come from simavr's AVR instruction-cycle model and t_ns = cycles x 62.5 ns is simulated time; not a physical Uno measurement and never a hardware result",
+  "emulation_host": {
+    "os": "Linux-7.0.14-sailor.8-arm64-16k-aarch64-with-glibc2.41",
+    "machine": "aarch64"
+  },
+  "firmware": {
+    "source": "sim/avr/uno_classical.c",
+    "elf_sha256": "798e02f51d575f1353dd27c453cd56d9adc4c9bcd0fdb10a87455c055fbe1bce",
+    "compiler": "avr-gcc (GCC) 14.2.0",
+    "flags": [
+      "-mmcu=atmega328p",
+      "-DF_CPU=16000000UL",
+      "-Os",
+      "-std=gnu11",
+      "-Wall",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wl,--gc-sections",
+      "-DWARMUPS=10",
+      "-DITERATIONS=100",
+      "-DPQC_SIMAVR",
+      "-DuECC_SUPPORTS_secp160r1=0",
+      "-DuECC_SUPPORTS_secp192r1=0",
+      "-DuECC_SUPPORTS_secp224r1=0",
+      "-DuECC_SUPPORTS_secp256k1=0",
+      "-DuECC_SUPPORT_COMPRESSED_POINT=0"
+    ],
+    "command": "/usr/bin/avr-gcc -mmcu=atmega328p -DF_CPU=16000000UL -Os -std=gnu11 -Wall -ffunction-sections -fdata-sections -Wl,--gc-sections -DWARMUPS=10 -DITERATIONS=100 -DPQC_SIMAVR -DuECC_SUPPORTS_secp160r1=0 -DuECC_SUPPORTS_secp192r1=0 -DuECC_SUPPORTS_secp224r1=0 -DuECC_SUPPORTS_secp256k1=0 -DuECC_SUPPORT_COMPRESSED_POINT=0 -I/home/agent/pqc-linux/third_party/micro-ecc -o /home/agent/pqc-linux/build/avr/uno_classical.elf /home/agent/pqc-linux/sim/avr/uno_classical.c /home/agent/pqc-linux/third_party/micro-ecc/uECC.c",
+    "sections": {
+      "text": 12016,
+      "data": 744,
+      "bss": 328,
+      "flash_bytes": 12760,
+      "static_ram_bytes": 1072,
+      "flash_usable": 32256,
+      "sram_bytes": 2048,
+      "fits_flash": true,
+      "malloc_linked": false
+    }
+  },
+  "boot": {
+    "board": "unor3",
+    "crypto": "micro-ecc (secp256r1 only)",
+    "event": "boot",
+    "f_cpu": 16000000,
+    "iterations": 100,
+    "mcu": "atmega328p",
+    "rng": "fixed xorshift32 fixture, NOT entropy",
+    "sram_bytes": 2048,
+    "static_ram_bytes": 1072,
+    "warmups": 10
+  },
+  "records": 440,
+  "warmup_records": 40,
+  "host_wall_seconds": 260.3,
+  "gate": {
+    "fits_flash": true,
+    "no_heap": true,
+    "all_measured_ok": true,
+    "modified_digest_rejected": true,
+    "sram_peak_bytes": 1966,
+    "sram_peak_within_2048": true
+  },
+  "rng_caveat": "fixed xorshift32 sequence (benchmark fixture per HARDWARE_UNO_GUIDE); not entropy",
+  "comparison_caveat": "same micro-ecc source as the ESP32/host builds but a different compiler, word size (8-bit AVR asm) and curve subset; compare only with that stated",
+  "pqc": "not attempted on this board: see experiments/boundaries/unor3-pqc.json",
+  "not_measured": {
+    "heap_peak_bytes": "no allocator linked; not instrumented",
+    "energy_uj": "no power instrument; simulation never yields measured energy"
+  }
+}

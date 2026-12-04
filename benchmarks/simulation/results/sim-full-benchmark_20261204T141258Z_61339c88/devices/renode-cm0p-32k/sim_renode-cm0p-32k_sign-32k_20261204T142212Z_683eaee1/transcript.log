@@ -1,0 +1,3 @@
+INFO {"event":"boot","profile":"cm0p-32k","role":"sign","cpu_mhz":48,"ram_bytes":32768,"static_ram_bytes":6320,"stack_capacity_bytes":26448,"counter":"SysTick (Renode virtual time, IPC=1 model)","rng":"STM32 RNG peripheral model (Renode PRNG): NOT entropy"}
+INFO {"event":"start","stage":"A","platform":"cm0p-32k","clock":"renode_counter_ns","warmups":10,"iterations":100,"crypto":"mlkem-native v2.1.0 / mldsa-native v2.1.0 / micro-ecc v2.1","sha256":"portable-c","failures":0}
+INFO {"event":"error","kind":"FAIL_MEMORY","detail":"stack reached the 64-byte guard band above .bss","stack_capacity_bytes":26448}

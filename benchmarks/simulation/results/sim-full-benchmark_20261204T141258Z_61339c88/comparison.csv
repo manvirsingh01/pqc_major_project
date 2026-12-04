@@ -1,0 +1,37 @@
+device,label,metric,pqc_ops,pqc_median_ms,classical_ops,classical_median_ms,pqc_over_classical,note
+esp32-qemu-icount,"ESP32 (Espressif QEMU, icount)","key agreement, device side",ML-KEM-512/keygen + ML-KEM-512/decaps,8.172,ECDH-P256/keygen + ECDH-P256/shared,67.545,0.121,
+esp32-qemu-icount,"ESP32 (Espressif QEMU, icount)","key agreement, responder side",ML-KEM-512/encaps,3.869,ECDH-P256/keygen + ECDH-P256/shared,67.545,0.0573,
+esp32-qemu-icount,"ESP32 (Espressif QEMU, icount)",signature keygen,ML-DSA-44/keygen,12.945,ECDH-P256/keygen,33.7505,0.3835,
+esp32-qemu-icount,"ESP32 (Espressif QEMU, icount)",sign,ML-DSA-44/sign,27.9095,ECDSA-P256/sign,34.082,0.8189,
+esp32-qemu-icount,"ESP32 (Espressif QEMU, icount)",verify,ML-DSA-44/verify,12.831,ECDSA-P256/verify,38.3085,0.3349,
+esp32-qemu-icount,"ESP32 (Espressif QEMU, icount)",peak stack (bytes),max over PQC ops,50944,max over P-256 ops,1248,40.8205,"values are bytes, not ms"
+esp32-qemu-net,"ESP32 networked (QEMU, wall clock)","key agreement, device side",ML-KEM-512/keygen + ML-KEM-512/decaps,0.9545,ECDH-P256/keygen + ECDH-P256/shared,11.204,0.0852,
+esp32-qemu-net,"ESP32 networked (QEMU, wall clock)","key agreement, responder side",ML-KEM-512/encaps,0.4605,ECDH-P256/keygen + ECDH-P256/shared,11.204,0.0411,
+esp32-qemu-net,"ESP32 networked (QEMU, wall clock)",signature keygen,ML-DSA-44/keygen,1.233,ECDH-P256/keygen,5.644,0.2185,
+esp32-qemu-net,"ESP32 networked (QEMU, wall clock)",sign,ML-DSA-44/sign,2.404,ECDSA-P256/sign,5.7935,0.4149,
+esp32-qemu-net,"ESP32 networked (QEMU, wall clock)",verify,ML-DSA-44/verify,1.091,ECDSA-P256/verify,6.262,0.1742,
+esp32-qemu-net,"ESP32 networked (QEMU, wall clock)",peak stack (bytes),max over PQC ops,50944,max over P-256 ops,1248,40.8205,"values are bytes, not ms"
+renode-cm4-256k,"Cortex-M4 64 MHz, 256 KiB (Renode)","key agreement, device side",ML-KEM-512/keygen + ML-KEM-512/decaps,22.452141,ECDH-P256/keygen + ECDH-P256/shared,28.473375,0.7885,
+renode-cm4-256k,"Cortex-M4 64 MHz, 256 KiB (Renode)","key agreement, responder side",ML-KEM-512/encaps,10.592438,ECDH-P256/keygen + ECDH-P256/shared,28.473375,0.372,
+renode-cm4-256k,"Cortex-M4 64 MHz, 256 KiB (Renode)",signature keygen,ML-DSA-44/keygen,33.579625,ECDH-P256/keygen,14.227375,2.3602,
+renode-cm4-256k,"Cortex-M4 64 MHz, 256 KiB (Renode)",sign,ML-DSA-44/sign,75.482313,ECDSA-P256/sign,15.23125,4.9558,
+renode-cm4-256k,"Cortex-M4 64 MHz, 256 KiB (Renode)",verify,ML-DSA-44/verify,33.7535,ECDSA-P256/verify,18.178062,1.8568,
+renode-cm4-256k,"Cortex-M4 64 MHz, 256 KiB (Renode)",peak stack (bytes),max over PQC ops,51392,max over P-256 ops,1668,30.8106,"values are bytes, not ms"
+renode-cm0p-32k,"Cortex-M0+ 48 MHz, 32 KiB (Renode)","key agreement, device side",ML-KEM-512/keygen + ML-KEM-512/decaps,46.507323,ECDH-P256/keygen + ECDH-P256/shared,294.434385,0.158,
+renode-cm0p-32k,"Cortex-M0+ 48 MHz, 32 KiB (Renode)","key agreement, responder side",ML-KEM-512/encaps,22.404812,ECDH-P256/keygen + ECDH-P256/shared,294.434385,0.0761,
+renode-cm0p-32k,"Cortex-M0+ 48 MHz, 32 KiB (Renode)",signature keygen,ML-DSA-44/keygen,80.795385,ECDH-P256/keygen,147.107072,0.5492,
+renode-cm0p-32k,"Cortex-M0+ 48 MHz, 32 KiB (Renode)",sign,ML-DSA-44/sign,286.418708,ECDSA-P256/sign,149.653125,1.9139,
+renode-cm0p-32k,"Cortex-M0+ 48 MHz, 32 KiB (Renode)",verify,ML-DSA-44/verify,91.156135,ECDSA-P256/verify,169.048458,0.5392,
+renode-cm0p-32k,"Cortex-M0+ 48 MHz, 32 KiB (Renode)",peak stack (bytes),max over PQC ops,51536,max over P-256 ops,1784,28.8879,"values are bytes, not ms"
+renode-rv32-400k,"RV32IMAC 160 MHz, 400 KiB (Renode)","key agreement, device side",ML-KEM-512/keygen + ML-KEM-512/decaps,12.381205,ECDH-P256/keygen + ECDH-P256/shared,48.897003999999995,0.2532,
+renode-rv32-400k,"RV32IMAC 160 MHz, 400 KiB (Renode)","key agreement, responder side",ML-KEM-512/encaps,5.855937,ECDH-P256/keygen + ECDH-P256/shared,48.897003999999995,0.1198,
+renode-rv32-400k,"RV32IMAC 160 MHz, 400 KiB (Renode)",signature keygen,ML-DSA-44/keygen,19.812362,ECDH-P256/keygen,24.433141,0.8109,
+renode-rv32-400k,"RV32IMAC 160 MHz, 400 KiB (Renode)",sign,ML-DSA-44/sign,49.468309,ECDSA-P256/sign,25.390362,1.9483,
+renode-rv32-400k,"RV32IMAC 160 MHz, 400 KiB (Renode)",verify,ML-DSA-44/verify,20.290725,ECDSA-P256/verify,29.029141,0.699,
+renode-rv32-400k,"RV32IMAC 160 MHz, 400 KiB (Renode)",peak stack (bytes),max over PQC ops,51392,max over P-256 ops,1580,32.5266,"values are bytes, not ms"
+unor3-simavr,"Arduino Uno R3, ATmega328P 16 MHz (simavr)","key agreement, device side",ML-KEM-512/keygen + ML-KEM-512/decaps,,ECDH-P256/keygen + ECDH-P256/shared,6610.435748,,PQC not run on this device
+unor3-simavr,"Arduino Uno R3, ATmega328P 16 MHz (simavr)","key agreement, responder side",ML-KEM-512/encaps,,ECDH-P256/keygen + ECDH-P256/shared,6610.435748,,PQC not run on this device
+unor3-simavr,"Arduino Uno R3, ATmega328P 16 MHz (simavr)",signature keygen,ML-DSA-44/keygen,,ECDH-P256/keygen,3303.332374,,PQC not run on this device
+unor3-simavr,"Arduino Uno R3, ATmega328P 16 MHz (simavr)",sign,ML-DSA-44/sign,,ECDSA-P256/sign,3365.353812,,PQC not run on this device
+unor3-simavr,"Arduino Uno R3, ATmega328P 16 MHz (simavr)",verify,ML-DSA-44/verify,,ECDSA-P256/verify,,,not run
+unor3-simavr,"Arduino Uno R3, ATmega328P 16 MHz (simavr)",peak stack (bytes),max over PQC ops,,max over P-256 ops,722,,"values are bytes, not ms"

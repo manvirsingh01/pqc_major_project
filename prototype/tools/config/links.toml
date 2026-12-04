@@ -1,0 +1,78 @@
+# Wireless link models for communication-overhead analysis (tools/comm.py).
+# All figures are typical values for a first-order estimate; the per-link
+# notes say where they come from. Currents are radio TX/RX supply currents.
+#
+# generic links: airtime per frame = 8*(payload + frame_overhead)/bitrate + frame_fixed_us
+# lora links   : Semtech LoRa airtime formula (AN1200.13) on payload + lorawan_overhead
+
+[links.ble_legacy]
+label = "BLE 4.x, 1M PHY, no DLE (ATT MTU 23)"
+kind = "generic"
+max_payload = 20          # ATT notification payload
+frame_overhead = 21       # preamble 1 + AA 4 + hdr 2 + MIC 4 + CRC 3 + L2CAP 4 + ATT 3
+bitrate_bps = 1000000
+frame_fixed_us = 150      # T_IFS
+tx_ma = 6.0
+rx_ma = 6.0
+voltage = 3.0
+
+[links.ble_dle]
+label = "BLE 5, 1M PHY, DLE (LL 251, ATT MTU 247)"
+kind = "generic"
+max_payload = 244
+frame_overhead = 21
+bitrate_bps = 1000000
+frame_fixed_us = 150
+tx_ma = 6.0
+rx_ma = 6.0
+voltage = 3.0
+
+[links.ieee802154]
+label = "IEEE 802.15.4 2.4 GHz + 6LoWPAN (127-byte frames)"
+kind = "generic"
+max_payload = 80          # after MAC hdr+FCS, AES-CCM aux hdr+MIC, IPHC/UDP, FRAG hdr
+frame_overhead = 53       # PHY SHR/PHR 6 + MAC/security 32 + 6LoWPAN/UDP/FRAG 15
+bitrate_bps = 250000
+frame_fixed_us = 544      # turnaround 192 us + ACK frame 352 us
+tx_ma = 10.0
+rx_ma = 10.0
+voltage = 3.0
+
+[links.lorawan_sf7]
+label = "LoRaWAN EU868 DR5 (SF7, 125 kHz)"
+kind = "lora"
+max_payload = 222
+lorawan_overhead = 13     # MHDR 1 + FHDR 7 + FPort 1 + MIC 4
+sf = 7
+bw_hz = 125000
+cr = 1                    # 4/5
+preamble = 8
+duty_cycle = 0.01         # EU868 g1 sub-band
+tx_ma = 40.0
+rx_ma = 11.0
+voltage = 3.3
+
+[links.lorawan_sf12]
+label = "LoRaWAN EU868 DR0 (SF12, 125 kHz)"
+kind = "lora"
+max_payload = 51
+lorawan_overhead = 13
+sf = 12
+bw_hz = 125000
+cr = 1
+preamble = 8
+duty_cycle = 0.01
+tx_ma = 40.0
+rx_ma = 11.0
+voltage = 3.3
+
+[links.wifi]
+label = "Wi-Fi 802.11n 2.4 GHz (MCS7, TCP)"
+kind = "generic"
+max_payload = 1460        # TCP MSS
+frame_overhead = 82       # TCP/IP 40 + LLC/SNAP 8 + MAC hdr/FCS 34
+bitrate_bps = 65000000
+frame_fixed_us = 200      # PHY preamble + DIFS + mean backoff + SIFS + ACK
+tx_ma = 190.0
+rx_ma = 95.0
+voltage = 3.3

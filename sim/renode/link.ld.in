@@ -1,0 +1,36 @@
+/* Generated per profile by scripts/run_renode.py from sim/renode/link.ld.in. */
+MEMORY {
+    FLASH (rx)  : ORIGIN = @FLASH_ORIGIN@, LENGTH = @FLASH_SIZE@
+    RAM   (rwx) : ORIGIN = @RAM_ORIGIN@,   LENGTH = @RAM_SIZE@
+}
+@ENTRY@
+SECTIONS {
+    .text : {
+        KEEP(*(.vectors))
+        KEEP(*(.text.start))
+        *(.text .text.*)
+        *(.rodata .rodata.* .srodata .srodata.*)
+        . = ALIGN(4);
+    } > FLASH
+    .ARM.exidx : { *(.ARM.exidx*) } > FLASH
+    _sidata = LOADADDR(.data);
+    .data : {
+        . = ALIGN(4);
+        _sdata = .;
+        __global_pointer$ = . + 0x800;
+        *(.data .data.* .sdata .sdata.*)
+        . = ALIGN(4);
+        _edata = .;
+    } > RAM AT > FLASH
+    .bss (NOLOAD) : {
+        . = ALIGN(4);
+        _sbss = .;
+        *(.bss .bss.* .sbss .sbss.* COMMON)
+        . = ALIGN(4);
+        _ebss = .;
+    } > RAM
+    _estack = ORIGIN(RAM) + LENGTH(RAM);
+    /* Static data must leave room for at least the guard band + a minimal frame. */
+    ASSERT(_estack - _ebss >= 256, "FAIL_MEMORY: static RAM leaves < 256 B for the stack")
+    /DISCARD/ : { *(.comment) *(.note*) }
+}

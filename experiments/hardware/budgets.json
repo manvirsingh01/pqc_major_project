@@ -1,0 +1,16 @@
+{
+  "_basis": "Declared deployment profile for the PHYSICAL campaign (policy written 2026-12-04, mirroring the simulation policy so the two can be compared; not derived from data, and not yet reviewed by the lab): a device must finish its side of a KEM exchange within 1 s per operation, verify a 64 KiB firmware image within 5 s at boot, produce a signature within 2 s, and complete a P-256 operation within 5 s; at most a 5 % one-sided 95 % upper failure bound. Deadlines are checked against physical p95 from each chip's own timer. Review and change these BEFORE freezing; after the freeze a change is a new plan with a new digest.",
+  "name": "hardware-campaign-v1",
+  "repetitions": {"warmups": 10, "iterations": 100, "boots_required": 3},
+  "reliability": {"max_failure_upper95": 0.05},
+  "deadline_budgets_ms": {
+    "ML-KEM-512/keygen": 1000, "ML-KEM-512/encaps": 1000, "ML-KEM-512/decaps": 1000,
+    "ML-DSA-44+SHA-256/fw_verify_valid": 5000, "ML-DSA-44+SHA-256/fw_verify_tampered": 5000,
+    "ML-DSA-44/keygen": 2000, "ML-DSA-44/sign": 2000, "ML-DSA-44/verify": 2000,
+    "ECDH-P256/keygen": 5000, "ECDH-P256/shared": 5000, "ECDSA-P256/sign": 5000, "ECDSA-P256/verify": 5000
+  },
+  "boards": {
+    "esp32": {"sram_kib": 520, "note": "ESP32-D0WD-V3; operations run in a static 64 KiB task stack"},
+    "unor3": {"sram_kib": 2, "note": "ATmega328P, 2 KiB SRAM, 32 KiB flash (512 B Optiboot)"}
+  }
+}

@@ -1,0 +1,107 @@
+# Hardware tiers. Keys must match the PlatformIO env names (BENCH_BOARD).
+#
+# ram_kb / flash_kb      : what the chip has.
+# usable_ram_kb          : RAM an application can actually use (e.g. ESP32 DRAM),
+#                          used for the "fits with headroom" check.
+# active_ma / voltage    : APPROXIMATE CPU-active supply current at cpu_mhz with
+#                          radios off, from vendor datasheets. Used only for the
+#                          energy ESTIMATE when no measured trace exists. Replace
+#                          with your own measurements where you have them.
+# tier                   : sort order for "smallest workable configuration".
+
+[boards.esp32dev]
+label = "ESP32 DevKitC (WROOM-32)"
+core = "Xtensa LX6 (dual)"
+cpu_mhz = 240
+ram_kb = 520
+usable_ram_kb = 320
+flash_kb = 4096
+radio = ["wifi", "ble"]
+voltage = 3.3
+active_ma = 50
+tier = 6
+
+[boards.esp32c3]
+label = "ESP32-C3 DevKitM-1"
+core = "RISC-V RV32IMC"
+cpu_mhz = 160
+ram_kb = 400
+usable_ram_kb = 320
+flash_kb = 4096
+radio = ["wifi", "ble"]
+voltage = 3.3
+active_ma = 23
+tier = 5
+
+[boards.pico]
+label = "Raspberry Pi Pico (RP2040)"
+core = "Cortex-M0+ (dual)"
+cpu_mhz = 133
+ram_kb = 264
+usable_ram_kb = 256
+flash_kb = 2048
+radio = []
+voltage = 3.3
+active_ma = 25
+tier = 4
+
+[boards.nucleo_f446re]
+label = "STM32F446RE (Nucleo-64)"
+core = "Cortex-M4F"
+cpu_mhz = 180
+ram_kb = 128
+usable_ram_kb = 128
+flash_kb = 512
+radio = []
+voltage = 3.3
+active_ma = 38
+tier = 3
+
+[boards.nucleo_l476rg]
+label = "STM32L476RG (Nucleo-64)"
+core = "Cortex-M4F (low power)"
+cpu_mhz = 80
+ram_kb = 128
+usable_ram_kb = 96          # largest contiguous region (SRAM1); SRAM2 is separate
+flash_kb = 1024
+radio = []
+voltage = 3.3
+active_ma = 8.5
+tier = 2.5
+
+[boards.nucleo_g071rb]
+label = "STM32G071RB (Nucleo-64)"
+core = "Cortex-M0+"
+cpu_mhz = 64
+ram_kb = 36
+usable_ram_kb = 36
+flash_kb = 128
+radio = []
+voltage = 3.3
+active_ma = 6.5
+tier = 2
+
+[boards.nucleo_l073rz]
+label = "STM32L073RZ (Nucleo-64)"
+core = "Cortex-M0+ (low power)"
+cpu_mhz = 32
+ram_kb = 20
+usable_ram_kb = 20
+flash_kb = 192
+radio = []
+voltage = 3.3
+active_ma = 3.0
+tier = 1
+
+[boards.host]
+label = "Development host (reference only)"
+core = "host"
+cpu_mhz = 0
+ram_kb = 0
+usable_ram_kb = 0
+flash_kb = 0
+radio = []
+voltage = 0
+active_ma = 0
+tier = 100
+reference_only = true

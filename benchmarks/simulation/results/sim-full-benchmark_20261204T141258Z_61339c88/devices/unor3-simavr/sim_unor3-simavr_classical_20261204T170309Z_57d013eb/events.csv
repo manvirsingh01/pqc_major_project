@@ -1,0 +1,5 @@
+line_no,kind,detail
+1,info,"{""board"": ""unor3"", ""crypto"": ""micro-ecc (secp256r1 only)"", ""event"": ""boot"", ""f_cpu"": 16000000, ""iterations"": 100, ""mcu"": ""atmega328p"", ""rng"": ""fixed xorshift32 fixture, NOT entropy"", ""sram_bytes"": 2048, ""static_ram_bytes"": 1072, ""warmups"": 10}"
+286,text,Loaded 12040 .text at address 0x0
+287,text,Loaded 744 .data
+288,text,"signal caught, simavr terminating"

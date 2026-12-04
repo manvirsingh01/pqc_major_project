@@ -1,0 +1,5 @@
+environment,board,profile,run_id,scope,status,stage,alg,op,warmups_excluded,attempts,successes,failures,failure_fraction,failure_upper95,median_us,p95_us,min_us,max_us,cycles_median,stack_hwm_bytes,heap_peak_bytes,energy_uj,clock
+simulation,unor3-simavr,classical,84fc47ed,run,complete,A,ECDH-P256,keygen,10,100,100,0,0.0,0.029513,3303332.374,3305154.312,3300476.062,3306334.437,52853318.0,704.0,,,
+simulation,unor3-simavr,classical,84fc47ed,run,complete,A,ECDH-P256,shared,10,100,100,0,0.0,0.029513,3307102.687,3309392.062,3304722.062,3310426.062,52913643.0,664.0,,,
+simulation,unor3-simavr,classical,84fc47ed,run,complete,A,ECDSA-P256,sign,10,100,100,0,0.0,0.029513,3365443.593,3367520.125,3360090.937,3369514.937,53847097.5,722.0,,,
+simulation,unor3-simavr,classical,84fc47ed,run,complete,A,ECDSA-P256,verify,10,100,100,0,0.0,0.029513,3847402.25,3847405.625,3847402.25,3847405.625,61558436.0,886.0,,,

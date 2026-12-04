@@ -1,0 +1,3335 @@
+{
+  "plan": "/Users/manvirsingh/Developer/pqc/experiments/simulation/campaign-frozen.json",
+  "plan_sha256": "c8a853cb3524c5bdd818a859e66452dd04c9f32081bad6d8c0cd9d5675ecd9ba",
+  "environment": "simulation",
+  "results": [
+    {
+      "id": "renode-cm4-256k/kem/256k",
+      "board": "renode-cm4-256k",
+      "role": "kem",
+      "kind": "nominal",
+      "ram_kib": 256,
+      "memory_budget": {
+        "ram_bytes": 262144,
+        "flash_bytes": 1048576
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm4-256k_kem-256k_20261204T115408Z_316cb247",
+        "sim_renode-cm4-256k_kem-256k_20261204T115428Z_e45503e9",
+        "sim_renode-cm4-256k_kem-256k_20261204T115447Z_9df1a359"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm4-256k_kem-256k_20261204T103247Z_6a981fe6",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-256k_20261204T103916Z_c5f71b2d",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-256k_20261204T111335Z_47dcef91",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-256k_20261204T112758Z_955cf7b5",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-KEM-512/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 9.1775625,
+          "p95_ms_sim": 9.18125,
+          "cycles_median": 587456.0,
+          "stack_hwm_bytes": 10188.0
+        },
+        "ML-KEM-512/encaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 10.592,
+          "p95_ms_sim": 10.59575,
+          "cycles_median": 677976.0,
+          "stack_hwm_bytes": 12836.0
+        },
+        "ML-KEM-512/decaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 13.27375,
+          "p95_ms_sim": 13.2775,
+          "cycles_median": 849704.0,
+          "stack_hwm_bytes": 16340.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 16376,
+        "static_ram_bytes": 3296,
+        "peak_ram_bytes": 19672
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm4-256k/kem/20k",
+      "board": "renode-cm4-256k",
+      "role": "kem",
+      "kind": "boundary_min_ok",
+      "ram_kib": 20,
+      "memory_budget": {
+        "ram_bytes": 20480,
+        "flash_bytes": 1048576
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm4-256k_kem-20k_20261204T115357Z_47927654",
+        "sim_renode-cm4-256k_kem-20k_20261204T115405Z_6484ffb8",
+        "sim_renode-cm4-256k_kem-20k_20261204T115414Z_f69c3d07"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm4-256k_kem-20k_20261204T103307Z_fa629717",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-20k_20261204T103935Z_9a2a3c33",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-20k_20261204T111355Z_a9aeac4b",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-20k_20261204T112817Z_8563c8f9",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-KEM-512/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 9.17775,
+          "p95_ms_sim": 9.182375,
+          "cycles_median": 587472.0,
+          "stack_hwm_bytes": 10188.0
+        },
+        "ML-KEM-512/encaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 10.59225,
+          "p95_ms_sim": 10.596875,
+          "cycles_median": 677992.0,
+          "stack_hwm_bytes": 12836.0
+        },
+        "ML-KEM-512/decaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 13.274,
+          "p95_ms_sim": 13.278625,
+          "cycles_median": 849716.0,
+          "stack_hwm_bytes": 16340.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 16376,
+        "static_ram_bytes": 3296,
+        "peak_ram_bytes": 19672
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm4-256k/kem/19k",
+      "board": "renode-cm4-256k",
+      "role": "kem",
+      "kind": "boundary_max_fail",
+      "ram_kib": 19,
+      "memory_budget": {
+        "ram_bytes": 19456,
+        "flash_bytes": 1048576
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 19456",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-cm4-256k_kem-19k_20261204T115353Z_4d3f3b29"
+        }
+      ],
+      "runs": [
+        "sim_renode-cm4-256k_kem-19k_20261204T115353Z_4d3f3b29"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm4-256k_kem-19k_20261204T103313Z_0e5d4270",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-19k_20261204T103941Z_f60faf18",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-19k_20261204T111401Z_6f5ae1fc",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-19k_20261204T112824Z_318ccc3e",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "decision": "FAIL_MEMORY"
+    },
+    {
+      "id": "renode-cm4-256k/verify/256k",
+      "board": "renode-cm4-256k",
+      "role": "verify",
+      "kind": "nominal",
+      "ram_kib": 256,
+      "memory_budget": {
+        "ram_bytes": 262144,
+        "flash_bytes": 1048576
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm4-256k_verify-256k_20261204T115424Z_45a5b89c",
+        "sim_renode-cm4-256k_verify-256k_20261204T115459Z_9f3a2e17",
+        "sim_renode-cm4-256k_verify-256k_20261204T115537Z_fd56eaab"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm4-256k_verify-256k_20261204T103317Z_4425909b",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_verify-256k_20261204T103945Z_af21a088",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_verify-256k_20261204T111406Z_c926e09b",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_verify-256k_20261204T112828Z_44b2ff41",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-DSA-44+SHA-256/fw_verify_valid": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 108.59925,
+          "p95_ms_sim": 108.599391,
+          "cycles_median": 6951632.0,
+          "stack_hwm_bytes": 32188.0
+        },
+        "ML-DSA-44+SHA-256/fw_verify_tampered": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 108.59925,
+          "p95_ms_sim": 108.599391,
+          "cycles_median": 6951752.0,
+          "stack_hwm_bytes": 32188.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 32224,
+        "static_ram_bytes": 32,
+        "peak_ram_bytes": 32256
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm4-256k/verify/32k",
+      "board": "renode-cm4-256k",
+      "role": "verify",
+      "kind": "boundary_min_ok",
+      "ram_kib": 32,
+      "memory_budget": {
+        "ram_bytes": 32768,
+        "flash_bytes": 1048576
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm4-256k_verify-32k_20261204T115417Z_207593b3",
+        "sim_renode-cm4-256k_verify-32k_20261204T115446Z_38590164",
+        "sim_renode-cm4-256k_verify-32k_20261204T115516Z_7102cd4c"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm4-256k_verify-32k_20261204T103329Z_d96dd818",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_verify-32k_20261204T103957Z_e5f4f262",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_verify-32k_20261204T111417Z_5d37e322",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_verify-32k_20261204T112839Z_0087efaf",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-DSA-44+SHA-256/fw_verify_valid": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 108.59925,
+          "p95_ms_sim": 108.599391,
+          "cycles_median": 6951632.0,
+          "stack_hwm_bytes": 32188.0
+        },
+        "ML-DSA-44+SHA-256/fw_verify_tampered": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 108.59925,
+          "p95_ms_sim": 108.599391,
+          "cycles_median": 6951752.0,
+          "stack_hwm_bytes": 32188.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 32224,
+        "static_ram_bytes": 32,
+        "peak_ram_bytes": 32256
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm4-256k/verify/31k",
+      "board": "renode-cm4-256k",
+      "role": "verify",
+      "kind": "boundary_max_fail",
+      "ram_kib": 31,
+      "memory_budget": {
+        "ram_bytes": 31744,
+        "flash_bytes": 1048576
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 31744",
+          "detail": "stack grew below the RAM origin 0x20000000: 24 unmapped addresses down to 0x1fffff90 in renode.log",
+          "run": "sim_renode-cm4-256k_verify-31k_20261204T115353Z_a778c897"
+        }
+      ],
+      "runs": [
+        "sim_renode-cm4-256k_verify-31k_20261204T115353Z_a778c897"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm4-256k_verify-31k_20261204T104011Z_7d9efc20",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_verify-31k_20261204T111431Z_e8864d3c",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_verify-31k_20261204T112856Z_9dcf4cd7",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "decision": "FAIL_MEMORY"
+    },
+    {
+      "id": "renode-cm4-256k/sign/256k",
+      "board": "renode-cm4-256k",
+      "role": "sign",
+      "kind": "nominal",
+      "ram_kib": 256,
+      "memory_budget": {
+        "ram_bytes": 262144,
+        "flash_bytes": 1048576
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm4-256k_sign-256k_20261204T115426Z_d53a98e8",
+        "sim_renode-cm4-256k_sign-256k_20261204T115458Z_dfc64464",
+        "sim_renode-cm4-256k_sign-256k_20261204T115533Z_23bae541"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm4-256k_sign-256k_20261204T104015Z_24d63b5a",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_sign-256k_20261204T111436Z_fd6dd741",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_sign-256k_20261204T112900Z_b90b60dc",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-DSA-44/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 33.5795,
+          "p95_ms_sim": 33.5825,
+          "cycles_median": 2149176.0,
+          "stack_hwm_bytes": 28692.0
+        },
+        "ML-DSA-44/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 76.1304375,
+          "p95_ms_sim": 175.6955,
+          "cycles_median": 4872432.0,
+          "stack_hwm_bytes": 51244.0
+        },
+        "ML-DSA-44/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 33.7535,
+          "p95_ms_sim": 33.755375,
+          "cycles_median": 2160312.0,
+          "stack_hwm_bytes": 30636.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 51280,
+        "static_ram_bytes": 6320,
+        "peak_ram_bytes": 57600
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm4-256k/sign/57k",
+      "board": "renode-cm4-256k",
+      "role": "sign",
+      "kind": "boundary_min_ok",
+      "ram_kib": 57,
+      "memory_budget": {
+        "ram_bytes": 58368,
+        "flash_bytes": 1048576
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm4-256k_sign-57k_20261204T115418Z_1bef15a4",
+        "sim_renode-cm4-256k_sign-57k_20261204T115442Z_056a0e31",
+        "sim_renode-cm4-256k_sign-57k_20261204T115507Z_cf90a70d"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm4-256k_sign-57k_20261204T104045Z_a07379dd",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_sign-57k_20261204T111505Z_b3c2e562",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_sign-57k_20261204T112929Z_3c436efd",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-DSA-44/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 33.5795,
+          "p95_ms_sim": 33.582266,
+          "cycles_median": 2149176.0,
+          "stack_hwm_bytes": 28692.0
+        },
+        "ML-DSA-44/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 87.0426875,
+          "p95_ms_sim": 220.72264,
+          "cycles_median": 5570812.0,
+          "stack_hwm_bytes": 51244.0
+        },
+        "ML-DSA-44/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 33.753375,
+          "p95_ms_sim": 33.755375,
+          "cycles_median": 2160304.0,
+          "stack_hwm_bytes": 30636.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 51280,
+        "static_ram_bytes": 6320,
+        "peak_ram_bytes": 57600
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm4-256k/sign/56k",
+      "board": "renode-cm4-256k",
+      "role": "sign",
+      "kind": "boundary_max_fail",
+      "ram_kib": 56,
+      "memory_budget": {
+        "ram_bytes": 57344,
+        "flash_bytes": 1048576
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 57344",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-cm4-256k_sign-56k_20261204T115419Z_ec2c1f8f"
+        }
+      ],
+      "runs": [
+        "sim_renode-cm4-256k_sign-56k_20261204T115419Z_ec2c1f8f"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm4-256k_sign-56k_20261204T104033Z_df28fbcc",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_sign-56k_20261204T111453Z_8c8d5fdf",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_sign-56k_20261204T112918Z_d6a2f4ee",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "decision": "FAIL_MEMORY"
+    },
+    {
+      "id": "renode-cm4-256k/classical/256k",
+      "board": "renode-cm4-256k",
+      "role": "classical",
+      "kind": "nominal",
+      "ram_kib": 256,
+      "memory_budget": {
+        "ram_bytes": 262144,
+        "flash_bytes": 1048576
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm4-256k_classical-256k_20261204T115450Z_0c1a0936",
+        "sim_renode-cm4-256k_classical-256k_20261204T115523Z_f9ec99f1",
+        "sim_renode-cm4-256k_classical-256k_20261204T115555Z_2bad785a"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm4-256k_classical-256k_20261204T104049Z_c9206da6",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_classical-256k_20261204T111508Z_13556eb3",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_classical-256k_20261204T112933Z_3773fab9",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ECDH-P256/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 14.2259375,
+          "p95_ms_sim": 14.255375,
+          "cycles_median": 910552.0,
+          "stack_hwm_bytes": 1388.0
+        },
+        "ECDH-P256/shared": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 14.24575,
+          "p95_ms_sim": 14.2725,
+          "cycles_median": 1823624.0,
+          "stack_hwm_bytes": 1348.0
+        },
+        "ECDSA-P256/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 15.236508,
+          "p95_ms_sim": 15.278375,
+          "cycles_median": 975224.0,
+          "stack_hwm_bytes": 1436.0
+        },
+        "ECDSA-P256/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 18.217625,
+          "p95_ms_sim": 18.6925,
+          "cycles_median": 1166012.0,
+          "stack_hwm_bytes": 1540.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 1540,
+        "static_ram_bytes": 352,
+        "peak_ram_bytes": 1892
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm4-256k/classical/2k",
+      "board": "renode-cm4-256k",
+      "role": "classical",
+      "kind": "boundary_min_ok",
+      "ram_kib": 2,
+      "memory_budget": {
+        "ram_bytes": 2048,
+        "flash_bytes": 1048576
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm4-256k_classical-2k_20261204T115505Z_252fb3d2",
+        "sim_renode-cm4-256k_classical-2k_20261204T115525Z_c65612ed",
+        "sim_renode-cm4-256k_classical-2k_20261204T115542Z_78112994"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm4-256k_classical-2k_20261204T104114Z_f7da4fd0",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_classical-2k_20261204T111532Z_67b19869",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_classical-2k_20261204T112956Z_a8b109be",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ECDH-P256/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 14.2270625,
+          "p95_ms_sim": 14.2535,
+          "cycles_median": 910624.0,
+          "stack_hwm_bytes": 1388.0
+        },
+        "ECDH-P256/shared": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 14.2454375,
+          "p95_ms_sim": 14.270875,
+          "cycles_median": 1823552.5,
+          "stack_hwm_bytes": 1348.0
+        },
+        "ECDSA-P256/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 15.23325,
+          "p95_ms_sim": 15.277625,
+          "cycles_median": 975016.0,
+          "stack_hwm_bytes": 1436.0
+        },
+        "ECDSA-P256/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 18.219875,
+          "p95_ms_sim": 18.68325,
+          "cycles_median": 1166160.0,
+          "stack_hwm_bytes": 1540.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 1540,
+        "static_ram_bytes": 352,
+        "peak_ram_bytes": 1892
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm4-256k/classical/1k",
+      "board": "renode-cm4-256k",
+      "role": "classical",
+      "kind": "boundary_max_fail",
+      "ram_kib": 1,
+      "memory_budget": {
+        "ram_bytes": 1024,
+        "flash_bytes": 1048576
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 1024",
+          "detail": "stack grew below the RAM origin 0x20000000: 30 unmapped addresses down to 0x1fffff78 in renode.log",
+          "run": "sim_renode-cm4-256k_classical-1k_20261204T115512Z_88786dde"
+        }
+      ],
+      "runs": [
+        "sim_renode-cm4-256k_classical-1k_20261204T115512Z_88786dde"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm4-256k_classical-1k_20261204T111535Z_230d981f",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_classical-1k_20261204T112959Z_61fbd502",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "decision": "FAIL_MEMORY"
+    },
+    {
+      "id": "renode-cm0p-32k/kem/32k",
+      "board": "renode-cm0p-32k",
+      "role": "kem",
+      "kind": "nominal",
+      "ram_kib": 32,
+      "memory_budget": {
+        "ram_bytes": 32768,
+        "flash_bytes": 262144
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm0p-32k_kem-32k_20261204T115526Z_11250007",
+        "sim_renode-cm0p-32k_kem-32k_20261204T115541Z_9c7a3895",
+        "sim_renode-cm0p-32k_kem-32k_20261204T115554Z_b2b1dd52"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm0p-32k_kem-32k_20261204T104118Z_aaccdd2e",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_kem-32k_20261204T111538Z_d3810442",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_kem-32k_20261204T113002Z_418890c1",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-KEM-512/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 18.2195,
+          "p95_ms_sim": 18.22575,
+          "cycles_median": 875193.5,
+          "stack_hwm_bytes": 10216.0
+        },
+        "ML-KEM-512/encaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 22.4049375,
+          "p95_ms_sim": 22.411125,
+          "cycles_median": 1076088.0,
+          "stack_hwm_bytes": 12888.0
+        },
+        "ML-KEM-512/decaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 28.2878125,
+          "p95_ms_sim": 28.294375,
+          "cycles_median": 1358553.5,
+          "stack_hwm_bytes": 16392.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 16424,
+        "static_ram_bytes": 3296,
+        "peak_ram_bytes": 19720
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm0p-32k/kem/20k",
+      "board": "renode-cm0p-32k",
+      "role": "kem",
+      "kind": "boundary_min_ok",
+      "ram_kib": 20,
+      "memory_budget": {
+        "ram_bytes": 20480,
+        "flash_bytes": 262144
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm0p-32k_kem-20k_20261204T115533Z_be0bec5f",
+        "sim_renode-cm0p-32k_kem-20k_20261204T115545Z_18e97920",
+        "sim_renode-cm0p-32k_kem-20k_20261204T115558Z_2cfbfd2e"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm0p-32k_kem-20k_20261204T104128Z_1ce37ae0",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_kem-20k_20261204T111548Z_b135f6fb",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_kem-20k_20261204T113013Z_b2e729d9",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-KEM-512/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 18.21975,
+          "p95_ms_sim": 18.227625,
+          "cycles_median": 875190.0,
+          "stack_hwm_bytes": 10216.0
+        },
+        "ML-KEM-512/encaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 22.405073,
+          "p95_ms_sim": 22.412625,
+          "cycles_median": 1076088.0,
+          "stack_hwm_bytes": 12888.0
+        },
+        "ML-KEM-512/decaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 28.2878125,
+          "p95_ms_sim": 28.295625,
+          "cycles_median": 1358556.0,
+          "stack_hwm_bytes": 16392.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 16424,
+        "static_ram_bytes": 3296,
+        "peak_ram_bytes": 19720
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm0p-32k/kem/19k",
+      "board": "renode-cm0p-32k",
+      "role": "kem",
+      "kind": "boundary_max_fail",
+      "ram_kib": 19,
+      "memory_budget": {
+        "ram_bytes": 19456,
+        "flash_bytes": 262144
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 19456",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-cm0p-32k_kem-19k_20261204T115538Z_61e5245f"
+        }
+      ],
+      "runs": [
+        "sim_renode-cm0p-32k_kem-19k_20261204T115538Z_61e5245f"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm0p-32k_kem-19k_20261204T104134Z_3d94c87a",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_kem-19k_20261204T111555Z_3370d410",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_kem-19k_20261204T113019Z_2311fb33",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "decision": "FAIL_MEMORY"
+    },
+    {
+      "id": "renode-cm0p-32k/verify/32k",
+      "board": "renode-cm0p-32k",
+      "role": "verify",
+      "kind": "nominal",
+      "ram_kib": 32,
+      "memory_budget": {
+        "ram_bytes": 32768,
+        "flash_bytes": 262144
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm0p-32k_verify-32k_20261204T115639Z_8f91ab9e",
+        "sim_renode-cm0p-32k_verify-32k_20261204T115741Z_7830861c",
+        "sim_renode-cm0p-32k_verify-32k_20261204T115845Z_c3ddb150"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm0p-32k_verify-32k_20261204T104140Z_ef9af66b",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_verify-32k_20261204T111600Z_bf2e5b70",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_verify-32k_20261204T113024Z_dd54d775",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-DSA-44+SHA-256/fw_verify_valid": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 261.731896,
+          "p95_ms_sim": 261.732895,
+          "cycles_median": 12566112.0,
+          "stack_hwm_bytes": 32296.0
+        },
+        "ML-DSA-44+SHA-256/fw_verify_tampered": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 261.731896,
+          "p95_ms_sim": 261.732771,
+          "cycles_median": 12566244.5,
+          "stack_hwm_bytes": 32296.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 32328,
+        "static_ram_bytes": 32,
+        "peak_ram_bytes": 32360
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm0p-32k/verify/31k",
+      "board": "renode-cm0p-32k",
+      "role": "verify",
+      "kind": "boundary_max_fail",
+      "ram_kib": 31,
+      "memory_budget": {
+        "ram_bytes": 31744,
+        "flash_bytes": 262144
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 31744",
+          "detail": "stack grew below the RAM origin 0x20000000: 55 unmapped addresses down to 0x1fffff14 in renode.log",
+          "run": "sim_renode-cm0p-32k_verify-31k_20261204T115543Z_c8f06383"
+        }
+      ],
+      "runs": [
+        "sim_renode-cm0p-32k_verify-31k_20261204T115543Z_c8f06383"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm0p-32k_verify-31k_20261204T104156Z_81b8e603",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_verify-31k_20261204T111616Z_564cbbe9",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_verify-31k_20261204T113040Z_e7e08d3b",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "decision": "FAIL_MEMORY"
+    },
+    {
+      "id": "renode-cm0p-32k/sign/32k",
+      "board": "renode-cm0p-32k",
+      "role": "sign",
+      "kind": "nominal",
+      "ram_kib": 32,
+      "memory_budget": {
+        "ram_bytes": 32768,
+        "flash_bytes": 262144
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 32768",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-cm0p-32k_sign-32k_20261204T115546Z_0734fe84"
+        }
+      ],
+      "runs": [
+        "sim_renode-cm0p-32k_sign-32k_20261204T115546Z_0734fe84"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm0p-32k_sign-32k_20261204T104209Z_c0d3cd4b",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_sign-32k_20261204T111629Z_2fa3813f",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_sign-32k_20261204T113054Z_31d82b00",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "decision": "FAIL_MEMORY"
+    },
+    {
+      "id": "renode-cm0p-32k/sign/57k",
+      "board": "renode-cm0p-32k",
+      "role": "sign",
+      "kind": "boundary_min_ok",
+      "ram_kib": 57,
+      "memory_budget": {
+        "ram_bytes": 58368,
+        "flash_bytes": 262144
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm0p-32k_sign-57k_20261204T115647Z_2626a29f",
+        "sim_renode-cm0p-32k_sign-57k_20261204T115752Z_eeedafc6",
+        "sim_renode-cm0p-32k_sign-57k_20261204T115855Z_a0f57665"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm0p-32k_sign-57k_20261204T104231Z_669bfbef",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_sign-57k_20261204T111650Z_83f776dc",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_sign-57k_20261204T113117Z_826210a2",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-DSA-44/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 80.794698,
+          "p95_ms_sim": 80.799625,
+          "cycles_median": 3878823.0,
+          "stack_hwm_bytes": 28752.0
+        },
+        "ML-DSA-44/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 274.5300205,
+          "p95_ms_sim": 889.103563,
+          "cycles_median": 13178125.0,
+          "stack_hwm_bytes": 51416.0
+        },
+        "ML-DSA-44/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 91.155875,
+          "p95_ms_sim": 91.16325,
+          "cycles_median": 4376160.0,
+          "stack_hwm_bytes": 30728.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 51448,
+        "static_ram_bytes": 6320,
+        "peak_ram_bytes": 57768
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm0p-32k/sign/56k",
+      "board": "renode-cm0p-32k",
+      "role": "sign",
+      "kind": "boundary_max_fail",
+      "ram_kib": 56,
+      "memory_budget": {
+        "ram_bytes": 57344,
+        "flash_bytes": 262144
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 57344",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-cm0p-32k_sign-56k_20261204T115551Z_2e9669bf"
+        }
+      ],
+      "runs": [
+        "sim_renode-cm0p-32k_sign-56k_20261204T115551Z_2e9669bf"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm0p-32k_sign-56k_20261204T104216Z_fd16589d",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_sign-56k_20261204T111635Z_d95de1d9",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_sign-56k_20261204T113101Z_f8252bec",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "decision": "FAIL_MEMORY"
+    },
+    {
+      "id": "renode-cm0p-32k/classical/32k",
+      "board": "renode-cm0p-32k",
+      "role": "classical",
+      "kind": "nominal",
+      "ram_kib": 32,
+      "memory_budget": {
+        "ram_bytes": 32768,
+        "flash_bytes": 262144
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm0p-32k_classical-32k_20261204T115738Z_4bb834b9",
+        "sim_renode-cm0p-32k_classical-32k_20261204T115925Z_f182936a",
+        "sim_renode-cm0p-32k_classical-32k_20261204T120112Z_860d2530"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm0p-32k_classical-32k_20261204T103243Z_b472cee5",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_classical-32k_20261204T103912Z_346c7e0b",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_classical-32k_20261204T104238Z_1683f9c7",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_classical-32k_20261204T111657Z_11e9d0a0",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_classical-32k_20261204T113123Z_96a35c57",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ECDH-P256/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 147.103323,
+          "p95_ms_sim": 147.1735,
+          "cycles_median": 7061640.5,
+          "stack_hwm_bytes": 1480.0
+        },
+        "ECDH-P256/shared": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 147.330375,
+          "p95_ms_sim": 147.401,
+          "cycles_median": 14143648.0,
+          "stack_hwm_bytes": 1424.0
+        },
+        "ECDSA-P256/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 149.643573,
+          "p95_ms_sim": 149.740771,
+          "cycles_median": 7183626.5,
+          "stack_hwm_bytes": 1520.0
+        },
+        "ECDSA-P256/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 168.36102,
+          "p95_ms_sim": 173.731896,
+          "cycles_median": 8082004.0,
+          "stack_hwm_bytes": 1612.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 1612,
+        "static_ram_bytes": 352,
+        "peak_ram_bytes": 1964
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm0p-32k/classical/2k",
+      "board": "renode-cm0p-32k",
+      "role": "classical",
+      "kind": "boundary_min_ok",
+      "ram_kib": 2,
+      "memory_budget": {
+        "ram_bytes": 2048,
+        "flash_bytes": 262144
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm0p-32k_classical-2k_20261204T115739Z_626b296e",
+        "sim_renode-cm0p-32k_classical-2k_20261204T115923Z_26cb4916",
+        "sim_renode-cm0p-32k_classical-2k_20261204T120108Z_d965d42b"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm0p-32k_classical-2k_20261204T104304Z_e1160c53",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_classical-2k_20261204T111724Z_425fe793",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_classical-2k_20261204T113150Z_38a2e684",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ECDH-P256/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 147.11,
+          "p95_ms_sim": 147.17325,
+          "cycles_median": 7061967.0,
+          "stack_hwm_bytes": 1480.0
+        },
+        "ECDH-P256/shared": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 147.3285625,
+          "p95_ms_sim": 147.403521,
+          "cycles_median": 14143641.5,
+          "stack_hwm_bytes": 1424.0
+        },
+        "ECDSA-P256/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 149.646073,
+          "p95_ms_sim": 149.744875,
+          "cycles_median": 7183695.5,
+          "stack_hwm_bytes": 1520.0
+        },
+        "ECDSA-P256/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 168.2089375,
+          "p95_ms_sim": 173.30875,
+          "cycles_median": 8074740.0,
+          "stack_hwm_bytes": 1612.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 1612,
+        "static_ram_bytes": 352,
+        "peak_ram_bytes": 1964
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm0p-32k/classical/1k",
+      "board": "renode-cm0p-32k",
+      "role": "classical",
+      "kind": "boundary_max_fail",
+      "ram_kib": 1,
+      "memory_budget": {
+        "ram_bytes": 1024,
+        "flash_bytes": 262144
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 1024",
+          "detail": "stack grew below the RAM origin 0x20000000: 27 unmapped addresses down to 0x1fffff84 in renode.log",
+          "run": "sim_renode-cm0p-32k_classical-1k_20261204T115600Z_8daccc84"
+        }
+      ],
+      "runs": [
+        "sim_renode-cm0p-32k_classical-1k_20261204T115600Z_8daccc84"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm0p-32k_classical-1k_20261204T111727Z_4ba0792f",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_classical-1k_20261204T113153Z_78b10509",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "decision": "FAIL_MEMORY"
+    },
+    {
+      "id": "renode-rv32-400k/kem/400k",
+      "board": "renode-rv32-400k",
+      "role": "kem",
+      "kind": "nominal",
+      "ram_kib": 400,
+      "memory_budget": {
+        "ram_bytes": 409600,
+        "flash_bytes": 4194304
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-rv32-400k_kem-400k_20261204T115615Z_c87fb0e2",
+        "sim_renode-rv32-400k_kem-400k_20261204T115630Z_14ddbbe2",
+        "sim_renode-rv32-400k_kem-400k_20261204T115644Z_fb3eaa6d"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-rv32-400k_kem-400k_20261204T104308Z_c6fdee80",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-rv32-400k_kem-400k_20261204T111730Z_97b28050",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-rv32-400k_kem-400k_20261204T113157Z_15d24e2c",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-KEM-512/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 5.100625,
+          "p95_ms_sim": 5.102525,
+          "cycles_median": 816192.0,
+          "stack_hwm_bytes": 10208.0
+        },
+        "ML-KEM-512/encaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 5.85585,
+          "p95_ms_sim": 5.85775,
+          "cycles_median": 937026.0,
+          "stack_hwm_bytes": 12880.0
+        },
+        "ML-KEM-512/decaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 7.2804,
+          "p95_ms_sim": 7.2823,
+          "cycles_median": 1165191.0,
+          "stack_hwm_bytes": 16352.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 16352,
+        "static_ram_bytes": 3292,
+        "peak_ram_bytes": 19644
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-rv32-400k/kem/20k",
+      "board": "renode-rv32-400k",
+      "role": "kem",
+      "kind": "boundary_min_ok",
+      "ram_kib": 20,
+      "memory_budget": {
+        "ram_bytes": 20480,
+        "flash_bytes": 4194304
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-rv32-400k_kem-20k_20261204T115609Z_f5c59b83",
+        "sim_renode-rv32-400k_kem-20k_20261204T115618Z_e07b62b1",
+        "sim_renode-rv32-400k_kem-20k_20261204T115627Z_f83e8378"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-rv32-400k_kem-20k_20261204T113217Z_5d9012ed",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-KEM-512/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 5.10085,
+          "p95_ms_sim": 5.655069,
+          "cycles_median": 816228.0,
+          "stack_hwm_bytes": 10208.0
+        },
+        "ML-KEM-512/encaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 5.856075,
+          "p95_ms_sim": 6.410294,
+          "cycles_median": 937062.0,
+          "stack_hwm_bytes": 12880.0
+        },
+        "ML-KEM-512/decaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 7.280625,
+          "p95_ms_sim": 7.834844,
+          "cycles_median": 1165227.0,
+          "stack_hwm_bytes": 16352.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 16352,
+        "static_ram_bytes": 3292,
+        "peak_ram_bytes": 19644
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-rv32-400k/kem/16k",
+      "board": "renode-rv32-400k",
+      "role": "kem",
+      "kind": "boundary_max_fail",
+      "ram_kib": 16,
+      "memory_budget": {
+        "ram_bytes": 16384,
+        "flash_bytes": 4194304
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 16384",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-rv32-400k_kem-16k_20261204T115631Z_96e9f31b"
+        }
+      ],
+      "runs": [
+        "sim_renode-rv32-400k_kem-16k_20261204T115631Z_96e9f31b"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-rv32-400k_kem-16k_20261204T113213Z_c4d3595d",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "decision": "FAIL_MEMORY"
+    },
+    {
+      "id": "renode-rv32-400k/verify/400k",
+      "board": "renode-rv32-400k",
+      "role": "verify",
+      "kind": "nominal",
+      "ram_kib": 400,
+      "memory_budget": {
+        "ram_bytes": 409600,
+        "flash_bytes": 4194304
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-rv32-400k_verify-400k_20261204T115653Z_409c7705",
+        "sim_renode-rv32-400k_verify-400k_20261204T115716Z_cde47e20",
+        "sim_renode-rv32-400k_verify-400k_20261204T115738Z_b4e442fb"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-rv32-400k_verify-400k_20261204T113220Z_9e4aff9c",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-DSA-44+SHA-256/fw_verify_valid": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 63.365444,
+          "p95_ms_sim": 63.365444,
+          "cycles_median": 10140025.0,
+          "stack_hwm_bytes": 32240.0
+        },
+        "ML-DSA-44+SHA-256/fw_verify_tampered": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 63.3654625,
+          "p95_ms_sim": 63.365463,
+          "cycles_median": 10140158.0,
+          "stack_hwm_bytes": 32240.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 32240,
+        "static_ram_bytes": 28,
+        "peak_ram_bytes": 32268
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-rv32-400k/verify/32k",
+      "board": "renode-rv32-400k",
+      "role": "verify",
+      "kind": "boundary_min_ok",
+      "ram_kib": 32,
+      "memory_budget": {
+        "ram_bytes": 32768,
+        "flash_bytes": 4194304
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-rv32-400k_verify-32k_20261204T115704Z_48f489c6",
+        "sim_renode-rv32-400k_verify-32k_20261204T115722Z_a31deaee",
+        "sim_renode-rv32-400k_verify-32k_20261204T115741Z_fce9eeba"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-rv32-400k_verify-32k_20261204T114850Z_f6b320a6",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-DSA-44+SHA-256/fw_verify_valid": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 63.365444,
+          "p95_ms_sim": 63.365444,
+          "cycles_median": 10140025.0,
+          "stack_hwm_bytes": 32240.0
+        },
+        "ML-DSA-44+SHA-256/fw_verify_tampered": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 63.3654625,
+          "p95_ms_sim": 63.365463,
+          "cycles_median": 10140158.0,
+          "stack_hwm_bytes": 32240.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 32240,
+        "static_ram_bytes": 28,
+        "peak_ram_bytes": 32268
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-rv32-400k/verify/28k",
+      "board": "renode-rv32-400k",
+      "role": "verify",
+      "kind": "boundary_max_fail",
+      "ram_kib": 28,
+      "memory_budget": {
+        "ram_bytes": 28672,
+        "flash_bytes": 4194304
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 28672",
+          "detail": "stack grew below the RAM origin 0x80000000: 807 unmapped addresses down to 0x7ffff37f in renode.log",
+          "run": "sim_renode-rv32-400k_verify-28k_20261204T115744Z_d5d1e5d9"
+        }
+      ],
+      "runs": [
+        "sim_renode-rv32-400k_verify-28k_20261204T115744Z_d5d1e5d9"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-rv32-400k_verify-28k_20261204T114842Z_67ef1685",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "decision": "FAIL_MEMORY"
+    },
+    {
+      "id": "renode-rv32-400k/sign/400k",
+      "board": "renode-rv32-400k",
+      "role": "sign",
+      "kind": "nominal",
+      "ram_kib": 400,
+      "memory_budget": {
+        "ram_bytes": 409600,
+        "flash_bytes": 4194304
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-rv32-400k_sign-400k_20261204T115809Z_345a8d82",
+        "sim_renode-rv32-400k_sign-400k_20261204T115836Z_7e306b0a",
+        "sim_renode-rv32-400k_sign-400k_20261204T115900Z_28ff6eda"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-rv32-400k_sign-400k_20261204T114853Z_a6218e55",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-DSA-44/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 19.8123595,
+          "p95_ms_sim": 19.813212,
+          "cycles_median": 3170070.5,
+          "stack_hwm_bytes": 28752.0
+        },
+        "ML-DSA-44/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 55.200687,
+          "p95_ms_sim": 138.076563,
+          "cycles_median": 8832201.0,
+          "stack_hwm_bytes": 51280.0
+        },
+        "ML-DSA-44/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 20.290725,
+          "p95_ms_sim": 20.291362,
+          "cycles_median": 3246607.0,
+          "stack_hwm_bytes": 30688.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 51280,
+        "static_ram_bytes": 6316,
+        "peak_ram_bytes": 57596
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-rv32-400k/sign/60k",
+      "board": "renode-rv32-400k",
+      "role": "sign",
+      "kind": "boundary_min_ok",
+      "ram_kib": 60,
+      "memory_budget": {
+        "ram_bytes": 61440,
+        "flash_bytes": 4194304
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-rv32-400k_sign-60k_20261204T115804Z_8c275206",
+        "sim_renode-rv32-400k_sign-60k_20261204T115824Z_629fc5b7",
+        "sim_renode-rv32-400k_sign-60k_20261204T115845Z_4cca66cb"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-rv32-400k_sign-60k_20261204T114919Z_c27a53a6",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-DSA-44/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 19.812375,
+          "p95_ms_sim": 19.81315,
+          "cycles_median": 3170073.0,
+          "stack_hwm_bytes": 28752.0
+        },
+        "ML-DSA-44/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 54.60644,
+          "p95_ms_sim": 133.5946,
+          "cycles_median": 8737121.5,
+          "stack_hwm_bytes": 51280.0
+        },
+        "ML-DSA-44/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 20.290725,
+          "p95_ms_sim": 20.291257,
+          "cycles_median": 3246607.0,
+          "stack_hwm_bytes": 30688.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 51280,
+        "static_ram_bytes": 6316,
+        "peak_ram_bytes": 57596
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-rv32-400k/sign/56k",
+      "board": "renode-rv32-400k",
+      "role": "sign",
+      "kind": "boundary_max_fail",
+      "ram_kib": 56,
+      "memory_budget": {
+        "ram_bytes": 57344,
+        "flash_bytes": 4194304
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 57344",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-rv32-400k_sign-56k_20261204T115850Z_6b2adbd1"
+        }
+      ],
+      "runs": [
+        "sim_renode-rv32-400k_sign-56k_20261204T115850Z_6b2adbd1"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-rv32-400k_sign-56k_20261204T114915Z_e7ccd6cb",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "decision": "FAIL_MEMORY"
+    },
+    {
+      "id": "renode-rv32-400k/classical/400k",
+      "board": "renode-rv32-400k",
+      "role": "classical",
+      "kind": "nominal",
+      "ram_kib": 400,
+      "memory_budget": {
+        "ram_bytes": 409600,
+        "flash_bytes": 4194304
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-rv32-400k_classical-400k_20261204T115914Z_cce1dbe1",
+        "sim_renode-rv32-400k_classical-400k_20261204T115944Z_5e1654b8",
+        "sim_renode-rv32-400k_classical-400k_20261204T120013Z_85c45880"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-rv32-400k_classical-400k_20261204T114922Z_452c8d37",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ECDH-P256/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 24.432409,
+          "p95_ms_sim": 24.471663,
+          "cycles_median": 3909280.5,
+          "stack_hwm_bytes": 1372.0
+        },
+        "ECDH-P256/shared": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 24.4637155,
+          "p95_ms_sim": 24.500688,
+          "cycles_median": 7828457.5,
+          "stack_hwm_bytes": 1324.0
+        },
+        "ECDSA-P256/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 25.3871215,
+          "p95_ms_sim": 25.43935,
+          "cycles_median": 4062029.5,
+          "stack_hwm_bytes": 1420.0
+        },
+        "ECDSA-P256/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 28.978347,
+          "p95_ms_sim": 29.601394,
+          "cycles_median": 4636625.5,
+          "stack_hwm_bytes": 1468.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 1468,
+        "static_ram_bytes": 348,
+        "peak_ram_bytes": 1816
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-rv32-400k/classical/4k",
+      "board": "renode-rv32-400k",
+      "role": "classical",
+      "kind": "boundary_min_ok",
+      "ram_kib": 4,
+      "memory_budget": {
+        "ram_bytes": 4096,
+        "flash_bytes": 4194304
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-rv32-400k_classical-4k_20261204T115911Z_c4626ea4",
+        "sim_renode-rv32-400k_classical-4k_20261204T115933Z_d32e1464",
+        "sim_renode-rv32-400k_classical-4k_20261204T115954Z_87b90476"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-rv32-400k_classical-4k_20261204T114949Z_2ed8662b",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ECDH-P256/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 24.4340875,
+          "p95_ms_sim": 24.478331,
+          "cycles_median": 3909549.0,
+          "stack_hwm_bytes": 1372.0
+        },
+        "ECDH-P256/shared": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 24.469497,
+          "p95_ms_sim": 24.506857,
+          "cycles_median": 7829172.0,
+          "stack_hwm_bytes": 1324.0
+        },
+        "ECDSA-P256/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 25.388472,
+          "p95_ms_sim": 25.439693,
+          "cycles_median": 4062245.5,
+          "stack_hwm_bytes": 1420.0
+        },
+        "ECDSA-P256/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 29.0208095,
+          "p95_ms_sim": 29.663681,
+          "cycles_median": 4643419.5,
+          "stack_hwm_bytes": 1468.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 1468,
+        "static_ram_bytes": 348,
+        "peak_ram_bytes": 1816
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm4-256k/all/256k",
+      "board": "renode-cm4-256k",
+      "role": "all",
+      "kind": "nominal",
+      "ram_kib": 256,
+      "memory_budget": {
+        "ram_bytes": 262144,
+        "flash_bytes": 1048576
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm4-256k_all-256k_20261204T120040Z_8865db1a",
+        "sim_renode-cm4-256k_all-256k_20261204T120224Z_8e3eb9ed",
+        "sim_renode-cm4-256k_all-256k_20261204T120409Z_fae5d154"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm4-256k_all-256k_20261204T102937Z_9cb6d192",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_all-256k_20261204T103604Z_422ad73d",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm4-256k_all-256k_20261204T114956Z_18dd1c9b",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-KEM-512/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 9.17775,
+          "p95_ms_sim": 9.182625,
+          "cycles_median": 587460.0,
+          "stack_hwm_bytes": 10244.0
+        },
+        "ML-KEM-512/encaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 10.592125,
+          "p95_ms_sim": 10.597125,
+          "cycles_median": 677984.0,
+          "stack_hwm_bytes": 12892.0
+        },
+        "ML-KEM-512/decaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 13.273875,
+          "p95_ms_sim": 13.278875,
+          "cycles_median": 849712.0,
+          "stack_hwm_bytes": 16396.0
+        },
+        "ML-DSA-44/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 33.57975,
+          "p95_ms_sim": 33.582125,
+          "cycles_median": 2149192.0,
+          "stack_hwm_bytes": 28748.0
+        },
+        "ML-DSA-44/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 75.9053205,
+          "p95_ms_sim": 223.295516,
+          "cycles_median": 4858028.5,
+          "stack_hwm_bytes": 51300.0
+        },
+        "ML-DSA-44/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 33.7535,
+          "p95_ms_sim": 33.755375,
+          "cycles_median": 2160312.0,
+          "stack_hwm_bytes": 30692.0
+        },
+        "ML-DSA-44+SHA-256/fw_verify_valid": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 108.599,
+          "p95_ms_sim": 108.599141,
+          "cycles_median": 6951616.0,
+          "stack_hwm_bytes": 32188.0
+        },
+        "ML-DSA-44+SHA-256/fw_verify_tampered": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 108.599,
+          "p95_ms_sim": 108.599141,
+          "cycles_median": 6951736.0,
+          "stack_hwm_bytes": 32188.0
+        },
+        "ECDH-P256/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 14.22975,
+          "p95_ms_sim": 14.2515,
+          "cycles_median": 910792.0,
+          "stack_hwm_bytes": 1444.0
+        },
+        "ECDH-P256/shared": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 14.2443125,
+          "p95_ms_sim": 14.269125,
+          "cycles_median": 1823452.0,
+          "stack_hwm_bytes": 1404.0
+        },
+        "ECDSA-P256/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 15.2373125,
+          "p95_ms_sim": 15.26775,
+          "cycles_median": 975272.0,
+          "stack_hwm_bytes": 1492.0
+        },
+        "ECDSA-P256/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 18.1883125,
+          "p95_ms_sim": 18.610875,
+          "cycles_median": 1164144.0,
+          "stack_hwm_bytes": 1596.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 51336,
+        "static_ram_bytes": 9912,
+        "peak_ram_bytes": 61248
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm4-256k/all/60k",
+      "board": "renode-cm4-256k",
+      "role": "all",
+      "kind": "boundary_min_ok",
+      "ram_kib": 60,
+      "memory_budget": {
+        "ram_bytes": 61440,
+        "flash_bytes": 1048576
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm4-256k_all-60k_20261204T120007Z_d9cf1745",
+        "sim_renode-cm4-256k_all-60k_20261204T120115Z_5161f890",
+        "sim_renode-cm4-256k_all-60k_20261204T120224Z_b8d8daf6"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm4-256k_all-60k_20261204T115022Z_d89ad93c",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-KEM-512/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 9.177625,
+          "p95_ms_sim": 9.182375,
+          "cycles_median": 587460.0,
+          "stack_hwm_bytes": 10244.0
+        },
+        "ML-KEM-512/encaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 10.592125,
+          "p95_ms_sim": 10.59675,
+          "cycles_median": 677984.0,
+          "stack_hwm_bytes": 12892.0
+        },
+        "ML-KEM-512/decaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 13.273875,
+          "p95_ms_sim": 13.2785,
+          "cycles_median": 849712.0,
+          "stack_hwm_bytes": 16396.0
+        },
+        "ML-DSA-44/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 33.579383,
+          "p95_ms_sim": 33.582125,
+          "cycles_median": 2149176.0,
+          "stack_hwm_bytes": 28748.0
+        },
+        "ML-DSA-44/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 75.58025,
+          "p95_ms_sim": 206.564125,
+          "cycles_median": 4837228.0,
+          "stack_hwm_bytes": 51300.0
+        },
+        "ML-DSA-44/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 33.753375,
+          "p95_ms_sim": 33.755125,
+          "cycles_median": 2160304.0,
+          "stack_hwm_bytes": 30692.0
+        },
+        "ML-DSA-44+SHA-256/fw_verify_valid": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 108.599,
+          "p95_ms_sim": 108.599141,
+          "cycles_median": 6951616.0,
+          "stack_hwm_bytes": 32188.0
+        },
+        "ML-DSA-44+SHA-256/fw_verify_tampered": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 108.599,
+          "p95_ms_sim": 108.599141,
+          "cycles_median": 6951736.0,
+          "stack_hwm_bytes": 32188.0
+        },
+        "ECDH-P256/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 14.2261875,
+          "p95_ms_sim": 14.252625,
+          "cycles_median": 910560.0,
+          "stack_hwm_bytes": 1444.0
+        },
+        "ECDH-P256/shared": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 14.24375,
+          "p95_ms_sim": 14.273125,
+          "cycles_median": 1823668.5,
+          "stack_hwm_bytes": 1404.0
+        },
+        "ECDSA-P256/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 15.236375,
+          "p95_ms_sim": 15.272625,
+          "cycles_median": 975216.0,
+          "stack_hwm_bytes": 1492.0
+        },
+        "ECDSA-P256/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 18.1860625,
+          "p95_ms_sim": 18.59475,
+          "cycles_median": 1163992.0,
+          "stack_hwm_bytes": 1596.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 51336,
+        "static_ram_bytes": 9912,
+        "peak_ram_bytes": 61248
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm4-256k/all/59k",
+      "board": "renode-cm4-256k",
+      "role": "all",
+      "kind": "boundary_max_fail",
+      "ram_kib": 59,
+      "memory_budget": {
+        "ram_bytes": 60416,
+        "flash_bytes": 1048576
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 60416",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-cm4-256k_all-59k_20261204T120005Z_b5af11f2"
+        }
+      ],
+      "runs": [
+        "sim_renode-cm4-256k_all-59k_20261204T120005Z_b5af11f2"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm4-256k_all-59k_20261204T115028Z_92d3ff1f",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "decision": "FAIL_MEMORY"
+    },
+    {
+      "id": "renode-cm0p-32k/all/32k",
+      "board": "renode-cm0p-32k",
+      "role": "all",
+      "kind": "nominal",
+      "ram_kib": 32,
+      "memory_budget": {
+        "ram_bytes": 32768,
+        "flash_bytes": 262144
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 32768",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-cm0p-32k_all-32k_20261204T120018Z_2c070a35"
+        }
+      ],
+      "runs": [
+        "sim_renode-cm0p-32k_all-32k_20261204T120018Z_2c070a35"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm0p-32k_all-32k_20261204T103057Z_87ddd60a",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_all-32k_20261204T103726Z_e669ebbc",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_all-32k_20261204T115055Z_d43140ef",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "decision": "FAIL_MEMORY"
+    },
+    {
+      "id": "renode-cm0p-32k/all/61k",
+      "board": "renode-cm0p-32k",
+      "role": "all",
+      "kind": "boundary_min_ok",
+      "ram_kib": 61,
+      "memory_budget": {
+        "ram_bytes": 62464,
+        "flash_bytes": 262144
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-cm0p-32k_all-61k_20261204T120412Z_7968cb31",
+        "sim_renode-cm0p-32k_all-61k_20261204T120814Z_8c0e7f3b",
+        "sim_renode-cm0p-32k_all-61k_20261204T121210Z_348f8ba9"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm0p-32k_all-61k_20261204T115129Z_e1386b88",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-KEM-512/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 18.2195,
+          "p95_ms_sim": 20.0905,
+          "cycles_median": 875190.0,
+          "stack_hwm_bytes": 10280.0
+        },
+        "ML-KEM-512/encaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 22.405,
+          "p95_ms_sim": 24.276125,
+          "cycles_median": 1076088.0,
+          "stack_hwm_bytes": 12952.0
+        },
+        "ML-KEM-512/decaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 28.28775,
+          "p95_ms_sim": 30.158146,
+          "cycles_median": 1358562.0,
+          "stack_hwm_bytes": 16456.0
+        },
+        "ML-DSA-44/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 80.7955,
+          "p95_ms_sim": 80.800146,
+          "cycles_median": 3878868.0,
+          "stack_hwm_bytes": 28816.0
+        },
+        "ML-DSA-44/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 288.130125,
+          "p95_ms_sim": 808.640437,
+          "cycles_median": 13830930.0,
+          "stack_hwm_bytes": 51480.0
+        },
+        "ML-DSA-44/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 91.1558125,
+          "p95_ms_sim": 91.163146,
+          "cycles_median": 4376160.0,
+          "stack_hwm_bytes": 30792.0
+        },
+        "ML-DSA-44+SHA-256/fw_verify_valid": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 261.732625,
+          "p95_ms_sim": 261.733396,
+          "cycles_median": 12566179.0,
+          "stack_hwm_bytes": 32304.0
+        },
+        "ML-DSA-44+SHA-256/fw_verify_tampered": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 261.732896,
+          "p95_ms_sim": 261.733646,
+          "cycles_median": 12566322.0,
+          "stack_hwm_bytes": 32304.0
+        },
+        "ECDH-P256/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 147.1060625,
+          "p95_ms_sim": 147.178396,
+          "cycles_median": 7061802.0,
+          "stack_hwm_bytes": 1544.0
+        },
+        "ECDH-P256/shared": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 147.3278125,
+          "p95_ms_sim": 147.399271,
+          "cycles_median": 14143815.5,
+          "stack_hwm_bytes": 1488.0
+        },
+        "ECDSA-P256/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 149.651771,
+          "p95_ms_sim": 149.729271,
+          "cycles_median": 7183989.5,
+          "stack_hwm_bytes": 1584.0
+        },
+        "ECDSA-P256/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 167.9411875,
+          "p95_ms_sim": 173.703,
+          "cycles_median": 8061867.0,
+          "stack_hwm_bytes": 1676.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 51512,
+        "static_ram_bytes": 9912,
+        "peak_ram_bytes": 61424
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-cm0p-32k/all/60k",
+      "board": "renode-cm0p-32k",
+      "role": "all",
+      "kind": "boundary_max_fail",
+      "ram_kib": 60,
+      "memory_budget": {
+        "ram_bytes": 61440,
+        "flash_bytes": 262144
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 61440",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-cm0p-32k_all-60k_20261204T120034Z_b96ab766"
+        }
+      ],
+      "runs": [
+        "sim_renode-cm0p-32k_all-60k_20261204T120034Z_b96ab766"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-cm0p-32k_all-60k_20261204T115106Z_5482f916",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "decision": "FAIL_MEMORY"
+    },
+    {
+      "id": "renode-rv32-400k/all/400k",
+      "board": "renode-rv32-400k",
+      "role": "all",
+      "kind": "nominal",
+      "ram_kib": 400,
+      "memory_budget": {
+        "ram_bytes": 409600,
+        "flash_bytes": 4194304
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-rv32-400k_all-400k_20261204T120153Z_8dd9c03d",
+        "sim_renode-rv32-400k_all-400k_20261204T120304Z_e1f3cbe0",
+        "sim_renode-rv32-400k_all-400k_20261204T120416Z_ffa956ec"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-rv32-400k_all-400k_20261204T103046Z_173483b3",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-rv32-400k_all-400k_20261204T103714Z_366b9e55",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_renode-rv32-400k_all-400k_20261204T115134Z_4d50441f",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-KEM-512/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 5.100694,
+          "p95_ms_sim": 5.102756,
+          "cycles_median": 816204.0,
+          "stack_hwm_bytes": 10256.0
+        },
+        "ML-KEM-512/encaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 5.855919,
+          "p95_ms_sim": 5.857981,
+          "cycles_median": 937038.0,
+          "stack_hwm_bytes": 12928.0
+        },
+        "ML-KEM-512/decaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 7.280463,
+          "p95_ms_sim": 7.282525,
+          "cycles_median": 1165202.0,
+          "stack_hwm_bytes": 16400.0
+        },
+        "ML-DSA-44/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 19.81245,
+          "p95_ms_sim": 19.813131,
+          "cycles_median": 3170085.0,
+          "stack_hwm_bytes": 28800.0
+        },
+        "ML-DSA-44/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 48.8560715,
+          "p95_ms_sim": 120.071413,
+          "cycles_median": 7817062.5,
+          "stack_hwm_bytes": 51328.0
+        },
+        "ML-DSA-44/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 20.2907905,
+          "p95_ms_sim": 20.291475,
+          "cycles_median": 3246617.5,
+          "stack_hwm_bytes": 30736.0
+        },
+        "ML-DSA-44+SHA-256/fw_verify_valid": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 63.365444,
+          "p95_ms_sim": 63.365444,
+          "cycles_median": 10140026.0,
+          "stack_hwm_bytes": 32240.0
+        },
+        "ML-DSA-44+SHA-256/fw_verify_tampered": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 63.3654625,
+          "p95_ms_sim": 63.365463,
+          "cycles_median": 10140159.0,
+          "stack_hwm_bytes": 32240.0
+        },
+        "ECDH-P256/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 24.4369815,
+          "p95_ms_sim": 24.473687,
+          "cycles_median": 3910013.0,
+          "stack_hwm_bytes": 1420.0
+        },
+        "ECDH-P256/shared": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 24.4665,
+          "p95_ms_sim": 24.505656,
+          "cycles_median": 7828298.0,
+          "stack_hwm_bytes": 1372.0
+        },
+        "ECDSA-P256/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 25.3886375,
+          "p95_ms_sim": 25.43175,
+          "cycles_median": 4062273.0,
+          "stack_hwm_bytes": 1468.0
+        },
+        "ECDSA-P256/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 28.9656155,
+          "p95_ms_sim": 29.772525,
+          "cycles_median": 4634589.5,
+          "stack_hwm_bytes": 1516.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 51328,
+        "static_ram_bytes": 9908,
+        "peak_ram_bytes": 61236
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-rv32-400k/all/60k",
+      "board": "renode-rv32-400k",
+      "role": "all",
+      "kind": "boundary_min_ok",
+      "ram_kib": 60,
+      "memory_budget": {
+        "ram_bytes": 61440,
+        "flash_bytes": 4194304
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_renode-rv32-400k_all-60k_20261204T120204Z_ba7042de",
+        "sim_renode-rv32-400k_all-60k_20261204T120255Z_cb209f14",
+        "sim_renode-rv32-400k_all-60k_20261204T120346Z_7f1fc56d"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-rv32-400k_all-60k_20261204T115205Z_01bc2b95",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-KEM-512/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 5.1006065,
+          "p95_ms_sim": 5.102781,
+          "cycles_median": 816190.0,
+          "stack_hwm_bytes": 10256.0
+        },
+        "ML-KEM-512/encaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 5.8558315,
+          "p95_ms_sim": 5.858006,
+          "cycles_median": 937024.0,
+          "stack_hwm_bytes": 12928.0
+        },
+        "ML-KEM-512/decaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 7.280375,
+          "p95_ms_sim": 7.28255,
+          "cycles_median": 1165188.0,
+          "stack_hwm_bytes": 16400.0
+        },
+        "ML-DSA-44/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 19.8124185,
+          "p95_ms_sim": 19.813213,
+          "cycles_median": 3170080.0,
+          "stack_hwm_bytes": 28800.0
+        },
+        "ML-DSA-44/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 55.200456,
+          "p95_ms_sim": 131.524606,
+          "cycles_median": 8832164.0,
+          "stack_hwm_bytes": 51328.0
+        },
+        "ML-DSA-44/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 20.290753,
+          "p95_ms_sim": 20.29135,
+          "cycles_median": 3246611.5,
+          "stack_hwm_bytes": 30736.0
+        },
+        "ML-DSA-44+SHA-256/fw_verify_valid": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 63.365444,
+          "p95_ms_sim": 63.365444,
+          "cycles_median": 10140026.0,
+          "stack_hwm_bytes": 32240.0
+        },
+        "ML-DSA-44+SHA-256/fw_verify_tampered": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 63.3654625,
+          "p95_ms_sim": 63.365463,
+          "cycles_median": 10140159.0,
+          "stack_hwm_bytes": 32240.0
+        },
+        "ECDH-P256/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 24.4336845,
+          "p95_ms_sim": 24.472032,
+          "cycles_median": 3909485.5,
+          "stack_hwm_bytes": 1420.0
+        },
+        "ECDH-P256/shared": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 24.466672,
+          "p95_ms_sim": 24.509562,
+          "cycles_median": 7829105.0,
+          "stack_hwm_bytes": 1372.0
+        },
+        "ECDSA-P256/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 25.3872775,
+          "p95_ms_sim": 25.437013,
+          "cycles_median": 4062055.5,
+          "stack_hwm_bytes": 1468.0
+        },
+        "ECDSA-P256/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 28.9744595,
+          "p95_ms_sim": 29.82185,
+          "cycles_median": 4636004.5,
+          "stack_hwm_bytes": 1516.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 51328,
+        "static_ram_bytes": 9908,
+        "peak_ram_bytes": 61236
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "renode-rv32-400k/all/56k",
+      "board": "renode-rv32-400k",
+      "role": "all",
+      "kind": "boundary_max_fail",
+      "ram_kib": 56,
+      "memory_budget": {
+        "ram_bytes": 57344,
+        "flash_bytes": 4194304
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 57344",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-rv32-400k_all-56k_20261204T120125Z_0dbaa7b2"
+        }
+      ],
+      "runs": [
+        "sim_renode-rv32-400k_all-56k_20261204T120125Z_0dbaa7b2"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_renode-rv32-400k_all-56k_20261204T115200Z_2321d335",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "decision": "FAIL_MEMORY"
+    },
+    {
+      "id": "esp32-qemu/kem",
+      "board": "esp32-qemu",
+      "role": "kem",
+      "kind": "nominal",
+      "ram_kib": null,
+      "memory_budget": {
+        "stack_bytes": 65536,
+        "note": "operations run in a statically allocated 64 KiB task stack; the image links and boots, so static RAM fits the chip"
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_esp32-qemu_selftest_20261204T121225Z_c296d653",
+        "sim_esp32-qemu_selftest_20261204T121239Z_66d21074",
+        "sim_esp32-qemu_selftest_20261204T121254Z_6e086891"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_esp32-qemu_selftest_20261204T083548Z_46a18ad8",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_esp32-qemu_selftest_20261204T083821Z_d2d31454",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_esp32-qemu_selftest_20261204T094813Z_952f0ed0",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-KEM-512/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 0.516,
+          "p95_ms_sim": 0.648,
+          "cycles_median": 125119.5,
+          "stack_hwm_bytes": 9728.0
+        },
+        "ML-KEM-512/encaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 0.477,
+          "p95_ms_sim": 0.561,
+          "cycles_median": 115089.5,
+          "stack_hwm_bytes": 12384.0
+        },
+        "ML-KEM-512/decaps": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 0.459,
+          "p95_ms_sim": 0.53,
+          "cycles_median": 110930.0,
+          "stack_hwm_bytes": 15872.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 16064
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "esp32-qemu/sign",
+      "board": "esp32-qemu",
+      "role": "sign",
+      "kind": "nominal",
+      "ram_kib": null,
+      "memory_budget": {
+        "stack_bytes": 65536,
+        "note": "operations run in a statically allocated 64 KiB task stack; the image links and boots, so static RAM fits the chip"
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_esp32-qemu_selftest_20261204T121225Z_c296d653",
+        "sim_esp32-qemu_selftest_20261204T121239Z_66d21074",
+        "sim_esp32-qemu_selftest_20261204T121254Z_6e086891"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_esp32-qemu_selftest_20261204T083548Z_46a18ad8",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_esp32-qemu_selftest_20261204T083821Z_d2d31454",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_esp32-qemu_selftest_20261204T094813Z_952f0ed0",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-DSA-44/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 1.2335,
+          "p95_ms_sim": 1.328,
+          "cycles_median": 296620.0,
+          "stack_hwm_bytes": 28448.0
+        },
+        "ML-DSA-44/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 2.41,
+          "p95_ms_sim": 6.427,
+          "cycles_median": 579035.0,
+          "stack_hwm_bytes": 50944.0
+        },
+        "ML-DSA-44/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 1.117,
+          "p95_ms_sim": 1.197,
+          "cycles_median": 268680.0,
+          "stack_hwm_bytes": 30352.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 50944
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "esp32-qemu/verify",
+      "board": "esp32-qemu",
+      "role": "verify",
+      "kind": "nominal",
+      "ram_kib": null,
+      "memory_budget": {
+        "stack_bytes": 65536,
+        "note": "operations run in a statically allocated 64 KiB task stack; the image links and boots, so static RAM fits the chip"
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_esp32-qemu_selftest_20261204T121225Z_c296d653",
+        "sim_esp32-qemu_selftest_20261204T121239Z_66d21074",
+        "sim_esp32-qemu_selftest_20261204T121254Z_6e086891"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_esp32-qemu_selftest_20261204T083548Z_46a18ad8",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_esp32-qemu_selftest_20261204T083821Z_d2d31454",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_esp32-qemu_selftest_20261204T094813Z_952f0ed0",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ML-DSA-44+SHA-256/fw_verify_valid": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 9.985,
+          "p95_ms_sim": 10.852,
+          "cycles_median": 2398795.0,
+          "stack_hwm_bytes": 31760.0
+        },
+        "ML-DSA-44+SHA-256/fw_verify_tampered": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 10.0025,
+          "p95_ms_sim": 10.947,
+          "cycles_median": 2402895.0,
+          "stack_hwm_bytes": 31760.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 31760
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "esp32-qemu/classical",
+      "board": "esp32-qemu",
+      "role": "classical",
+      "kind": "nominal",
+      "ram_kib": null,
+      "memory_budget": {
+        "stack_bytes": 65536,
+        "note": "operations run in a statically allocated 64 KiB task stack; the image links and boots, so static RAM fits the chip"
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_esp32-qemu_selftest_20261204T121225Z_c296d653",
+        "sim_esp32-qemu_selftest_20261204T121239Z_66d21074",
+        "sim_esp32-qemu_selftest_20261204T121254Z_6e086891"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_esp32-qemu_selftest_20261204T083548Z_46a18ad8",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_esp32-qemu_selftest_20261204T083821Z_d2d31454",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        },
+        {
+          "run": "sim_esp32-qemu_selftest_20261204T094813Z_952f0ed0",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ECDH-P256/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 5.7305,
+          "p95_ms_sim": 6.434,
+          "cycles_median": 1376190.0,
+          "stack_hwm_bytes": 1104.0
+        },
+        "ECDH-P256/shared": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 5.723,
+          "p95_ms_sim": 6.632,
+          "cycles_median": 2741255.0,
+          "stack_hwm_bytes": 1040.0
+        },
+        "ECDSA-P256/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 5.8995,
+          "p95_ms_sim": 6.954,
+          "cycles_median": 1416910.0,
+          "stack_hwm_bytes": 1152.0
+        },
+        "ECDSA-P256/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 6.304,
+          "p95_ms_sim": 7.604,
+          "cycles_median": 1513925.0,
+          "stack_hwm_bytes": 1088.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 1248
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "unor3-simavr/classical",
+      "board": "unor3-simavr",
+      "role": "classical",
+      "kind": "nominal",
+      "ram_kib": null,
+      "memory_budget": {
+        "ram_bytes": 2048,
+        "flash_bytes": 32256
+      },
+      "failing_budgets": [],
+      "runs": [
+        "sim_unor3-simavr_classical_20261204T121622Z_ddb62051",
+        "sim_unor3-simavr_classical_20261204T121950Z_2be88291",
+        "sim_unor3-simavr_classical_20261204T131649Z_a9e8b9af"
+      ],
+      "excluded_runs": [
+        {
+          "run": "sim_unor3-simavr_classical_20261204T102630Z_2f0d1f6c",
+          "reason": "created before (or in the same second as) the plan was frozen: pilot data"
+        }
+      ],
+      "operations": {
+        "ECDH-P256/keygen": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 3303.3323745,
+          "p95_ms_sim": 3305.154312,
+          "cycles_median": 52853318.0,
+          "stack_hwm_bytes": 704.0
+        },
+        "ECDH-P256/shared": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 3307.102687,
+          "p95_ms_sim": 3309.392062,
+          "cycles_median": 52913643.0,
+          "stack_hwm_bytes": 664.0
+        },
+        "ECDSA-P256/sign": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 3365.4435935,
+          "p95_ms_sim": 3367.520125,
+          "cycles_median": 53847097.5,
+          "stack_hwm_bytes": 722.0
+        },
+        "ECDSA-P256/verify": {
+          "attempts": 300,
+          "failures": 0,
+          "failure_upper95": 0.00993608194445772,
+          "median_ms_sim": 3847.40225,
+          "p95_ms_sim": 3847.405625,
+          "cycles_median": 61558436.0,
+          "stack_hwm_bytes": 886.0
+        }
+      },
+      "memory": {
+        "peak_stack_bytes": 894,
+        "static_ram_bytes": 1072,
+        "peak_ram_bytes": 1966
+      },
+      "decision": "PASS"
+    },
+    {
+      "id": "unor3/kem",
+      "board": "unor3",
+      "role": "kem",
+      "kind": "nominal",
+      "ram_kib": null,
+      "memory_budget": {
+        "ram_bytes": 2048
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 2048",
+          "kind": "FAIL_MEMORY (argument, not attempted)",
+          "detail": "ML-KEM-512 keygen: adapter buffers alone need >= 2432 B, deficit >= 384 B before any stack or working memory"
+        }
+      ],
+      "runs": [],
+      "excluded_runs": [],
+      "decision": "UNSUPPORTED",
+      "evidence": "experiments/boundaries/unor3-pqc.json"
+    },
+    {
+      "id": "unor3/verify",
+      "board": "unor3",
+      "role": "verify",
+      "kind": "nominal",
+      "ram_kib": null,
+      "memory_budget": {
+        "ram_bytes": 2048
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 2048",
+          "kind": "FAIL_MEMORY (argument, not attempted)",
+          "detail": "ML-DSA-44 verify: adapter buffers alone need >= 3732 B, deficit >= 1684 B before any stack or working memory"
+        }
+      ],
+      "runs": [],
+      "excluded_runs": [],
+      "decision": "UNSUPPORTED",
+      "evidence": "experiments/boundaries/unor3-pqc.json"
+    },
+    {
+      "id": "unor3/sign",
+      "board": "unor3",
+      "role": "sign",
+      "kind": "nominal",
+      "ram_kib": null,
+      "memory_budget": {
+        "ram_bytes": 2048
+      },
+      "failing_budgets": [
+        {
+          "budget": "ram_bytes <= 2048",
+          "kind": "FAIL_MEMORY (argument, not attempted)",
+          "detail": "ML-DSA-44 sign: adapter buffers alone need >= 4980 B, deficit >= 2932 B before any stack or working memory"
+        }
+      ],
+      "runs": [],
+      "excluded_runs": [],
+      "decision": "UNSUPPORTED",
+      "evidence": "experiments/boundaries/unor3-pqc.json"
+    }
+  ],
+  "minima": [
+    {
+      "role": "all",
+      "board": "renode-cm0p-32k",
+      "smallest_pass": {
+        "id": "renode-cm0p-32k/all/61k",
+        "ram_kib": 61,
+        "peak_ram_bytes": 61424
+      },
+      "adjacent_failure": {
+        "id": "renode-cm0p-32k/all/60k",
+        "ram_kib": 60,
+        "decision": "FAIL_MEMORY",
+        "failing_budget": {
+          "budget": "ram_bytes <= 61440",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-cm0p-32k_all-60k_20261204T120034Z_b96ab766"
+        }
+      }
+    },
+    {
+      "role": "all",
+      "board": "renode-cm4-256k",
+      "smallest_pass": {
+        "id": "renode-cm4-256k/all/60k",
+        "ram_kib": 60,
+        "peak_ram_bytes": 61248
+      },
+      "adjacent_failure": {
+        "id": "renode-cm4-256k/all/59k",
+        "ram_kib": 59,
+        "decision": "FAIL_MEMORY",
+        "failing_budget": {
+          "budget": "ram_bytes <= 60416",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-cm4-256k_all-59k_20261204T120005Z_b5af11f2"
+        }
+      }
+    },
+    {
+      "role": "all",
+      "board": "renode-rv32-400k",
+      "smallest_pass": {
+        "id": "renode-rv32-400k/all/60k",
+        "ram_kib": 60,
+        "peak_ram_bytes": 61236
+      },
+      "adjacent_failure": {
+        "id": "renode-rv32-400k/all/56k",
+        "ram_kib": 56,
+        "decision": "FAIL_MEMORY",
+        "failing_budget": {
+          "budget": "ram_bytes <= 57344",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-rv32-400k_all-56k_20261204T120125Z_0dbaa7b2"
+        }
+      }
+    },
+    {
+      "role": "classical",
+      "board": "renode-cm0p-32k",
+      "smallest_pass": {
+        "id": "renode-cm0p-32k/classical/2k",
+        "ram_kib": 2,
+        "peak_ram_bytes": 1964
+      },
+      "adjacent_failure": {
+        "id": "renode-cm0p-32k/classical/1k",
+        "ram_kib": 1,
+        "decision": "FAIL_MEMORY",
+        "failing_budget": {
+          "budget": "ram_bytes <= 1024",
+          "detail": "stack grew below the RAM origin 0x20000000: 27 unmapped addresses down to 0x1fffff84 in renode.log",
+          "run": "sim_renode-cm0p-32k_classical-1k_20261204T115600Z_8daccc84"
+        }
+      }
+    },
+    {
+      "role": "classical",
+      "board": "renode-cm4-256k",
+      "smallest_pass": {
+        "id": "renode-cm4-256k/classical/2k",
+        "ram_kib": 2,
+        "peak_ram_bytes": 1892
+      },
+      "adjacent_failure": {
+        "id": "renode-cm4-256k/classical/1k",
+        "ram_kib": 1,
+        "decision": "FAIL_MEMORY",
+        "failing_budget": {
+          "budget": "ram_bytes <= 1024",
+          "detail": "stack grew below the RAM origin 0x20000000: 30 unmapped addresses down to 0x1fffff78 in renode.log",
+          "run": "sim_renode-cm4-256k_classical-1k_20261204T115512Z_88786dde"
+        }
+      }
+    },
+    {
+      "role": "classical",
+      "board": "renode-rv32-400k",
+      "smallest_pass": {
+        "id": "renode-rv32-400k/classical/4k",
+        "ram_kib": 4,
+        "peak_ram_bytes": 1816
+      },
+      "adjacent_failure": null
+    },
+    {
+      "role": "kem",
+      "board": "renode-cm0p-32k",
+      "smallest_pass": {
+        "id": "renode-cm0p-32k/kem/20k",
+        "ram_kib": 20,
+        "peak_ram_bytes": 19720
+      },
+      "adjacent_failure": {
+        "id": "renode-cm0p-32k/kem/19k",
+        "ram_kib": 19,
+        "decision": "FAIL_MEMORY",
+        "failing_budget": {
+          "budget": "ram_bytes <= 19456",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-cm0p-32k_kem-19k_20261204T115538Z_61e5245f"
+        }
+      }
+    },
+    {
+      "role": "kem",
+      "board": "renode-cm4-256k",
+      "smallest_pass": {
+        "id": "renode-cm4-256k/kem/20k",
+        "ram_kib": 20,
+        "peak_ram_bytes": 19672
+      },
+      "adjacent_failure": {
+        "id": "renode-cm4-256k/kem/19k",
+        "ram_kib": 19,
+        "decision": "FAIL_MEMORY",
+        "failing_budget": {
+          "budget": "ram_bytes <= 19456",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-cm4-256k_kem-19k_20261204T115353Z_4d3f3b29"
+        }
+      }
+    },
+    {
+      "role": "kem",
+      "board": "renode-rv32-400k",
+      "smallest_pass": {
+        "id": "renode-rv32-400k/kem/20k",
+        "ram_kib": 20,
+        "peak_ram_bytes": 19644
+      },
+      "adjacent_failure": {
+        "id": "renode-rv32-400k/kem/16k",
+        "ram_kib": 16,
+        "decision": "FAIL_MEMORY",
+        "failing_budget": {
+          "budget": "ram_bytes <= 16384",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-rv32-400k_kem-16k_20261204T115631Z_96e9f31b"
+        }
+      }
+    },
+    {
+      "role": "sign",
+      "board": "renode-cm0p-32k",
+      "smallest_pass": {
+        "id": "renode-cm0p-32k/sign/57k",
+        "ram_kib": 57,
+        "peak_ram_bytes": 57768
+      },
+      "adjacent_failure": {
+        "id": "renode-cm0p-32k/sign/56k",
+        "ram_kib": 56,
+        "decision": "FAIL_MEMORY",
+        "failing_budget": {
+          "budget": "ram_bytes <= 57344",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-cm0p-32k_sign-56k_20261204T115551Z_2e9669bf"
+        }
+      }
+    },
+    {
+      "role": "sign",
+      "board": "renode-cm4-256k",
+      "smallest_pass": {
+        "id": "renode-cm4-256k/sign/57k",
+        "ram_kib": 57,
+        "peak_ram_bytes": 57600
+      },
+      "adjacent_failure": {
+        "id": "renode-cm4-256k/sign/56k",
+        "ram_kib": 56,
+        "decision": "FAIL_MEMORY",
+        "failing_budget": {
+          "budget": "ram_bytes <= 57344",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-cm4-256k_sign-56k_20261204T115419Z_ec2c1f8f"
+        }
+      }
+    },
+    {
+      "role": "sign",
+      "board": "renode-rv32-400k",
+      "smallest_pass": {
+        "id": "renode-rv32-400k/sign/60k",
+        "ram_kib": 60,
+        "peak_ram_bytes": 57596
+      },
+      "adjacent_failure": {
+        "id": "renode-rv32-400k/sign/56k",
+        "ram_kib": 56,
+        "decision": "FAIL_MEMORY",
+        "failing_budget": {
+          "budget": "ram_bytes <= 57344",
+          "detail": "stack reached the 64-byte guard band above .bss",
+          "run": "sim_renode-rv32-400k_sign-56k_20261204T115850Z_6b2adbd1"
+        }
+      }
+    },
+    {
+      "role": "verify",
+      "board": "renode-cm0p-32k",
+      "smallest_pass": {
+        "id": "renode-cm0p-32k/verify/32k",
+        "ram_kib": 32,
+        "peak_ram_bytes": 32360
+      },
+      "adjacent_failure": {
+        "id": "renode-cm0p-32k/verify/31k",
+        "ram_kib": 31,
+        "decision": "FAIL_MEMORY",
+        "failing_budget": {
+          "budget": "ram_bytes <= 31744",
+          "detail": "stack grew below the RAM origin 0x20000000: 55 unmapped addresses down to 0x1fffff14 in renode.log",
+          "run": "sim_renode-cm0p-32k_verify-31k_20261204T115543Z_c8f06383"
+        }
+      }
+    },
+    {
+      "role": "verify",
+      "board": "renode-cm4-256k",
+      "smallest_pass": {
+        "id": "renode-cm4-256k/verify/32k",
+        "ram_kib": 32,
+        "peak_ram_bytes": 32256
+      },
+      "adjacent_failure": {
+        "id": "renode-cm4-256k/verify/31k",
+        "ram_kib": 31,
+        "decision": "FAIL_MEMORY",
+        "failing_budget": {
+          "budget": "ram_bytes <= 31744",
+          "detail": "stack grew below the RAM origin 0x20000000: 24 unmapped addresses down to 0x1fffff90 in renode.log",
+          "run": "sim_renode-cm4-256k_verify-31k_20261204T115353Z_a778c897"
+        }
+      }
+    },
+    {
+      "role": "verify",
+      "board": "renode-rv32-400k",
+      "smallest_pass": {
+        "id": "renode-rv32-400k/verify/32k",
+        "ram_kib": 32,
+        "peak_ram_bytes": 32268
+      },
+      "adjacent_failure": {
+        "id": "renode-rv32-400k/verify/28k",
+        "ram_kib": 28,
+        "decision": "FAIL_MEMORY",
+        "failing_budget": {
+          "budget": "ram_bytes <= 28672",
+          "detail": "stack grew below the RAM origin 0x80000000: 807 unmapped addresses down to 0x7ffff37f in renode.log",
+          "run": "sim_renode-rv32-400k_verify-28k_20261204T115744Z_d5d1e5d9"
+        }
+      }
+    }
+  ]
+}

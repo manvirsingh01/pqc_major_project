@@ -1,0 +1,14 @@
+{
+  "name": "benchcore",
+  "version": "0.1.0",
+  "description": "Portable PQC benchmark harness: algorithm registry, timing, stack/heap metering, reliability checks, session and firmware-verification scenarios, JSON-lines output.",
+  "dependencies": [
+    { "name": "pqclean" },
+    { "name": "monocypher" }
+  ],
+  "build": {
+    "srcDir": "src",
+    "includeDir": "include",
+    "libArchive": false
+  }
+}

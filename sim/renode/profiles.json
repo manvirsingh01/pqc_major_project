@@ -1,0 +1,44 @@
+{
+  "_comment": "Fabricated Renode profiles for the Phase 6 sweep. Each is a CPU core + clock + linker-visible RAM/flash, NOT a model of a real board or SKU (SIMULATION_GUIDE: never infer a family's RAM from its name). 'like' only says which catalogue entry inspired the size. RAM sweeps vary ram_kib from these defaults. ram_step_kib (default 1) is the sweep resolution.",
+  "cm4-256k": {
+    "arch": "cortex-m",
+    "cpu": "cortex-m4",
+    "cflags": [
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-mfloat-abi=soft"
+    ],
+    "mhz": 64,
+    "flash_kib": 1024,
+    "ram_kib": 256,
+    "like": "nRF52840 DK (M4F, 256 KiB / 1 MiB)"
+  },
+  "cm0p-32k": {
+    "arch": "cortex-m",
+    "cpu": "cortex-m0+",
+    "cflags": [
+      "-mcpu=cortex-m0plus",
+      "-mthumb",
+      "-mfloat-abi=soft"
+    ],
+    "mhz": 48,
+    "flash_kib": 256,
+    "ram_kib": 32,
+    "like": "SAMD21 M0+ (32 KB / 256 KB), catalogue rating B"
+  },
+  "rv32-400k": {
+    "arch": "riscv",
+    "cpu": "rv32imac_zicsr_zifencei",
+    "cflags": [
+      "-march=rv32imac_zicsr_zifencei",
+      "-mabi=ilp32",
+      "-mcmodel=medlow"
+    ],
+    "mhz": 160,
+    "flash_kib": 4096,
+    "ram_kib": 400,
+    "like": "ESP32-C3 (RV32IMC, 400 KB SRAM), core only",
+    "ram_step_kib": 4,
+    "ram_step_reason": "Renode 1.17.1's RiscV32 model hangs at platform load when a memory region is not a multiple of 4 KiB (found 2026-12-04: 0xc000/0xd000 load, 0xc800/0x4c00 hang)"
+  }
+}

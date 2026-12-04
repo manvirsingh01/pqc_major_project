@@ -1,0 +1,46 @@
+{
+  "run_id": "40ef0462",
+  "environment": "simulation",
+  "status": "complete",
+  "outcome": "ok",
+  "operations": [
+    {
+      "stage": "D",
+      "alg": "ML-DSA-44+SHA-256",
+      "op": "fw_verify_valid",
+      "warmups_excluded": 10,
+      "attempts": 100,
+      "successes": 100,
+      "failures": 0,
+      "failure_fraction": 0.0,
+      "failure_upper95": 0.029513049607039932,
+      "median_ns": 261731823.0,
+      "p95_ns": 261732645,
+      "min_ns": 261730875,
+      "max_ns": 261733271,
+      "cycles": 12566131.0,
+      "stack_hwm_bytes": 32352.0,
+      "heap_peak_bytes": 0.0,
+      "energy_uj": null
+    },
+    {
+      "stage": "D",
+      "alg": "ML-DSA-44+SHA-256",
+      "op": "fw_verify_tampered",
+      "warmups_excluded": 10,
+      "attempts": 100,
+      "successes": 100,
+      "failures": 0,
+      "failure_fraction": 0.0,
+      "failure_upper95": 0.029513049607039932,
+      "median_ns": 261732021.0,
+      "p95_ns": 261732895,
+      "min_ns": 261731125,
+      "max_ns": 261733146,
+      "cycles": 12566280.0,
+      "stack_hwm_bytes": 32352.0,
+      "heap_peak_bytes": 0.0,
+      "energy_uj": null
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Arduino Uno R3 lab CLI (docs/HARDWARE_UNO_GUIDE.md). Thin wrapper over scripts/run_hw_uno.py.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+PY=${PYTHON:-.venv/bin/python}; [ -x "$PY" ] || PY=python3
+export PLATFORMIO_CORE_DIR=${PLATFORMIO_CORE_DIR:-$PWD/.toolchains/platformio}
+cmd=${1:-help}; shift || true
+case "$cmd" in
+  setup)   "$PY" -m platformio pkg install -g -t platformio/toolchain-atmelavr -t platformio/tool-avrdude ;;
+  ports)   "$PY" -c 'from serial.tools import list_ports
+for p in list_ports.comports():
+    if p.vid == 0x2341 or (p.vid == 0x1a86 and p.pid == 0x7523): print(p.device, f"{p.vid:04x}:{p.pid:04x}", p.serial_number)' ;;
+  build)   "$PY" -c 'import sys; sys.path.insert(0,"scripts"); import run_simavr as r; e,_=r.build(10,100); print(e, r.sections(e))' ;;
+  check)   d=$(mktemp -d); "$PY" scripts/run_hw_uno.py --port "${1:?port}" --warmups 1 --iterations 2 --raw-root "$d" --output "$d/x.csv"; echo "smoke run kept in $d (not in results/)" ;;
+  flash|bench-classical)
+           "$PY" scripts/run_hw_uno.py --port "${1:?port}" "${@:2}" && "$PY" scripts/uno_pqc_boundary.py --force ;;
+  summary) "$PY" scripts/analyse_results.py results/raw/hw_unor3_classical_* --pool --output results/processed/unor3-hw-classical-pooled.csv ;;
+  *) echo "usage: hardware-lab/uno-r3 setup|ports|build|check PORT|bench-classical PORT|summary"
+     echo "PQC is never attempted on this board: see experiments/boundaries/unor3-pqc.json" ;;
+esac

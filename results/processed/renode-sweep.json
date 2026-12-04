@@ -1,0 +1,804 @@
+{
+  "environment": "simulation",
+  "simulator": "Renode v1.17.1",
+  "generated_utc": "2026-12-04T11:52:05+00:00",
+  "caveat": "fabricated Renode profiles (core + memory sizes only); boundaries are simulated FAIL_MEMORY boundaries at 1 KiB resolution (4 KiB on RV32, see profiles.json) under short runs, not physical-device minima",
+  "reference_runs": [],
+  "boundaries": [
+    {
+      "profile": "cm4-256k",
+      "role": "kem",
+      "searched_up_to_kib": 256,
+      "resolution_kib": 1,
+      "min_ok_kib": 20,
+      "max_fail_kib": 19,
+      "fail_kind_at_max_fail": "FAIL_MEMORY_runtime",
+      "static_ram_bytes_at_min_ok": 3296,
+      "peak_stack_bytes_at_min_ok": 16340,
+      "flash_bytes": 16532,
+      "probes": [
+        {
+          "run": "sim_renode-cm4-256k_kem-256k_20261204T112758Z_955cf7b5",
+          "ram_kib": 256,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-128k_20261204T112802Z_8655ebd0",
+          "ram_kib": 128,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-64k_20261204T112805Z_8abb067c",
+          "ram_kib": 64,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-32k_20261204T112808Z_928abc18",
+          "ram_kib": 32,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-16k_20261204T112811Z_83af14b4",
+          "ram_kib": 16,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-24k_20261204T112814Z_605648ae",
+          "ram_kib": 24,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-20k_20261204T112817Z_8563c8f9",
+          "ram_kib": 20,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-18k_20261204T112821Z_bf060441",
+          "ram_kib": 18,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm4-256k_kem-19k_20261204T112824Z_318ccc3e",
+          "ram_kib": 19,
+          "outcome": "FAIL_MEMORY_runtime"
+        }
+      ]
+    },
+    {
+      "profile": "cm4-256k",
+      "role": "verify",
+      "searched_up_to_kib": 256,
+      "resolution_kib": 1,
+      "min_ok_kib": 32,
+      "max_fail_kib": 31,
+      "fail_kind_at_max_fail": "FAIL_MEMORY_runtime",
+      "static_ram_bytes_at_min_ok": 32,
+      "peak_stack_bytes_at_min_ok": 32224,
+      "flash_bytes": 20968,
+      "probes": [
+        {
+          "run": "sim_renode-cm4-256k_verify-256k_20261204T112828Z_44b2ff41",
+          "ram_kib": 256,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_verify-128k_20261204T112832Z_e9cb02c2",
+          "ram_kib": 128,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_verify-64k_20261204T112836Z_ab5c10b7",
+          "ram_kib": 64,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_verify-32k_20261204T112839Z_0087efaf",
+          "ram_kib": 32,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_verify-16k_20261204T112843Z_e5cbdb77",
+          "ram_kib": 16,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm4-256k_verify-24k_20261204T112846Z_9ace0892",
+          "ram_kib": 24,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm4-256k_verify-28k_20261204T112849Z_957b6be1",
+          "ram_kib": 28,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm4-256k_verify-30k_20261204T112852Z_b7b8470e",
+          "ram_kib": 30,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm4-256k_verify-31k_20261204T112856Z_9dcf4cd7",
+          "ram_kib": 31,
+          "outcome": "FAIL_MEMORY_runtime"
+        }
+      ]
+    },
+    {
+      "profile": "cm4-256k",
+      "role": "sign",
+      "searched_up_to_kib": 256,
+      "resolution_kib": 1,
+      "min_ok_kib": 57,
+      "max_fail_kib": 56,
+      "fail_kind_at_max_fail": "FAIL_MEMORY_runtime",
+      "static_ram_bytes_at_min_ok": 6320,
+      "peak_stack_bytes_at_min_ok": 51244,
+      "flash_bytes": 20552,
+      "probes": [
+        {
+          "run": "sim_renode-cm4-256k_sign-256k_20261204T112900Z_b90b60dc",
+          "ram_kib": 256,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_sign-128k_20261204T112904Z_da7a0326",
+          "ram_kib": 128,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_sign-64k_20261204T112908Z_d842e56f",
+          "ram_kib": 64,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_sign-32k_20261204T112911Z_8f9f3f46",
+          "ram_kib": 32,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm4-256k_sign-48k_20261204T112915Z_f8e055d2",
+          "ram_kib": 48,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm4-256k_sign-56k_20261204T112918Z_d6a2f4ee",
+          "ram_kib": 56,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm4-256k_sign-60k_20261204T112921Z_fb0c14e3",
+          "ram_kib": 60,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_sign-58k_20261204T112925Z_f9aa7539",
+          "ram_kib": 58,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_sign-57k_20261204T112929Z_3c436efd",
+          "ram_kib": 57,
+          "outcome": "ok"
+        }
+      ]
+    },
+    {
+      "profile": "cm4-256k",
+      "role": "classical",
+      "searched_up_to_kib": 256,
+      "resolution_kib": 1,
+      "min_ok_kib": 2,
+      "max_fail_kib": 1,
+      "fail_kind_at_max_fail": "FAIL_MEMORY_runtime",
+      "static_ram_bytes_at_min_ok": 352,
+      "peak_stack_bytes_at_min_ok": 1540,
+      "flash_bytes": 16572,
+      "probes": [
+        {
+          "run": "sim_renode-cm4-256k_classical-256k_20261204T112933Z_3773fab9",
+          "ram_kib": 256,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_classical-128k_20261204T112936Z_658545d4",
+          "ram_kib": 128,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_classical-64k_20261204T112940Z_6fb292b9",
+          "ram_kib": 64,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_classical-32k_20261204T112943Z_86efe9bf",
+          "ram_kib": 32,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_classical-16k_20261204T112946Z_d84bbdf8",
+          "ram_kib": 16,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_classical-8k_20261204T112949Z_5e590bfb",
+          "ram_kib": 8,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_classical-4k_20261204T112953Z_e0b4761b",
+          "ram_kib": 4,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_classical-2k_20261204T112956Z_a8b109be",
+          "ram_kib": 2,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_classical-1k_20261204T112959Z_61fbd502",
+          "ram_kib": 1,
+          "outcome": "FAIL_MEMORY_runtime"
+        }
+      ]
+    },
+    {
+      "profile": "cm0p-32k",
+      "role": "kem",
+      "searched_up_to_kib": 32,
+      "resolution_kib": 1,
+      "min_ok_kib": 20,
+      "max_fail_kib": 19,
+      "fail_kind_at_max_fail": "FAIL_MEMORY_runtime",
+      "static_ram_bytes_at_min_ok": 3296,
+      "peak_stack_bytes_at_min_ok": 16392,
+      "flash_bytes": 16044,
+      "probes": [
+        {
+          "run": "sim_renode-cm0p-32k_kem-32k_20261204T113002Z_418890c1",
+          "ram_kib": 32,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_kem-16k_20261204T113006Z_967ef2d5",
+          "ram_kib": 16,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_kem-24k_20261204T113009Z_1eee0e08",
+          "ram_kib": 24,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_kem-20k_20261204T113013Z_b2e729d9",
+          "ram_kib": 20,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_kem-18k_20261204T113016Z_cffcf7a5",
+          "ram_kib": 18,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_kem-19k_20261204T113019Z_2311fb33",
+          "ram_kib": 19,
+          "outcome": "FAIL_MEMORY_runtime"
+        }
+      ]
+    },
+    {
+      "profile": "cm0p-32k",
+      "role": "verify",
+      "searched_up_to_kib": 32,
+      "resolution_kib": 1,
+      "min_ok_kib": 32,
+      "max_fail_kib": 31,
+      "fail_kind_at_max_fail": "FAIL_MEMORY_runtime",
+      "static_ram_bytes_at_min_ok": 32,
+      "peak_stack_bytes_at_min_ok": 32296,
+      "flash_bytes": 21216,
+      "probes": [
+        {
+          "run": "sim_renode-cm0p-32k_verify-32k_20261204T113024Z_dd54d775",
+          "ram_kib": 32,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_verify-16k_20261204T113027Z_887e7581",
+          "ram_kib": 16,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_verify-24k_20261204T113030Z_a6837a76",
+          "ram_kib": 24,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_verify-28k_20261204T113033Z_ea51fd44",
+          "ram_kib": 28,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_verify-30k_20261204T113036Z_67a16ef0",
+          "ram_kib": 30,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_verify-31k_20261204T113040Z_e7e08d3b",
+          "ram_kib": 31,
+          "outcome": "FAIL_MEMORY_runtime"
+        }
+      ]
+    },
+    {
+      "profile": "cm0p-32k",
+      "role": "sign",
+      "searched_up_to_kib": 128,
+      "resolution_kib": 1,
+      "min_ok_kib": 57,
+      "max_fail_kib": 56,
+      "fail_kind_at_max_fail": "FAIL_MEMORY_runtime",
+      "static_ram_bytes_at_min_ok": 6320,
+      "peak_stack_bytes_at_min_ok": 51416,
+      "flash_bytes": 21616,
+      "probes": [
+        {
+          "run": "sim_renode-cm0p-32k_sign-128k_20261204T113045Z_921571d7",
+          "ram_kib": 128,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_sign-64k_20261204T113051Z_addb30f6",
+          "ram_kib": 64,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_sign-32k_20261204T113054Z_31d82b00",
+          "ram_kib": 32,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_sign-48k_20261204T113057Z_221bf6be",
+          "ram_kib": 48,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_sign-56k_20261204T113101Z_f8252bec",
+          "ram_kib": 56,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_sign-60k_20261204T113105Z_7aef105c",
+          "ram_kib": 60,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_sign-58k_20261204T113111Z_7c3de1b6",
+          "ram_kib": 58,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_sign-57k_20261204T113117Z_826210a2",
+          "ram_kib": 57,
+          "outcome": "ok"
+        }
+      ]
+    },
+    {
+      "profile": "cm0p-32k",
+      "role": "classical",
+      "searched_up_to_kib": 32,
+      "resolution_kib": 1,
+      "min_ok_kib": 2,
+      "max_fail_kib": 1,
+      "fail_kind_at_max_fail": "FAIL_MEMORY_runtime",
+      "static_ram_bytes_at_min_ok": 352,
+      "peak_stack_bytes_at_min_ok": 1612,
+      "flash_bytes": 15916,
+      "probes": [
+        {
+          "run": "sim_renode-cm0p-32k_classical-32k_20261204T113123Z_96a35c57",
+          "ram_kib": 32,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_classical-16k_20261204T113130Z_f4b695d1",
+          "ram_kib": 16,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_classical-8k_20261204T113137Z_b7017239",
+          "ram_kib": 8,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_classical-4k_20261204T113144Z_934e1f35",
+          "ram_kib": 4,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_classical-2k_20261204T113150Z_38a2e684",
+          "ram_kib": 2,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_classical-1k_20261204T113153Z_78b10509",
+          "ram_kib": 1,
+          "outcome": "FAIL_MEMORY_runtime"
+        }
+      ]
+    },
+    {
+      "profile": "rv32-400k",
+      "role": "kem",
+      "searched_up_to_kib": 400,
+      "resolution_kib": 4,
+      "min_ok_kib": 20,
+      "max_fail_kib": 16,
+      "fail_kind_at_max_fail": "FAIL_MEMORY_runtime",
+      "static_ram_bytes_at_min_ok": 3292,
+      "peak_stack_bytes_at_min_ok": 16352,
+      "flash_bytes": 19716,
+      "probes": [
+        {
+          "run": "sim_renode-rv32-400k_kem-400k_20261204T113157Z_15d24e2c",
+          "ram_kib": 400,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_kem-200k_20261204T113200Z_53461557",
+          "ram_kib": 200,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_kem-100k_20261204T113203Z_d558e7eb",
+          "ram_kib": 100,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_kem-52k_20261204T113207Z_578ed1e8",
+          "ram_kib": 52,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_kem-28k_20261204T113210Z_e07008a3",
+          "ram_kib": 28,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_kem-16k_20261204T113213Z_c4d3595d",
+          "ram_kib": 16,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-rv32-400k_kem-20k_20261204T113217Z_5d9012ed",
+          "ram_kib": 20,
+          "outcome": "ok"
+        }
+      ]
+    },
+    {
+      "profile": "rv32-400k",
+      "role": "verify",
+      "searched_up_to_kib": 400,
+      "resolution_kib": 4,
+      "min_ok_kib": 32,
+      "max_fail_kib": 28,
+      "fail_kind_at_max_fail": "FAIL_MEMORY_runtime",
+      "static_ram_bytes_at_min_ok": 28,
+      "peak_stack_bytes_at_min_ok": 32240,
+      "flash_bytes": 24264,
+      "probes": [
+        {
+          "run": "sim_renode-rv32-400k_verify-400k_20261204T113220Z_9e4aff9c",
+          "ram_kib": 400,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_verify-200k_20261204T113224Z_69f34100",
+          "ram_kib": 200,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_verify-100k_20261204T113227Z_4a4e4065",
+          "ram_kib": 100,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_verify-52k_20261204T113231Z_22a736f2",
+          "ram_kib": 52,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_verify-28k_20261204T114842Z_67ef1685",
+          "ram_kib": 28,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-rv32-400k_verify-40k_20261204T114846Z_15dfa3e3",
+          "ram_kib": 40,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_verify-32k_20261204T114850Z_f6b320a6",
+          "ram_kib": 32,
+          "outcome": "ok"
+        }
+      ]
+    },
+    {
+      "profile": "rv32-400k",
+      "role": "sign",
+      "searched_up_to_kib": 400,
+      "resolution_kib": 4,
+      "min_ok_kib": 60,
+      "max_fail_kib": 56,
+      "fail_kind_at_max_fail": "FAIL_MEMORY_runtime",
+      "static_ram_bytes_at_min_ok": 6316,
+      "peak_stack_bytes_at_min_ok": 51280,
+      "flash_bytes": 25120,
+      "probes": [
+        {
+          "run": "sim_renode-rv32-400k_sign-400k_20261204T114853Z_a6218e55",
+          "ram_kib": 400,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_sign-200k_20261204T114857Z_8c63174a",
+          "ram_kib": 200,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_sign-100k_20261204T114901Z_04f7f325",
+          "ram_kib": 100,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_sign-52k_20261204T114904Z_8b963123",
+          "ram_kib": 52,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-rv32-400k_sign-76k_20261204T114908Z_c2088328",
+          "ram_kib": 76,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_sign-64k_20261204T114912Z_74d16fa9",
+          "ram_kib": 64,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_sign-56k_20261204T114915Z_e7ccd6cb",
+          "ram_kib": 56,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-rv32-400k_sign-60k_20261204T114919Z_c27a53a6",
+          "ram_kib": 60,
+          "outcome": "ok"
+        }
+      ]
+    },
+    {
+      "profile": "rv32-400k",
+      "role": "classical",
+      "searched_up_to_kib": 400,
+      "resolution_kib": 4,
+      "min_ok_kib": 4,
+      "max_fail_kib": null,
+      "fail_kind_at_max_fail": null,
+      "static_ram_bytes_at_min_ok": 348,
+      "peak_stack_bytes_at_min_ok": 1468,
+      "flash_bytes": 18136,
+      "probes": [
+        {
+          "run": "sim_renode-rv32-400k_classical-400k_20261204T114922Z_452c8d37",
+          "ram_kib": 400,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_classical-200k_20261204T114926Z_73c00af3",
+          "ram_kib": 200,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_classical-100k_20261204T114930Z_6e87b4e8",
+          "ram_kib": 100,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_classical-52k_20261204T114934Z_3078d458",
+          "ram_kib": 52,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_classical-28k_20261204T114938Z_2a8ddf8b",
+          "ram_kib": 28,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_classical-16k_20261204T114941Z_7c665d5d",
+          "ram_kib": 16,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_classical-8k_20261204T114945Z_a4682d32",
+          "ram_kib": 8,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_classical-4k_20261204T114949Z_2ed8662b",
+          "ram_kib": 4,
+          "outcome": "ok"
+        }
+      ]
+    },
+    {
+      "profile": "cm4-256k",
+      "role": "all",
+      "searched_up_to_kib": 256,
+      "resolution_kib": 1,
+      "min_ok_kib": 60,
+      "max_fail_kib": 59,
+      "fail_kind_at_max_fail": "FAIL_MEMORY_runtime",
+      "static_ram_bytes_at_min_ok": 9912,
+      "peak_stack_bytes_at_min_ok": 51336,
+      "flash_bytes": 50744,
+      "probes": [
+        {
+          "run": "sim_renode-cm4-256k_all-256k_20261204T114956Z_18dd1c9b",
+          "ram_kib": 256,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_all-128k_20261204T115002Z_cf91997c",
+          "ram_kib": 128,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_all-64k_20261204T115007Z_d46f9b13",
+          "ram_kib": 64,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_all-32k_20261204T115010Z_29bcf964",
+          "ram_kib": 32,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm4-256k_all-48k_20261204T115014Z_68ba0298",
+          "ram_kib": 48,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm4-256k_all-56k_20261204T115017Z_6ef39f9f",
+          "ram_kib": 56,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm4-256k_all-60k_20261204T115022Z_d89ad93c",
+          "ram_kib": 60,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm4-256k_all-58k_20261204T115025Z_ec08b116",
+          "ram_kib": 58,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm4-256k_all-59k_20261204T115028Z_92d3ff1f",
+          "ram_kib": 59,
+          "outcome": "FAIL_MEMORY_runtime"
+        }
+      ]
+    },
+    {
+      "profile": "cm0p-32k",
+      "role": "all",
+      "searched_up_to_kib": 128,
+      "resolution_kib": 1,
+      "min_ok_kib": 61,
+      "max_fail_kib": 60,
+      "fail_kind_at_max_fail": "FAIL_MEMORY_runtime",
+      "static_ram_bytes_at_min_ok": 9912,
+      "peak_stack_bytes_at_min_ok": 51512,
+      "flash_bytes": 50900,
+      "probes": [
+        {
+          "run": "sim_renode-cm0p-32k_all-128k_20261204T115041Z_97824745",
+          "ram_kib": 128,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_all-64k_20261204T115052Z_41f49c82",
+          "ram_kib": 64,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_all-32k_20261204T115055Z_d43140ef",
+          "ram_kib": 32,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_all-48k_20261204T115058Z_c2293ea2",
+          "ram_kib": 48,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_all-56k_20261204T115103Z_d534ebd3",
+          "ram_kib": 56,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_all-60k_20261204T115106Z_5482f916",
+          "ram_kib": 60,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_all-62k_20261204T115117Z_3d1ae2bf",
+          "ram_kib": 62,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-cm0p-32k_all-61k_20261204T115129Z_e1386b88",
+          "ram_kib": 61,
+          "outcome": "ok"
+        }
+      ]
+    },
+    {
+      "profile": "rv32-400k",
+      "role": "all",
+      "searched_up_to_kib": 400,
+      "resolution_kib": 4,
+      "min_ok_kib": 60,
+      "max_fail_kib": 56,
+      "fail_kind_at_max_fail": "FAIL_MEMORY_runtime",
+      "static_ram_bytes_at_min_ok": 9908,
+      "peak_stack_bytes_at_min_ok": 51328,
+      "flash_bytes": 58184,
+      "probes": [
+        {
+          "run": "sim_renode-rv32-400k_all-400k_20261204T115134Z_4d50441f",
+          "ram_kib": 400,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_all-200k_20261204T115139Z_d509b196",
+          "ram_kib": 200,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_all-100k_20261204T115144Z_7604f3f9",
+          "ram_kib": 100,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_all-52k_20261204T115147Z_a761f508",
+          "ram_kib": 52,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-rv32-400k_all-76k_20261204T115152Z_3fc361d2",
+          "ram_kib": 76,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_all-64k_20261204T115157Z_b3229f86",
+          "ram_kib": 64,
+          "outcome": "ok"
+        },
+        {
+          "run": "sim_renode-rv32-400k_all-56k_20261204T115200Z_2321d335",
+          "ram_kib": 56,
+          "outcome": "FAIL_MEMORY_runtime"
+        },
+        {
+          "run": "sim_renode-rv32-400k_all-60k_20261204T115205Z_01bc2b95",
+          "ram_kib": 60,
+          "outcome": "ok"
+        }
+      ]
+    }
+  ]
+}

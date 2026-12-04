@@ -1,0 +1,4 @@
+line_no,kind,detail
+1,info,"{""counter"": ""SysTick (Renode virtual time, IPC=1 model)"", ""cpu_mhz"": 48, ""event"": ""boot"", ""profile"": ""cm0p-32k"", ""ram_bytes"": 32768, ""rng"": ""STM32 RNG peripheral model (Renode PRNG): NOT entropy"", ""role"": ""sign"", ""stack_capacity_bytes"": 26448, ""static_ram_bytes"": 6320}"
+2,info,"{""clock"": ""renode_counter_ns"", ""crypto"": ""mlkem-native v2.1.0 / mldsa-native v2.1.0 / micro-ecc v2.1"", ""event"": ""start"", ""failures"": 0, ""iterations"": 100, ""platform"": ""cm0p-32k"", ""sha256"": ""portable-c"", ""stage"": ""A"", ""warmups"": 10}"
+3,info,"{""detail"": ""stack reached the 64-byte guard band above .bss"", ""event"": ""error"", ""kind"": ""FAIL_MEMORY"", ""stack_capacity_bytes"": 26448}"

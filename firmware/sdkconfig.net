@@ -1,0 +1,12 @@
+# Overlay for the networked image (Stages C/E), applied after sdkconfig.defaults.
+# In Espressif QEMU the link is the emulated OpenCores Ethernet MAC (no Wi-Fi model exists).
+# For a physical board, replace this block with Wi-Fi settings in an untracked overlay.
+CONFIG_PQC_NET=y
+CONFIG_EXAMPLE_CONNECT_WIFI=n
+CONFIG_EXAMPLE_CONNECT_ETHERNET=y
+CONFIG_EXAMPLE_USE_OPENETH=y
+CONFIG_EXAMPLE_CONNECT_IPV6=n
+CONFIG_ETH_USE_OPENETH=y
+CONFIG_ETH_USE_ESP32_EMAC=n
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y

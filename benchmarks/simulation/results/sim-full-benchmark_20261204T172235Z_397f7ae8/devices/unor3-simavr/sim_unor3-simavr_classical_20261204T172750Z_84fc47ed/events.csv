@@ -1,0 +1,6 @@
+line_no,kind,detail
+1,info,"{""board"": ""unor3"", ""crypto"": ""micro-ecc (secp256r1 only)"", ""event"": ""boot"", ""f_cpu"": 16000000, ""iterations"": 100, ""mcu"": ""atmega328p"", ""rng"": ""fixed xorshift32 fixture, NOT entropy"", ""sram_bytes"": 2048, ""static_ram_bytes"": 1072, ""warmups"": 10}"
+442,info,"{""event"": ""tamper_check"", ""modified_digest_rejected"": true}"
+443,info,"{""event"": ""classical_complete"", ""failures"": 0}"
+444,text,Loaded 12016 .text at address 0x0
+445,text,Loaded 744 .data

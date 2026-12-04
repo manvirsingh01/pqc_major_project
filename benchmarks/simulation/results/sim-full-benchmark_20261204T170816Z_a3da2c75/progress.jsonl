@@ -1,0 +1,47 @@
+{"t": "2026-12-04T17:08:16Z", "event": "suite_start", "devices": ["esp32-qemu-icount", "esp32-qemu-net", "renode-cm4-256k", "renode-cm0p-32k", "renode-rv32-400k", "unor3-simavr"], "reps": {"warmups": 10, "iterations": 100}}
+{"t": "2026-12-04T17:08:16Z", "device": "renode-cm4-256k", "event": "start", "config": "all@256k", "boot": 1}
+{"t": "2026-12-04T17:08:16Z", "device": "renode-cm0p-32k", "event": "start", "config": "kem@32k", "boot": 1}
+{"t": "2026-12-04T17:08:16Z", "device": "renode-rv32-400k", "event": "start", "config": "all@400k", "boot": 1}
+{"t": "2026-12-04T17:08:16Z", "device": "esp32-qemu-icount", "event": "start", "config": "selftest", "boot": 1}
+{"t": "2026-12-04T17:08:16Z", "device": "unor3-simavr", "event": "start", "config": "classical", "boot": 1}
+{"t": "2026-12-04T17:08:30Z", "device": "renode-cm0p-32k", "event": "done", "config": "kem@32k", "boot": 1, "run": "sim_renode-cm0p-32k_kem-32k_20261204T170830Z_3673a466", "outcome": "ok"}
+{"t": "2026-12-04T17:08:30Z", "device": "renode-cm0p-32k", "event": "start", "config": "kem@32k", "boot": 2}
+{"t": "2026-12-04T17:08:43Z", "device": "renode-cm0p-32k", "event": "done", "config": "kem@32k", "boot": 2, "run": "sim_renode-cm0p-32k_kem-32k_20261204T170843Z_9abe45ae", "outcome": "ok"}
+{"t": "2026-12-04T17:08:43Z", "device": "renode-cm0p-32k", "event": "start", "config": "kem@32k", "boot": 3}
+{"t": "2026-12-04T17:08:57Z", "device": "renode-cm0p-32k", "event": "done", "config": "kem@32k", "boot": 3, "run": "sim_renode-cm0p-32k_kem-32k_20261204T170857Z_5a0995a7", "outcome": "ok"}
+{"t": "2026-12-04T17:08:57Z", "device": "renode-cm0p-32k", "event": "start", "config": "verify@32k", "boot": 1}
+{"t": "2026-12-04T17:08:58Z", "device": "esp32-qemu-icount", "event": "done", "config": "selftest", "boot": 1, "run": "sim_esp32-qemu-icount_selftest_20261204T170858Z_5328dfc8", "rc": 0}
+{"t": "2026-12-04T17:09:27Z", "device": "renode-rv32-400k", "event": "done", "config": "all@400k", "boot": 1, "run": "sim_renode-rv32-400k_all-400k_20261204T170927Z_a91bfdca", "outcome": "ok"}
+{"t": "2026-12-04T17:09:27Z", "device": "renode-rv32-400k", "event": "start", "config": "all@400k", "boot": 2}
+{"t": "2026-12-04T17:09:59Z", "device": "renode-cm0p-32k", "event": "done", "config": "verify@32k", "boot": 1, "run": "sim_renode-cm0p-32k_verify-32k_20261204T170959Z_642951db", "outcome": "ok"}
+{"t": "2026-12-04T17:09:59Z", "device": "renode-cm0p-32k", "event": "start", "config": "verify@32k", "boot": 2}
+{"t": "2026-12-04T17:10:02Z", "device": "renode-cm4-256k", "event": "done", "config": "all@256k", "boot": 1, "run": "sim_renode-cm4-256k_all-256k_20261204T171002Z_3229504a", "outcome": "ok"}
+{"t": "2026-12-04T17:10:02Z", "device": "renode-cm4-256k", "event": "start", "config": "all@256k", "boot": 2}
+{"t": "2026-12-04T17:10:37Z", "device": "renode-rv32-400k", "event": "done", "config": "all@400k", "boot": 2, "run": "sim_renode-rv32-400k_all-400k_20261204T171037Z_758c0b93", "outcome": "ok"}
+{"t": "2026-12-04T17:10:37Z", "device": "renode-rv32-400k", "event": "start", "config": "all@400k", "boot": 3}
+{"t": "2026-12-04T17:11:02Z", "device": "renode-cm0p-32k", "event": "done", "config": "verify@32k", "boot": 2, "run": "sim_renode-cm0p-32k_verify-32k_20261204T171102Z_424e49c8", "outcome": "ok"}
+{"t": "2026-12-04T17:11:02Z", "device": "renode-cm0p-32k", "event": "start", "config": "verify@32k", "boot": 3}
+{"t": "2026-12-04T17:11:46Z", "device": "renode-cm4-256k", "event": "done", "config": "all@256k", "boot": 2, "run": "sim_renode-cm4-256k_all-256k_20261204T171146Z_2296aae4", "outcome": "ok"}
+{"t": "2026-12-04T17:11:46Z", "device": "renode-cm4-256k", "event": "start", "config": "all@256k", "boot": 3}
+{"t": "2026-12-04T17:11:48Z", "device": "renode-rv32-400k", "event": "done", "config": "all@400k", "boot": 3, "run": "sim_renode-rv32-400k_all-400k_20261204T171148Z_1dde8a9d", "outcome": "ok"}
+{"t": "2026-12-04T17:12:04Z", "device": "renode-cm0p-32k", "event": "done", "config": "verify@32k", "boot": 3, "run": "sim_renode-cm0p-32k_verify-32k_20261204T171204Z_40ef0462", "outcome": "ok"}
+{"t": "2026-12-04T17:12:04Z", "device": "renode-cm0p-32k", "event": "start", "config": "classical@32k", "boot": 1}
+{"t": "2026-12-04T17:12:37Z", "device": "unor3-simavr", "event": "done", "config": "classical", "boot": 1, "run": "sim_unor3-simavr_classical_20261204T171237Z_60f1c65d", "rc": 0}
+{"t": "2026-12-04T17:13:30Z", "device": "renode-cm4-256k", "event": "done", "config": "all@256k", "boot": 3, "run": "sim_renode-cm4-256k_all-256k_20261204T171330Z_591e17c4", "outcome": "ok"}
+{"t": "2026-12-04T17:13:51Z", "device": "renode-cm0p-32k", "event": "done", "config": "classical@32k", "boot": 1, "run": "sim_renode-cm0p-32k_classical-32k_20261204T171351Z_b7041cce", "outcome": "ok"}
+{"t": "2026-12-04T17:13:51Z", "device": "renode-cm0p-32k", "event": "start", "config": "classical@32k", "boot": 2}
+{"t": "2026-12-04T17:15:36Z", "device": "renode-cm0p-32k", "event": "done", "config": "classical@32k", "boot": 2, "run": "sim_renode-cm0p-32k_classical-32k_20261204T171536Z_a2b3b4d7", "outcome": "ok"}
+{"t": "2026-12-04T17:15:36Z", "device": "renode-cm0p-32k", "event": "start", "config": "classical@32k", "boot": 3}
+{"t": "2026-12-04T17:17:22Z", "device": "renode-cm0p-32k", "event": "done", "config": "classical@32k", "boot": 3, "run": "sim_renode-cm0p-32k_classical-32k_20261204T171722Z_14e5ffdb", "outcome": "ok"}
+{"t": "2026-12-04T17:17:22Z", "device": "renode-cm0p-32k", "event": "start", "config": "sign@32k", "boot": 1}
+{"t": "2026-12-04T17:17:25Z", "device": "renode-cm0p-32k", "event": "done", "config": "sign@32k", "boot": 1, "run": "sim_renode-cm0p-32k_sign-32k_20261204T171725Z_b2a0cb17", "outcome": "FAIL_MEMORY_runtime"}
+{"t": "2026-12-04T17:17:25Z", "device": "renode-cm0p-32k", "event": "start", "config": "sign@64k", "boot": 1}
+{"t": "2026-12-04T17:18:28Z", "device": "renode-cm0p-32k", "event": "done", "config": "sign@64k", "boot": 1, "run": "sim_renode-cm0p-32k_sign-64k_20261204T171828Z_00f3cd34", "outcome": "ok"}
+{"t": "2026-12-04T17:18:28Z", "device": "renode-cm0p-32k", "event": "start", "config": "sign@64k", "boot": 2}
+{"t": "2026-12-04T17:19:30Z", "device": "renode-cm0p-32k", "event": "done", "config": "sign@64k", "boot": 2, "run": "sim_renode-cm0p-32k_sign-64k_20261204T171930Z_38562a00", "outcome": "ok"}
+{"t": "2026-12-04T17:19:30Z", "device": "renode-cm0p-32k", "event": "start", "config": "sign@64k", "boot": 3}
+{"t": "2026-12-04T17:20:31Z", "device": "renode-cm0p-32k", "event": "done", "config": "sign@64k", "boot": 3, "run": "sim_renode-cm0p-32k_sign-64k_20261204T172031Z_b801ae78", "outcome": "ok"}
+{"t": "2026-12-04T17:20:32Z", "device": "esp32-qemu-net", "event": "start", "config": "net", "boot": 1}
+{"t": "2026-12-04T17:20:58Z", "device": "esp32-qemu-net", "event": "done", "config": "net", "boot": 1, "run": "sim_esp32-qemu_net_20261204T172058Z_8bdff6cf", "rc": 1}
+{"t": "2026-12-04T17:20:58Z", "event": "suite_done", "records": 18328, "events": 235, "summary_rows": 89}
+{"t": "2026-12-04T17:22:44Z", "event": "note", "detail": "esp32-qemu-net ran with the WALL clock: Stage C/E passed in full, but one Stage B sensor deadline was missed (40 ms) because wall-clock QEMU follows host load. The networked image now defaults to icount (0 misses); see the next suite. Every other device here is valid."}

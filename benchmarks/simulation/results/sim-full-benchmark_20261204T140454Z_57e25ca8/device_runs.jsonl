@@ -1,0 +1,7 @@
+{"device": "esp32-qemu-icount", "run": "sim_esp32-qemu-icount_selftest_20261204T140610Z_c981e394", "config": "selftest", "role": "all", "ram_kib": null, "boot": 1, "outcome": "ok"}
+{"device": "renode-rv32-400k", "run": "sim_renode-rv32-400k_all-400k_20261204T140605Z_ad1266d1", "config": "all@400k", "role": "all", "ram_kib": 400, "boot": 1, "outcome": "ok"}
+{"device": "renode-rv32-400k", "run": "sim_renode-rv32-400k_all-400k_20261204T140716Z_22c5d4b9", "config": "all@400k", "role": "all", "ram_kib": 400, "boot": 2, "outcome": "ok"}
+{"device": "renode-rv32-400k", "run": "sim_renode-rv32-400k_all-400k_20261204T140826Z_d1bb6f23", "config": "all@400k", "role": "all", "ram_kib": 400, "boot": 3, "outcome": "ok"}
+{"device": "renode-cm4-256k", "run": "sim_renode-cm4-256k_all-256k_20261204T140637Z_bc72f745", "config": "all@256k", "role": "all", "ram_kib": 256, "boot": 1, "outcome": "ok"}
+{"device": "renode-cm4-256k", "run": "sim_renode-cm4-256k_all-256k_20261204T140821Z_a9820004", "config": "all@256k", "role": "all", "ram_kib": 256, "boot": 2, "outcome": "ok"}
+{"device": "renode-cm4-256k", "run": "sim_renode-cm4-256k_all-256k_20261204T141005Z_91d3fac9", "config": "all@256k", "role": "all", "ram_kib": 256, "boot": 3, "outcome": "ok"}

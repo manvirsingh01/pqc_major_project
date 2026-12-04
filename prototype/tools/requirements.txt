@@ -1,0 +1,4 @@
+pyserial>=3.5
+platformio>=6.1
+# optional, for analyze.py --plots
+matplotlib>=3.8

@@ -1,0 +1,84 @@
+{
+ "env": "nucleo_l073rz",
+ "baseline": {
+  "status": "ok",
+  "flash": 48496,
+  "flash_total": 196608,
+  "ram": 2216,
+  "ram_total": 20480
+ },
+ "algs": {
+  "X25519": {
+   "status": "ok",
+   "flash": 83936,
+   "flash_total": 196608,
+   "ram": 2216,
+   "ram_total": 20480,
+   "flash_delta": 35440,
+   "ram_delta": 0
+  },
+  "Ed25519": {
+   "status": "ok",
+   "flash": 67908,
+   "flash_total": 196608,
+   "ram": 2216,
+   "ram_total": 20480,
+   "flash_delta": 19412,
+   "ram_delta": 0
+  },
+  "ML-KEM-512": {
+   "status": "ok",
+   "flash": 54368,
+   "flash_total": 196608,
+   "ram": 2216,
+   "ram_total": 20480,
+   "flash_delta": 5872,
+   "ram_delta": 0
+  },
+  "ML-KEM-768": {
+   "status": "ok",
+   "flash": 54468,
+   "flash_total": 196608,
+   "ram": 2216,
+   "ram_total": 20480,
+   "flash_delta": 5972,
+   "ram_delta": 0
+  },
+  "ML-KEM-1024": {
+   "status": "ok",
+   "flash": 54732,
+   "flash_total": 196608,
+   "ram": 2216,
+   "ram_total": 20480,
+   "flash_delta": 6236,
+   "ram_delta": 0
+  },
+  "ML-DSA-44": {
+   "status": "ok",
+   "flash": 57816,
+   "flash_total": 196608,
+   "ram": 2216,
+   "ram_total": 20480,
+   "flash_delta": 9320,
+   "ram_delta": 0
+  },
+  "ML-DSA-65": {
+   "status": "ok",
+   "flash": 57380,
+   "flash_total": 196608,
+   "ram": 2216,
+   "ram_total": 20480,
+   "flash_delta": 8884,
+   "ram_delta": 0
+  },
+  "ML-DSA-87": {
+   "status": "ok",
+   "flash": 57552,
+   "flash_total": 196608,
+   "ram": 2216,
+   "ram_total": 20480,
+   "flash_delta": 9056,
+   "ram_delta": 0
+  }
+ }
+}

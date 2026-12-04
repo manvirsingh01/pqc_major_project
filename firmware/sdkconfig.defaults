@@ -1,0 +1,11 @@
+# Committed defaults; firmware/sdkconfig itself is generated and gitignored.
+CONFIG_IDF_TARGET="esp32"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+# -O2, comparable with the other targets (docs/BENCHMARK_METHODOLOGY.md)
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_FREERTOS_HZ=1000
+# The benchmark task never blocks while an operation runs; don't flag core 1's idle task.
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1=n
+CONFIG_MBEDTLS_HARDWARE_SHA=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200

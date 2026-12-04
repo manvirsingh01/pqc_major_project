@@ -1,0 +1,12 @@
+{
+  "_basis": "Declared deployment profile for the SIMULATION campaign (policy chosen by the lab on 2026-12-04, not derived from data): a device must finish its side of a KEM exchange within 1 s per operation, verify a 64 KiB firmware image within 5 s at boot, produce a signature within 2 s, and complete a P-256 operation within 5 s; at most a 5 % one-sided 95 % upper failure bound. Deadlines are checked against SIMULATED time (p95), which is not physical time. Change these only by writing a new draft and freezing it again (new digest).",
+  "name": "simulation-campaign-v1",
+  "repetitions": {"warmups": 10, "iterations": 100, "boots_required": 3},
+  "reliability": {"max_failure_upper95": 0.05},
+  "deadline_budgets_ms": {
+    "ML-KEM-512/keygen": 1000, "ML-KEM-512/encaps": 1000, "ML-KEM-512/decaps": 1000,
+    "ML-DSA-44+SHA-256/fw_verify_valid": 5000, "ML-DSA-44+SHA-256/fw_verify_tampered": 5000,
+    "ML-DSA-44/keygen": 2000, "ML-DSA-44/sign": 2000, "ML-DSA-44/verify": 2000,
+    "ECDH-P256/keygen": 5000, "ECDH-P256/shared": 5000, "ECDSA-P256/sign": 5000, "ECDSA-P256/verify": 5000
+  }
+}

@@ -1,0 +1,11 @@
+[14:07:48.4032] [INFO] Loaded monitor commands from: /home/agent/linux-tc/renode/scripts/monitor.py
+[14:07:48.4738] [INFO] Including script(s): /home/agent/pqc-linux/build/renode/cm0p-32k_verify_32k/run.resc
+[14:07:48.4818] [INFO] System bus created.
+[14:07:48.7085] [WARNING] Translation cache size 536870912 is larger than maximum allowed 134217728. It will be clamped to maximum
+[14:07:49.1016] [INFO] sysbus: Loading block of 21224 bytes length at 0x0.
+[14:07:49.1059] [INFO] sysbus: Loading block of 32 bytes length at 0x52E8.
+[14:07:49.1551] [INFO] cpu: Guessing VectorTableOffset value to be 0x0.
+[14:07:49.1594] [INFO] cpu: Setting initial values: PC = 0x2D21, SP = 0x20008000.
+[14:07:49.1605] [INFO] pqc: Machine started.
+[14:08:47.8127] [INFO] pqc: Machine paused.
+[14:08:47.8316] [INFO] pqc: Disposed.

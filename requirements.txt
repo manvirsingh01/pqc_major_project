@@ -1,0 +1,5 @@
+# Host tooling (Python >= 3.11). Install into the project venv:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+cryptography>=42      # AES-256-GCM for protected records (host/protocol.py)
+pyserial>=3.5         # serial capture from boards
+platformio>=6.1       # Arduino Uno R3 classical baseline build (hardware-lab/uno-r3)

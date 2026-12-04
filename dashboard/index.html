@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQC lab</title>
+<style>
+  :root { --bg:#000; --fg:#fff; --dim:#9a9a9a; --line:#2e2e2e; --panel:#0a0a0a; --hi:#1a1a1a; }
+  body.light { --bg:#fff; --fg:#000; --dim:#5c5c5c; --line:#d0d0d0; --panel:#f7f7f7; --hi:#ececec; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--fg); }
+  body { font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); }
+  .top { display:flex; justify-content:space-between; align-items:center; padding:14px 28px 8px; gap:16px; flex-wrap:wrap; }
+  h1 { font-size:17px; margin:0; letter-spacing:.05em; }
+  nav { display:flex; gap:0; padding:0 20px; overflow-x:auto; }
+  nav button { border:0; border-bottom:2px solid transparent; padding:9px 14px; text-transform:uppercase; letter-spacing:.1em; font-size:12px; }
+  nav button.on { border-bottom-color:var(--fg); }
+  #reportpick button.on { background:var(--fg); color:var(--bg); }
+  nav button:hover { background:var(--hi); color:var(--fg); }
+  main { padding:22px 28px 60px; }
+  .tab { display:none; } .tab.on { display:block; }
+  .grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(440px,1fr)); }
+  section { border:1px solid var(--line); background:var(--panel); padding:16px 18px; margin-bottom:20px; min-width:0; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.14em; color:var(--dim); margin:0 0 12px; font-weight:600; }
+  h3 { font-size:14px; margin:18px 0 8px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th,td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--dim); font-weight:600; position:sticky; top:0; background:var(--panel); cursor:pointer; white-space:nowrap; }
+  tr.click { cursor:pointer; } tr.click:hover td { background:var(--hi); }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .scroll { max-height:520px; overflow:auto; border:1px solid var(--line); }
+  .big { font-size:32px; font-weight:700; line-height:1.1; }
+  .row { display:flex; gap:26px; flex-wrap:wrap; align-items:flex-end; }
+  .tag { border:1px solid var(--fg); padding:0 6px; font-size:11px; text-transform:uppercase; white-space:nowrap; display:inline-block; }
+  .tag.dim { border-color:var(--line); color:var(--dim); }
+  .tag.inv { background:var(--fg); color:var(--bg); }
+  button, input, select { background:var(--bg); color:var(--fg); border:1px solid var(--fg); padding:5px 11px; font:inherit; font-size:13px; }
+  button { cursor:pointer; } button:hover { background:var(--fg); color:var(--bg); }
+  button:disabled { opacity:.35; cursor:default; }
+  input, select { border-color:var(--line); }
+  input[type=number] { width:90px; }
+  .cmds { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:12px; }
+  .cmd { border:1px solid var(--line); padding:12px; display:flex; flex-direction:column; gap:8px; background:var(--bg); }
+  .cmd p { margin:0; color:var(--dim); font-size:12.5px; }
+  code, .code { background:var(--hi); padding:1px 5px; }
+  .code { display:flex; justify-content:space-between; gap:8px; align-items:center; padding:6px 8px; font-size:12px; word-break:break-all; }
+  .code button { padding:1px 7px; font-size:11px; flex:none; }
+  pre { background:var(--bg); border:1px solid var(--line); padding:12px; max-height:560px; overflow:auto; white-space:pre-wrap; word-break:break-word; margin:0; font-size:12px; }
+  .bar { height:8px; border:1px solid var(--fg); } .bar > div { height:100%; background:var(--fg); }
+  img { max-width:100%; border:1px solid var(--line); background:#fff; margin:6px 0 14px; display:block; }
+  .muted { color:var(--dim); }
+  .note { border-left:3px solid var(--fg); padding:6px 12px; color:var(--dim); margin:0 0 14px; }
+  a { color:var(--fg); }
+  .side { display:grid; grid-template-columns:260px 1fr; gap:20px; }
+  .list a { display:block; padding:5px 8px; text-decoration:none; border-left:2px solid transparent; }
+  .list a.on, .list a:hover { border-left-color:var(--fg); background:var(--hi); }
+  .md h1 { font-size:22px; margin:6px 0 14px; } .md h2 { font-size:15px; color:var(--fg); letter-spacing:.04em; text-transform:none; margin:26px 0 10px; }
+  .md h3 { font-size:14px; } .md p, .md li { line-height:1.6; max-width:110ch; }
+  .md table { margin:10px 0; } .md pre { margin:10px 0; } .md blockquote { border-left:3px solid var(--line); margin:8px 0; padding:2px 12px; color:var(--dim); }
+  .filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; align-items:center; }
+  details summary { cursor:pointer; padding:4px 0; }
+  @media (max-width:900px) { .side { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>PQC LAB · ML-KEM-512 + ML-DSA-44 vs P-256</h1>
+    <div class="row" style="gap:12px;align-items:center">
+      <span class="muted" id="clock">…</span>
+      <button onclick="document.body.classList.toggle('light')">invert</button>
+    </div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main>
+  <!-- OVERVIEW -->
+  <div class="tab" id="t-overview">
+    <section>
+      <h2>Progress</h2>
+      <div class="row" id="summary"></div>
+      <div style="margin-top:14px"><div class="bar"><div id="phasebar" style="width:0"></div></div>
+      <small class="muted" id="phasetext"></small></div>
+    </section>
+    <div class="grid">
+      <section><h2>Phases</h2><table id="phases"></table></section>
+      <section><h2>Microcontrollers</h2><div id="boards" class="muted">loading…</div></section>
+      <section><h2>Headline (simulation)</h2><div id="headline" class="muted">loading…</div></section>
+    </div>
+    <div class="grid">
+      <section><h2>Running now</h2><div id="running" class="muted">nothing running</div></section>
+      <section><h2>Latest runs</h2><table id="latest"></table></section>
+    </div>
+    <div class="note">Everything except <b>host</b> and <b>hardware</b> rows is SIMULATION: simulator time and simulated memory, never physical measurements. Environments are never pooled.</div>
+  </div>
+
+  <!-- BENCHMARKS -->
+  <div class="tab" id="t-benchmarks">
+    <section>
+      <h2>Simulated benchmark suite</h2>
+      <div class="filters"><select id="suitesel"></select>
+        <button onclick="jump('bench-sim')">run a new suite</button>
+        <button onclick="jump('bench-sim-smoke')">smoke run</button>
+        <span class="muted" id="suitestate"></span></div>
+      <div class="bar"><div id="suitebar" style="width:0"></div></div>
+      <small class="muted" id="suitebartext"></small>
+      <div class="note" style="margin-top:12px">SIMULATION ONLY. Every number is simulator time or simulated memory (Renode: instructions at IPC 1; ESP32 QEMU icount, incl. networked: instructions × 4 ns; simavr: AVR core cycles). Devices and clocks are never pooled.</div>
+    </section>
+    <section><h2>Devices</h2><div id="sdevices" class="cmds"></div></section>
+    <section id="hwval" style="display:none"><h2>Simulator check against the real ESP32</h2><div id="hwvalbody"></div></section>
+    <section><h2>PQC vs classical (median per operation, simulated ms)</h2><div id="scompchart"></div><div class="scroll" id="scomp" style="margin-top:10px"></div></section>
+    <section><h2>Every operation · click a row for its per-iteration data</h2>
+      <div class="filters"><select id="sdevf"><option value="">all devices</option></select>
+        <select id="sfamf"><option value="">PQC + classical</option><option>pqc</option><option>classical</option><option>other</option></select>
+        <input id="sopq" placeholder="filter…"></div>
+      <div id="smedchart"></div>
+      <div class="scroll" id="ssummary"></div>
+      <div id="sopdetail" style="margin-top:14px"></div></section>
+    <section><h2>Memory per run</h2><div class="scroll" id="smemory"></div></section>
+    <section><h2>Events from the microcontrollers (every INFO line)</h2>
+      <div class="filters"><select id="sevdev"><option value="">all devices</option></select>
+        <input id="sevq" placeholder="filter events: boot, schedule, error, sensor…" style="min-width:300px">
+        <span class="muted" id="sevcount"></span></div>
+      <div class="scroll" id="sevents"></div></section>
+    <section><h2>Raw data per run (byte-for-byte copies)</h2><div class="scroll" id="sruns" style="max-height:340px"></div>
+      <div class="filters" style="margin-top:10px" id="sfilebtns"></div><pre id="sfileview">choose a run, then a file — transcript.log is every UART line the device printed</pre></section>
+    <section><h2>Live progress log</h2><pre id="sprogress" style="max-height:300px"></pre></section>
+    <section><h2>Suite files</h2><div id="sfiles"></div></section>
+  </div>
+
+  <!-- COMMANDS -->
+  <div class="tab" id="t-commands">
+    <div class="note">Every command in the project. <b>run</b> starts it on this computer and shows its live output in the Jobs tab; results land in results/raw/ exactly as from a terminal. Commands marked “terminal only” change pinned inputs or keys and are deliberately not runnable from here — copy them instead.</div>
+    <div id="cmdgroups"></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="tab" id="t-results">
+    <section><h2>Figures</h2><div id="figs" class="muted">no figures yet — run “Rebuild report + figures”</div></section>
+    <section><h2>Campaign decisions (frozen plan)</h2><div id="camp"></div></section>
+    <section><h2>Smallest passing configuration per board &amp; role</h2><div id="minima"></div></section>
+    <section><h2>RAM boundaries (Renode sweep)</h2><div id="sweep"></div>
+      <details style="margin-top:10px"><summary>every bisection probe</summary><div id="probes"></div></details></section>
+    <section><h2>Benchmark tables (every row of every processed CSV)</h2><div id="tables"></div></section>
+    <section><h2>Experiment inputs &amp; decisions</h2><div id="exps"></div></section>
+  </div>
+
+  <!-- RUNS -->
+  <div class="tab" id="t-runs">
+    <section>
+      <h2>All run folders (results/raw)</h2>
+      <div class="filters">
+        <input id="rq" placeholder="filter: board, profile, status, id…" style="flex:1;min-width:240px">
+        <select id="renv"><option value="">all environments</option></select>
+        <span class="muted" id="rcount"></span>
+      </div>
+      <div class="scroll" style="max-height:420px"><table id="runtable"></table></div>
+    </section>
+    <section id="rundetail" style="display:none"></section>
+  </div>
+
+  <!-- DOCS -->
+  <div class="tab" id="t-docs">
+    <div class="side">
+      <section class="list" id="doclist"></section>
+      <section class="md" id="docview"><span class="muted">choose a document</span></section>
+    </div>
+  </div>
+
+  <!-- REPORT -->
+  <div class="tab" id="t-report">
+    <div class="filters" id="reportpick" style="margin-bottom:10px">
+      <button data-r="PERFORMANCE.md" onclick="loadReport('PERFORMANCE.md')">Performance analysis (PQC vs classical, per microcontroller)</button>
+      <button data-r="REPORT.md" onclick="loadReport('REPORT.md')">Results report</button>
+    </div>
+    <section class="md" id="reportview">loading…</section></div>
+
+  <!-- JOBS -->
+  <div class="tab" id="t-jobs">
+    <section><h2>Jobs</h2><table id="jobs"></table></section>
+    <section><h2>Output</h2><pre id="log">select a job</pre></section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "—").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const get = async u => (await fetch(u)).json();
+const ms = us => (us === "" || us == null || isNaN(+us)) ? "—" : (+us / 1000).toLocaleString(undefined, {maximumFractionDigits: +us < 1e5 ? 3 : 1});
+const TABS = ["overview","benchmarks","commands","results","runs","docs","report","jobs"];
+let following = null, RUNS = [], CMDS = [];
+
+/* ---------- tabs ---------- */
+$("nav").innerHTML = TABS.map(t => `<button data-t="${t}" onclick="show('${t}')">${t}</button>`).join("");
+function show(t) {
+  TABS.forEach(x => { $("t-" + x).classList.toggle("on", x === t);
+    document.querySelector(`nav [data-t=${x}]`).classList.toggle("on", x === t); });
+  location.hash = t;
+  ({results: loadResults, runs: loadRuns, docs: loadDocs, report: loadReport, commands: loadCommands, benchmarks: loadSuites})[t]?.();
+}
+
+/* ---------- generic sortable table ---------- */
+function grid(el, cols, rows, opts = {}) {
+  const st = el._sort || {k: null, d: 1};
+  const draw = () => {
+    let rs = rows.slice();
+    if (st.k) rs.sort((a, b) => { const x = a[st.k], y = b[st.k]; const nx = parseFloat(x), ny = parseFloat(y);
+      return (!isNaN(nx) && !isNaN(ny) ? nx - ny : String(x ?? "").localeCompare(String(y ?? ""))) * st.d; });
+    el.innerHTML = `<table><tr>${cols.map(c => `<th data-k="${c.k}">${esc(c.h ?? c.k)}${st.k === c.k ? (st.d > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr>
+      ${rs.map((r, i) => `<tr class="${opts.click ? "click" : ""}" data-i="${rows.indexOf(r)}">${cols.map(c =>
+        `<td class="${c.n ? "n" : ""}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join("")}</tr>`).join("")}</table>`;
+    el.querySelectorAll("th").forEach(th => th.onclick = () => { st.d = st.k === th.dataset.k ? -st.d : 1; st.k = th.dataset.k; el._sort = st; draw(); });
+    if (opts.click) el.querySelectorAll("tr.click").forEach(tr => tr.onclick = () => opts.click(rows[tr.dataset.i]));
+  };
+  draw();
+}
+const tag = (s, on) => `<span class="tag ${on ? "inv" : ""}">${esc(s)}</span>`;
+
+/* ---------- markdown (headings, lists, tables, code, quotes, images, links, emphasis) ---------- */
+function inline(s, base) {
+  return esc(s)
+    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (m, a, u) => `<img alt="${a}" src="${/^https?:/.test(u) ? u : "/api/file?path=" + encodeURIComponent(base + u)}">`)
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, a, u) => /^https?:/.test(u) ? `<a href="${u}" target="_blank" rel="noopener">${a}</a>`
+      : /\.md$/.test(u) ? `<a href="#" onclick="openDoc('${(base + u).replace(/'/g, "")}');return false">${a}</a>` : `<code>${a}</code>`)
+    .replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|\W)\*([^*]+)\*(?=\W|$)/g, "$1<i>$2</i>");
+}
+function md(text, base = "") {
+  const L = text.replace(/\r/g, "").split("\n"); let h = "", i = 0;
+  while (i < L.length) {
+    const l = L[i];
+    if (/^```/.test(l)) { let b = []; i++; while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]); i++; h += `<pre>${esc(b.join("\n"))}</pre>`; continue; }
+    const m = l.match(/^(#{1,6})\s+(.*)/); if (m) { const n = Math.min(m[1].length, 3); h += `<h${n}>${inline(m[2], base)}</h${n}>`; i++; continue; }
+    if (/^\|/.test(l) && i + 1 < L.length && /^\|?\s*:?-{2,}/.test(L[i + 1])) {
+      const cells = r => r.replace(/^\||\|\s*$/g, "").split("|").map(c => c.trim());
+      h += `<div class="scroll" style="max-height:none"><table><tr>${cells(l).map(c => `<th>${inline(c, base)}</th>`).join("")}</tr>`; i += 2;
+      while (i < L.length && /^\|/.test(L[i])) h += `<tr>${cells(L[i++]).map(c => `<td>${inline(c, base)}</td>`).join("")}</tr>`;
+      h += "</table></div>"; continue; }
+    if (/^\s*([-*]|\d+\.)\s+/.test(l)) { const ol = /^\s*\d+\./.test(l); h += ol ? "<ol>" : "<ul>";
+      while (i < L.length && /^\s*([-*]|\d+\.)\s+/.test(L[i])) { let it = L[i++].replace(/^\s*([-*]|\d+\.)\s+/, "");
+        while (i < L.length && /^\s{2,}\S/.test(L[i]) && !/^\s*([-*]|\d+\.)\s+/.test(L[i])) it += " " + L[i++].trim();
+        h += `<li>${inline(it, base)}</li>`; }
+      h += ol ? "</ol>" : "</ul>"; continue; }
+    if (/^>\s?/.test(l)) { let b = []; while (i < L.length && /^>\s?/.test(L[i])) b.push(L[i++].replace(/^>\s?/, "")); h += `<blockquote>${inline(b.join(" "), base)}</blockquote>`; continue; }
+    if (/^\s*$/.test(l)) { i++; continue; }
+    let p = []; while (i < L.length && !/^\s*$/.test(L[i]) && !/^(#|```|\||>|\s*([-*]|\d+\.)\s)/.test(L[i])) p.push(L[i++]);
+    if (!p.length) p.push(L[i++]);
+    h += `<p>${inline(p.join(" "), base)}</p>`;
+  }
+  return h;
+}
+
+/* ---------- overview ---------- */
+async function loadStatus() {
+  const s = await get("/api/status");
+  $("clock").textContent = "updated " + s.time;
+  const done = s.phases.filter(p => p.state === "done").length;
+  $("phasebar").style.width = (100 * done / s.phases.length) + "%";
+  $("phasetext").textContent = `${done} of ${s.phases.length} phases done in their environment · hardware gates need the physical board`;
+  const e = s.runs_by_environment, run = s.jobs.filter(j => j.running);
+  $("summary").innerHTML = [["run folders", s.runs_total], ["simulation", e.simulation || 0], ["host", e.host || 0],
+    ["hardware", e.hardware || 0], ["campaign", s.campaign.state], ["jobs running", run.length]]
+    .map(([k, v]) => `<div><div class="big">${esc(v)}</div><div class="muted">${k}</div></div>`).join("");
+  grid($("phases"), [{k: "id", h: "#"}, {k: "name", h: "phase"}, {k: "environment", h: "env", f: r => `<span class="tag dim">${esc(r.environment)}</span>`},
+    {k: "state", f: r => tag(r.state, r.state === "done")}, {k: "command", h: "", f: r => `<button onclick="event.stopPropagation();jump('${r.command}')">command</button>`}], s.phases);
+  $("running").innerHTML = run.length ? run.map(j => `<p>${tag("running")} <b>${esc(j.title)}</b> · ${j.elapsed_s} s
+    <button onclick="follow('${j.id}')">output</button></p>`).join("") : "nothing running";
+  grid($("latest"), [{k: "run", f: r => esc(r.run.slice(0, 52))}, {k: "status"}], s.recent_runs, {click: r => { show("runs"); openRun(r.run); }});
+  const c = s.campaign;
+  $("headline").innerHTML = c.evaluation ? `<p>${Object.entries(c.evaluation.decisions).map(([k, v]) => tag(k + " " + v, k === "PASS")).join(" ")}</p>
+    <table><tr><th>board</th><th>role</th><th>smallest PASS</th></tr>${c.evaluation.minima.map(m =>
+    `<tr><td>${esc(m.board)}</td><td>${esc(m.role)}</td><td>${esc(m.smallest_pass?.ram_kib)} KiB</td></tr>`).join("")}</table>
+    <p class="muted">Uno R3: PQC UNSUPPORTED (2 KiB SRAM). Full detail in Results.</p>` : "campaign not evaluated yet";
+  drawJobs(s.jobs);
+}
+
+/* ---------- microcontrollers ---------- */
+async function loadBoards() {
+  const b = await get("/api/boards");
+  const hl = h => Object.entries(h || {}).filter(([, v]) => v).map(([k, v]) => `${esc(k)}: <b>${esc(v)}</b>`).join("<br>") || "—";
+  const phys = b.physical.map(x => `<tr><td><b>${esc(x.name)}</b><br><span class="muted">${esc(x.role)}</span></td>
+    <td>${esc(x.core)}</td><td class="n">${esc(x.sram)}</td><td class="n">${esc(x.flash)}</td><td>${esc(x.runs)}</td>
+    <td>${x.connected ? tag("connected", true) + `<br><code>${esc(x.connected)}</code>` : tag("not connected")}</td>
+    <td>${x.last_hardware_run ? `${tag(x.last_hardware_run.status, x.last_hardware_run.status === "complete")}<br><span class="muted">${esc((x.last_hardware_run.created || "").slice(0, 16))}</span>` : "none yet"}</td>
+    <td>${hl(x.headline)}</td></tr>`).join("");
+  const sim = b.simulated.map(x => `<tr><td><b>${esc(x.name)}</b><br><span class="muted">like ${esc(x.like)}</span></td>
+    <td>${esc(x.core)}</td><td class="n">${esc(x.sram)}</td><td class="n">${esc(x.flash)}</td>
+    <td>${Object.entries(x.smallest_pass_kib).filter(([, v]) => v != null).map(([r, v]) => `${esc(r)} ≥ <b>${v} KiB</b>`).join(" · ") || "—"}</td></tr>`).join("");
+  $("boards").innerHTML = `<h3>Physical boards</h3><div class="scroll" style="max-height:none"><table>
+      <tr><th>board</th><th>core</th><th>SRAM</th><th>flash</th><th>what runs on it</th><th>USB now</th><th>latest hardware run</th><th>median (hardware)</th></tr>${phys}</table></div>
+    <h3>Simulated profiles (Renode)</h3><div class="scroll" style="max-height:none"><table>
+      <tr><th>profile</th><th>core</th><th>SRAM</th><th>flash</th><th>smallest RAM that passed (simulated)</th></tr>${sim}</table></div>
+    <h3>Also needed</h3><ul>${b.also_needed.map(a => `<li>${a.have ? tag("ready", true) : tag("missing")} ${esc(a.item)} <span class="muted">— ${esc(a.for)}</span></li>`).join("")}</ul>
+    <p class="muted">${esc(b.note)}</p>`;
+}
+
+/* ---------- commands ---------- */
+async function loadCommands() {
+  CMDS = await get("/api/commands");
+  const groups = [...new Set(CMDS.map(c => c.group))];
+  $("cmdgroups").innerHTML = groups.map(g => `<section><h2>${esc(g)}</h2><div class="cmds">${CMDS.filter(c => c.group === g).map(c => `
+    <div class="cmd" id="cmd-${c.id}">
+      <b>${esc(c.title)}</b><p>${esc(c.what)}</p>
+      <div class="code"><span>${esc(c.command)}</span><button onclick="copy(this,'${btoa(unescape(encodeURIComponent(c.command)))}')">copy</button></div>
+      ${c.params.map(p => `<label class="muted" style="font-size:12px">${esc(p.name)} <small>(${esc(p.help)})</small><br>${
+        p.kind.startsWith("choice:") ? `<select data-p="${p.name}">${p.kind.slice(7).split("|").map(o => `<option ${o === p.default ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`
+        : `<input data-p="${p.name}" ${p.kind.startsWith("int") ? `type="number" min="${p.kind.split(":")[1]}" max="${p.kind.split(":")[2]}"` : `style="width:100%"`} value="${esc(p.default)}">`}</label>`).join("")}
+      <div class="row" style="gap:10px;align-items:center"><span class="muted">${esc(c.takes)}</span>
+      ${c.runnable ? `<button onclick="exec('${c.id}')">run</button>` : `<span class="tag dim">terminal only</span>`}</div>
+    </div>`).join("")}</div></section>`).join("");
+}
+function copy(btn, b64) { navigator.clipboard?.writeText(decodeURIComponent(escape(atob(b64)))); btn.textContent = "copied"; setTimeout(() => btn.textContent = "copy", 1200); }
+async function jump(id) { show("commands"); await loadCommands(); const el = $("cmd-" + id); if (el) { el.scrollIntoView({block: "center"}); el.style.outline = "2px solid var(--fg)"; setTimeout(() => el.style.outline = "", 1800); } }
+async function exec(id) {
+  const params = {}; document.querySelectorAll(`#cmd-${id} [data-p]`).forEach(i => params[i.dataset.p] = i.value);
+  const r = await (await fetch("/api/exec", {method: "POST", body: JSON.stringify({command: id, params})})).json();
+  if (r.error) return alert(r.error);
+  follow(r.id); loadStatus();
+}
+
+/* ---------- jobs ---------- */
+function drawJobs(jobs) {
+  if (!jobs.length) { $("jobs").innerHTML = `<tr><td class="muted">no jobs yet — start one from Commands</td></tr>`; return; }
+  grid($("jobs"), [{k: "title", h: "command"}, {k: "argv", h: "ran", f: r => `<span class="muted">${esc(r.argv || r.command)}</span>`},
+    {k: "elapsed_s", h: "seconds", n: 1}, {k: "rc", h: "result", f: r => r.running ? tag("running") : tag(r.rc === 0 ? "ok" : "exit " + r.rc, r.rc === 0)},
+    {k: "id", h: "", f: r => `<button onclick="event.stopPropagation();follow('${r.id}')">output</button> ${r.running ? `<button onclick="event.stopPropagation();stop('${r.id}')">stop</button>` : ""}`}], jobs);
+}
+function follow(id) { following = id; show("jobs"); tail(); }
+async function stop(id) { await fetch("/api/stop", {method: "POST", body: JSON.stringify({id})}); loadStatus(); }
+async function tail() {
+  if (!following) return;
+  const j = await get("/api/log?id=" + encodeURIComponent(following));
+  const el = $("log"), end = el.scrollTop + el.clientHeight >= el.scrollHeight - 30;
+  el.textContent = `[${j.running ? "running " + j.elapsed_s + " s" : "finished · exit " + j.rc}]\n` + (j.tail || "");
+  if (end) el.scrollTop = el.scrollHeight;
+  if (!j.running && following && !following.startsWith("file:")) { following = following; }
+}
+
+/* ---------- results ---------- */
+async function loadResults() {
+  const r = await get("/api/results"), c = await get("/api/campaign");
+  $("figs").innerHTML = r.figures.length ? r.figures.map(f => `<img src="/fig/${f}?t=${Date.now()}" alt="${f}">`).join("") : $("figs").innerHTML;
+  if (c.evaluation) {
+    $("camp").innerHTML = `<p>${Object.entries(c.evaluation.decisions).map(([k, v]) => tag(k + " " + v, k === "PASS")).join(" ")}
+      <span class="muted"> · frozen ${esc(c.frozen_utc)} · plan sha256 ${esc((c.plan_sha256 || "").slice(0, 16))}… · ${c.runs_since_freeze} runs after freeze</span></p>
+      <details><summary>budgets frozen with the plan</summary><pre>${esc(JSON.stringify({deadline_budgets_ms: c.budgets, reliability: c.reliability, repetitions: c.repetitions}, null, 2))}</pre></details>
+      <div class="scroll" id="camptable"></div><div id="campdetail" style="margin-top:12px"></div>`;
+    const rows = c.evaluation.results.map(x => ({...x, failing: (x.failing_budgets || []).map(f => f.budget + (f.detail ? " — " + f.detail : "")).join("; "),
+      nruns: (x.runs || []).length, peak: x.memory?.peak_ram_bytes ?? x.memory?.peak_stack_bytes ?? ""}));
+    grid($("camptable"), [{k: "id", h: "configuration"}, {k: "decision", f: x => tag(x.decision, x.decision === "PASS")}, {k: "nruns", h: "runs", n: 1},
+      {k: "peak", h: "peak RAM B", n: 1}, {k: "failing", h: "failing budget"}], rows, {click: campDetail});
+    grid($("minima"), [{k: "board"}, {k: "role"}, {k: "pass", h: "smallest PASS", f: m => esc(m.smallest_pass?.id)},
+      {k: "peak", h: "peak RAM B", f: m => esc(m.smallest_pass?.peak_ram_bytes), n: 1},
+      {k: "fail", h: "adjacent failure", f: m => esc(m.adjacent_failure ? m.adjacent_failure.id + " · " + m.adjacent_failure.decision : "—")}], c.evaluation.minima);
+  } else $("camp").innerHTML = `<p class="muted">not evaluated · state: ${esc(c.state)}</p>`;
+  grid($("sweep"), [{k: "profile"}, {k: "role"}, {k: "min_ok_kib", h: "passes KiB", n: 1}, {k: "max_fail_kib", h: "fails KiB", n: 1},
+    {k: "resolution_kib", h: "step", n: 1}, {k: "static_ram_bytes_at_min_ok", h: "static B", n: 1}, {k: "peak_stack_bytes_at_min_ok", h: "stack B", n: 1},
+    {k: "fail_kind_at_max_fail", h: "failure"}, {k: "probes", n: 1}], r.sweep);
+  grid($("probes"), [{k: "profile"}, {k: "role"}, {k: "ram_kib", h: "KiB", n: 1}, {k: "outcome"}, {k: "static_ram_bytes", h: "static B", n: 1},
+    {k: "peak_stack_bytes", h: "stack B", n: 1}, {k: "run", f: p => `<a href="#" onclick="show('runs');openRun('${esc(p.run)}');return false">${esc(p.run)}</a>`}], r.sweep_probes);
+  $("tables").innerHTML = Object.entries(r.tables).map(([n, t], i) => `<h3>${esc(n)} <span class="muted">· ${t.rows.length} rows</span></h3>
+    <div class="filters"><input placeholder="filter rows…" oninput="filterTable(${i}, this.value)" style="min-width:260px"></div><div class="scroll" id="tbl${i}"></div>`).join("");
+  window._T = Object.values(r.tables);
+  _T.forEach((t, i) => filterTable(i, ""));
+  $("exps").innerHTML = Object.entries(r.experiments).map(([p, j]) => `<details><summary>${esc(p)}</summary><pre>${esc(JSON.stringify(j, null, 2))}</pre></details>`).join("");
+}
+function filterTable(i, q) {
+  const t = _T[i], ql = q.toLowerCase();
+  const pref = ["environment","board","profile","stage","alg","op","attempts","successes","failures","failure_upper95","median_us","p95_us","min_us","max_us","cycles_median","stack_hwm_bytes","heap_peak_bytes","energy_uj","run_id","scope","status","clock"];
+  const cols = [...pref.filter(c => t.columns.includes(c)), ...t.columns.filter(c => !pref.includes(c))].map(k => ({k, n: /_us$|bytes|attempts|successes|failures|cycles|upper95|fraction|excluded/.test(k),
+    f: /_us$/.test(k) ? r => ms(r[k]) : null, h: /_us$/.test(k) ? k.replace(/_us$/, " ms") : k}));
+  grid($("tbl" + i), cols, t.rows.filter(r => !ql || Object.values(r).join(" ").toLowerCase().includes(ql)));
+}
+function campDetail(x) {
+  const ops = x.operations || {};
+  const rows = Array.isArray(ops) ? ops : Object.entries(ops).map(([k, v]) => ({op: k, ...v}));
+  $("campdetail").innerHTML = `<h3>${esc(x.id)} ${tag(x.decision, x.decision === "PASS")}</h3>
+    ${rows.length ? `<div class="scroll" id="cdops"></div>` : ""}
+    <p class="muted">runs used: ${(x.runs || []).map(r => `<a href="#" onclick="show('runs');openRun('${esc(r.run || r)}');return false">${esc(r.run || r)}</a>`).join(", ") || "—"}</p>
+    <details><summary>full decision record (JSON)</summary><pre>${esc(JSON.stringify(x, null, 2))}</pre></details>`;
+  if (rows.length) { const keys = [...new Set(rows.flatMap(Object.keys))].filter(k => typeof rows[0][k] !== "object");
+    grid($("cdops"), keys.map(k => ({k, n: typeof rows[0][k] === "number"})), rows); }
+  $("campdetail").scrollIntoView({block: "nearest"});
+}
+
+/* ---------- runs ---------- */
+async function loadRuns() {
+  RUNS = await get("/api/runs");
+  const envs = [...new Set(RUNS.map(r => r.environment))];
+  const cur = $("renv").value;
+  $("renv").innerHTML = `<option value="">all environments</option>` + envs.map(e => `<option ${e === cur ? "selected" : ""}>${esc(e)}</option>`).join("");
+  drawRuns();
+}
+function drawRuns() {
+  const q = $("rq").value.toLowerCase(), env = $("renv").value;
+  const rs = RUNS.filter(r => (!env || r.environment === env) && (!q || Object.values(r).join(" ").toLowerCase().includes(q)));
+  $("rcount").textContent = `${rs.length} of ${RUNS.length}`;
+  grid($("runtable"), [{k: "created"}, {k: "environment", h: "env"}, {k: "board"}, {k: "profile"}, {k: "status", f: r => tag(r.status, r.status === "complete")},
+    {k: "outcome"}, {k: "records", n: 1}, {k: "run", h: "folder", f: r => `<span class="muted">${esc(r.run)}</span>`}], rs, {click: r => openRun(r.run)});
+}
+$("rq").oninput = drawRuns; $("renv").onchange = drawRuns;
+async function openRun(name) {
+  const d = await get("/api/run?name=" + encodeURIComponent(name)), el = $("rundetail");
+  el.style.display = "block";
+  const ops = d.summary?.operations || [];
+  el.innerHTML = `<h2>run · ${esc(d.run)}</h2>
+    <div class="row" style="margin-bottom:12px">${["environment","board","profile","status","outcome","created_utc"].map(k => d.manifest?.[k] != null ?
+      `<div><div class="muted" style="font-size:11px">${k}</div><b>${esc(d.manifest[k])}</b></div>` : "").join("")}</div>
+    ${ops.length ? `<h3>operations</h3><div class="scroll" id="runops"></div>` : ""}
+    <h3>files</h3><p>${d.files.map(f => `<button onclick="viewFile('results/raw/${esc(d.run)}/${esc(f.name)}')">${esc(f.name)} <span class="muted">${(f.bytes / 1024).toFixed(1)} KiB</span></button>`).join(" ")}</p>
+    <pre id="fileview">manifest.json\n\n${esc(JSON.stringify(d.manifest, null, 2))}</pre>`;
+  if (ops.length) { const keys = [...new Set(ops.flatMap(Object.keys))].filter(k => typeof ops[0][k] !== "object");
+    grid($("runops"), keys.map(k => ({k, n: typeof ops[0][k] === "number", f: /_us$/.test(k) ? r => ms(r[k]) : null, h: /_us$/.test(k) ? k.replace(/_us$/, " ms") : k})), ops); }
+  el.scrollIntoView({block: "start"});
+}
+async function viewFile(p) { const t = await (await fetch("/api/file?path=" + encodeURIComponent(p))).text(); $("fileview").textContent = p + "\n\n" + t; }
+
+/* ---------- docs & report ---------- */
+async function loadDocs() {
+  const ds = await get("/api/docs");
+  $("doclist").innerHTML = `<h2>Documents</h2>` + ds.map(d => `<a href="#" data-p="${esc(d.path)}" onclick="openDoc('${esc(d.path)}');return false">${esc(d.title)}</a>`).join("");
+  if (!$("docview").dataset.p) openDoc(ds[0]?.path);
+}
+async function openDoc(p) {
+  if (!p) return;
+  show("docs");
+  const t = await (await fetch("/api/file?path=" + encodeURIComponent(p))).text();
+  const base = p.includes("/") ? p.slice(0, p.lastIndexOf("/") + 1) : "";
+  $("docview").dataset.p = p;
+  $("docview").innerHTML = `<div class="muted" style="margin-bottom:8px">${esc(p)}</div>` + md(t, base);
+  document.querySelectorAll("#doclist a").forEach(a => a.classList.toggle("on", a.dataset.p === p));
+}
+let REPORT_FILE = "PERFORMANCE.md";
+async function loadReport(name) {
+  if (typeof name === "string") REPORT_FILE = name;
+  document.querySelectorAll("#reportpick button").forEach(b => b.classList.toggle("on", b.dataset.r === REPORT_FILE));
+  const p = "results/processed/report/" + REPORT_FILE;
+  const r = await fetch("/api/file?path=" + encodeURIComponent(p));
+  $("reportview").innerHTML = r.ok ? md(await r.text(), "results/processed/report/") : `<p class="muted">No ${esc(REPORT_FILE)} yet — run “Rebuild report + figures” in Commands.</p>`;
+}
+
+
+/* ---------- charts (SVG, hover = native tooltip) ---------- */
+const DARKC = ["#338ced","#e76624","#00a888","#d28e05","#e24d8b","#0aac23","#9887ef","#eb6263"];
+const LIGHTC = ["#257de0","#f47230","#00b894","#f2a600","#ee7fac","#008a17","#6a4ce2","#ec4647"];
+const col = i => (document.body.classList.contains("light") ? LIGHTC : DARKC)[i % 8];
+const fmt = v => v == null || isNaN(v) ? "—" : (Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 1 ? v.toFixed(2) : v.toPrecision(3));
+function logTicks(lo, hi) { const t = []; for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) t.push(10 ** e); return t; }
+function hbars(el, cats, series, opts = {}) {   // cats: labels; series: [{name, values[]}] ; log x
+  const W = Math.max(640, el.clientWidth || 900), lab = opts.labelW || 300, rowH = 14 * series.length + 12, H = cats.length * rowH + 40;
+  const vals = series.flatMap(s => s.values).filter(v => v > 0);
+  if (!vals.length) { el.innerHTML = '<p class="muted">no data</p>'; return; }
+  const lo = Math.min(...vals) / 1.5, hi = Math.max(...vals) * 1.5, x = v => lab + (W - lab - 60) * (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo));
+  let g = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="font:11px ui-monospace,monospace">`;
+  logTicks(lo, hi).filter(t => t >= lo && t <= hi).forEach(t => g += `<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${H - 24}" stroke="var(--line)"/><text x="${x(t)}" y="${H - 8}" fill="var(--dim)" text-anchor="middle">${t >= 1 ? t : t.toPrecision(1)} ${opts.unit || "ms"}</text>`);
+  cats.forEach((c, i) => { const y0 = i * rowH + 6;
+    g += `<text x="${lab - 8}" y="${y0 + rowH / 2}" fill="var(--fg)" text-anchor="end">${esc(c)}</text>`;
+    series.forEach((s, j) => { const v = s.values[i]; if (!(v > 0)) return; const y = y0 + j * 14;
+      g += `<rect x="${lab}" y="${y}" width="${Math.max(2, x(v) - lab)}" height="11" rx="2" fill="${col(s.c ?? j)}"><title>${esc(c)} · ${esc(s.name)}: ${fmt(v)} ${opts.unit || "ms"}</title></rect>
+            <text x="${x(v) + 4}" y="${y + 9}" fill="var(--dim)">${fmt(v)}</text>`; }); });
+  g += "</svg>";
+  el.innerHTML = `<div class="row" style="gap:14px;margin-bottom:4px">${series.map((s, j) => `<span><span style="display:inline-block;width:10px;height:10px;background:${col(s.c ?? j)}"></span> ${esc(s.name)}</span>`).join("")}</div>` + g;
+}
+function lines(el, series, opts = {}) {   // series: [{name, pts:[[x,y]]}]
+  const W = Math.max(600, el.clientWidth || 900), H = 240, L = 70, B = 30;
+  const all = series.flatMap(s => s.pts); if (!all.length) { el.innerHTML = ""; return; }
+  let x0 = Math.min(...all.map(p => p[0])), x1 = Math.max(...all.map(p => p[0])), y0 = Math.min(...all.map(p => p[1])), y1 = Math.max(...all.map(p => p[1]));
+  if (y0 === y1) { y0 *= 0.99; y1 = y1 * 1.01 || 1; } if (x0 === x1) x1 = x0 + 1;
+  const pad = (y1 - y0) * 0.08; y0 -= pad; y1 += pad;
+  const X = v => L + (W - L - 20) * (v - x0) / (x1 - x0), Y = v => 10 + (H - B - 10) * (1 - (v - y0) / (y1 - y0));
+  let g = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="font:11px ui-monospace,monospace">`;
+  for (let k = 0; k <= 4; k++) { const v = y0 + (y1 - y0) * k / 4; g += `<line x1="${L}" x2="${W - 20}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(v) + 4}" fill="var(--dim)" text-anchor="end">${fmt(v)}</text>`; }
+  g += `<text x="${L}" y="${H - 6}" fill="var(--dim)">${esc(opts.xlabel || "")}</text><text x="${W - 20}" y="${H - 6}" fill="var(--dim)" text-anchor="end">${esc(opts.ylabel || "")}</text>`;
+  series.forEach((s, j) => { const pts = s.pts.slice().sort((a, b) => a[0] - b[0]);
+    g += `<polyline fill="none" stroke="${col(j)}" stroke-width="2" points="${pts.map(p => X(p[0]) + "," + Y(p[1])).join(" ")}"/>`;
+    pts.forEach(p => g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${pts.length > 150 ? 2 : 3.5}" fill="${col(j)}" stroke="var(--panel)"><title>${esc(s.name)} · ${opts.xlabel || "x"} ${p[0]}: ${fmt(p[1])} ${opts.unit || ""}${p[2] ? " · " + esc(p[2]) : ""}</title></circle>`); });
+  g += "</svg>";
+  el.innerHTML = `<div class="row" style="gap:14px">${series.map((s, j) => `<span><span style="display:inline-block;width:10px;height:10px;background:${col(j)}"></span> ${esc(s.name)}</span>`).join("")}</div>` + g;
+}
+function hist(el, values, opts = {}) {
+  if (!values.length) { el.innerHTML = ""; return; }
+  const W = Math.max(600, el.clientWidth || 900), H = 180, L = 50, lo = Math.min(...values), hi = Math.max(...values), nb = Math.min(30, Math.max(5, Math.ceil(Math.sqrt(values.length))));
+  const w = (hi - lo) / nb || 1, bins = Array(nb).fill(0); values.forEach(v => bins[Math.min(nb - 1, Math.floor((v - lo) / w))]++);
+  const m = Math.max(...bins), bw = (W - L - 20) / nb;
+  let g = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="font:11px ui-monospace,monospace">`;
+  bins.forEach((c, i) => { const h = (H - 40) * c / m; g += `<rect x="${L + i * bw + 1}" y="${H - 25 - h}" width="${bw - 2}" height="${h}" rx="2" fill="${col(0)}"><title>${fmt(lo + i * w)}–${fmt(lo + (i + 1) * w)} ${opts.unit || ""}: ${c} iterations</title></rect>`; });
+  g += `<text x="${L}" y="${H - 8}" fill="var(--dim)">${fmt(lo)} ${opts.unit || ""}</text><text x="${W - 20}" y="${H - 8}" fill="var(--dim)" text-anchor="end">${fmt(hi)} ${opts.unit || ""}</text><text x="${L - 6}" y="20" fill="var(--dim)" text-anchor="end">${m}</text></svg>`;
+  el.innerHTML = g;
+}
+
+/* ---------- benchmarks tab ---------- */
+let SUITE = null, SROW = null;
+async function loadSuites() {
+  const ss = await get("/api/suites"), sel = $("suitesel"), cur = sel.value;
+  sel.innerHTML = ss.length ? ss.map(s => `<option value="${esc(s.name)}" ${s.name === cur ? "selected" : ""}>${esc(s.name)} · ${esc(s.state)} · ${s.done_runs}/${s.planned_runs} runs</option>`).join("")
+    : `<option value="">no suite yet — run one from Commands</option>`;
+  sel.onchange = () => loadSuite(true);
+  if (ss.length) loadSuite(!SUITE || SUITE.name !== sel.value);
+}
+async function loadSuite(full) {
+  const name = $("suitesel").value; if (!name) return;
+  const S = await get("/api/suite?name=" + encodeURIComponent(name));
+  const changed = !SUITE || SUITE.name !== S.name || SUITE.summary.length !== S.summary.length || SUITE.device_runs.length !== S.device_runs.length;
+  SUITE = S;
+  const done = S.progress.filter(e => e.event === "done").length, errs = S.progress.filter(e => e.event === "error");
+  $("suitebar").style.width = Math.min(100, 100 * done / Math.max(1, S.planned_runs)) + "%";
+  $("suitestate").innerHTML = tag(S.state, S.complete) + (S.live ? ` <span class="tag dim">tables computed live from ${S.device_runs.length} captured runs</span>` : "");
+  $("suitebartext").textContent = `${done} of ~${S.planned_runs} device runs finished · started ${S.plan.started_utc}${errs.length ? " · " + errs.length + " error(s), see progress log" : ""}`;
+  const hv = S.hardware_validation;
+  $("hwval").style.display = hv && hv.rows.length ? "block" : "none";
+  if (hv && hv.rows.length) {
+    $("hwvalbody").innerHTML = `<div class="note">${esc(hv.note)}<br>hardware run: <b>${esc(hv.run)}</b> · ${esc(hv.port)} · ELF ${esc(hv.elf)}…</div><div id="hwchart"></div><div class="scroll" id="hwtable" style="margin-top:10px"></div>`;
+    hbars($("hwchart"), hv.rows.map(r => `${r.alg} ${r.op}`), [{name: "real ESP32 (hardware)", values: hv.rows.map(r => r.hardware_ms), c: 5}, {name: "QEMU icount model (simulation)", values: hv.rows.map(r => r.icount_ms), c: 0}], {labelW: 330});
+    grid($("hwtable"), [{k: "stage"}, {k: "alg"}, {k: "op"}, {k: "hardware_ms", h: "hardware ms", n: 1, f: r => fmt(r.hardware_ms)}, {k: "hardware_cycles", h: "hardware cycles", n: 1},
+      {k: "icount_ms", h: "icount ms", n: 1, f: r => fmt(r.icount_ms)}, {k: "hardware_over_icount", h: "hardware ÷ model", n: 1, f: r => r.hardware_over_icount + "×"}], hv.rows);
+  }
+  $("sprogress").textContent = S.progress.map(e => `${e.t}  ${(e.device || "").padEnd(18)} ${(e.event || "").padEnd(12)} ${e.config ? e.config + " boot " + e.boot : ""} ${e.outcome || (e.rc != null ? "rc=" + e.rc : "")} ${e.run || e.detail || ""}`).join("\n");
+  $("sprogress").scrollTop = 1e9;
+  $("sdevices").innerHTML = S.plan.suite.devices.map(d => { const rs = S.device_runs.filter(r => r.device === d.id);
+    return `<div class="cmd"><b>${esc(d.label)}</b><p>${esc(d.arch)} · ${esc(d.clock_model)}</p><p>${esc(d.stages)}</p>
+      <p>${rs.length ? rs.map(r => tag(`${r.config} #${r.boot}: ${r.outcome}`, /^ok/.test(r.outcome))).join(" ") : "waiting / running"}</p></div>`; }).join("");
+  $("sfiles").innerHTML = S.files.map(f => `<button onclick="sview('benchmarks/simulation/results/${esc(S.name)}/${esc(f)}')">${esc(f)}</button>`).join(" ") +
+    Object.keys(S.console).map(f => ` <button onclick="sview('benchmarks/simulation/results/${esc(S.name)}/work/${esc(f)}')">work/${esc(f)}</button>`).join("");
+  if (!changed && !full) return;
+  // comparison
+  const comp = S.comparison.filter(c => c.metric !== "peak stack (bytes)" && (+c.pqc_median_ms > 0 || +c.classical_median_ms > 0));
+  const cats = comp.map(c => `${c.device} · ${c.metric}`);
+  hbars($("scompchart"), cats, [{name: "PQC (ML-KEM-512 / ML-DSA-44)", values: comp.map(c => +c.pqc_median_ms)}, {name: "classical (P-256)", values: comp.map(c => +c.classical_median_ms)}], {labelW: 380});
+  grid($("scomp"), [{k: "label", h: "device"}, {k: "metric"}, {k: "pqc_ops", h: "PQC ops"}, {k: "pqc_median_ms", h: "PQC", n: 1, f: r => fmt(+r.pqc_median_ms)},
+    {k: "classical_ops", h: "classical ops"}, {k: "classical_median_ms", h: "classical", n: 1, f: r => fmt(+r.classical_median_ms)},
+    {k: "pqc_over_classical", h: "PQC ÷ classical", n: 1, f: r => r.pqc_over_classical ? (+r.pqc_over_classical).toFixed(3) + "×" : esc(r.note)}], S.comparison);
+  // filters
+  const devs = [...new Set(S.summary.map(r => r.device))];
+  for (const id of ["sdevf", "sevdev"]) { const v = $(id).value; $(id).innerHTML = `<option value="">all devices</option>` + devs.map(d => `<option ${d === v ? "selected" : ""}>${esc(d)}</option>`).join(""); }
+  drawSummary();
+  grid($("smemory"), [{k: "device"}, {k: "config"}, {k: "boot", n: 1}, {k: "outcome", f: r => tag(r.outcome, r.outcome === "ok")}, {k: "ram_bytes", h: "RAM B", n: 1},
+    {k: "static_ram_bytes", h: "static B", n: 1}, {k: "peak_stack_bytes", h: "peak stack B", n: 1}, {k: "flash_bytes", h: "flash/image B", n: 1}, {k: "run", f: r => `<span class="muted">${esc(r.run)}</span>`}], S.memory);
+  grid($("sruns"), [{k: "device"}, {k: "config"}, {k: "boot", n: 1}, {k: "outcome", f: r => tag(r.outcome, /^ok/.test(r.outcome))}, {k: "run"}], S.device_runs, {click: srun});
+  loadEvents();
+}
+function drawSummary() {
+  const dv = $("sdevf").value, fm = $("sfamf").value, q = $("sopq").value.toLowerCase();
+  const rows = SUITE.summary.filter(r => (!dv || r.device === dv) && (!fm || r.family === fm) && (!q || Object.values(r).join(" ").toLowerCase().includes(q)));
+  const prim = rows.filter(r => r.stage === "A" || r.stage === "D" || r.stage === "C" || r.stage === "E");
+  if (prim.length > 40) $("smedchart").innerHTML = `<p class="muted">${prim.length} operations: choose a device or filter to chart them</p>`; else
+  hbars($("smedchart"), prim.map(r => `${r.device} ${r.config} · ${r.alg} ${r.op}`), [{name: "median", values: prim.map(r => +r.median_ms), c: 0}, {name: "p95", values: prim.map(r => +r.p95_ms), c: 1}], {labelW: 470});
+  grid($("ssummary"), [{k: "device"}, {k: "config"}, {k: "stage"}, {k: "alg"}, {k: "op"}, {k: "family"}, {k: "boots", n: 1}, {k: "n", n: 1}, {k: "failures", h: "fail", n: 1},
+    {k: "failure_upper95", h: "fail ≤95%", n: 1}, {k: "min_ms", h: "min ms", n: 1}, {k: "median_ms", h: "median ms", n: 1}, {k: "mean_ms", h: "mean", n: 1}, {k: "p95_ms", h: "p95", n: 1},
+    {k: "p99_ms", h: "p99", n: 1}, {k: "max_ms", h: "max", n: 1}, {k: "stdev_ms", h: "sd", n: 1}, {k: "cv_pct", h: "CV %", n: 1}, {k: "boot_medians_ms", h: "per-boot medians"},
+    {k: "cycles_median", h: "cycles", n: 1}, {k: "stack_max_bytes", h: "stack max B", n: 1}, {k: "heap_max_bytes", h: "heap B", n: 1}], rows, {click: opDetail});
+}
+["sdevf", "sfamf"].forEach(id => $(id).onchange = drawSummary); $("sopq").oninput = drawSummary;
+async function opDetail(r) {
+  SROW = r;
+  const qs = new URLSearchParams({name: SUITE.name, device: r.device, config: r.config, stage: r.stage, alg: r.alg, op: r.op});
+  const d = await get("/api/suite-records?" + qs), rows = d.rows;
+  const el = $("sopdetail");
+  el.innerHTML = `<h3>${esc(r.device)} · ${esc(r.config)} · stage ${esc(r.stage)} · ${esc(r.alg)} ${esc(r.op)}</h3>
+    <div class="row">${[["median ms", r.median_ms], ["p95 ms", r.p95_ms], ["max ms", r.max_ms], ["CV %", r.cv_pct], ["cycles", r.cycles_median], ["stack max B", r.stack_max_bytes], ["n", r.n], ["failures", r.failures]]
+      .map(([k, v]) => `<div><div class="big" style="font-size:22px">${esc(v || "—")}</div><div class="muted">${k}</div></div>`).join("")}</div>
+    <h3>time per iteration (warm-ups at negative iterations), one line per boot</h3><div id="opline"></div>
+    <h3>distribution of measured iterations</h3><div id="ophist"></div>
+    <h3>stack per iteration</h3><div id="opstack"></div>
+    <h3>every iteration record (${d.total})</h3><div class="scroll" id="oprecs" style="max-height:300px"></div>`;
+  const boots = [...new Set(rows.map(x => x.boot))];
+  lines($("opline"), boots.map(b => ({name: "boot " + b, pts: rows.filter(x => x.boot === b && x.t_ns).map(x => [+x.iter, x.t_ns / 1e6, x.ok === "True" ? "" : "FAILED"])})), {xlabel: "iteration", ylabel: "ms (simulated)", unit: "ms"});
+  hist($("ophist"), rows.filter(x => x.warmup === "False" && x.ok === "True" && x.t_ns).map(x => x.t_ns / 1e6), {unit: "ms"});
+  lines($("opstack"), boots.map(b => ({name: "boot " + b, pts: rows.filter(x => x.boot === b && x.stack_hwm_bytes).map(x => [+x.iter, +x.stack_hwm_bytes])})), {xlabel: "iteration", ylabel: "bytes", unit: "B"});
+  grid($("oprecs"), [{k: "boot", n: 1}, {k: "iter", n: 1}, {k: "warmup"}, {k: "ok"}, {k: "t_ns", h: "ms", n: 1, f: x => x.t_ns ? fmt(x.t_ns / 1e6) : "—"}, {k: "cycles", n: 1},
+    {k: "stack_hwm_bytes", h: "stack B", n: 1}, {k: "heap_peak_bytes", h: "heap B", n: 1}, {k: "line_no", h: "UART line", n: 1}, {k: "extra"}, {k: "run", f: x => `<span class="muted">${esc(x.run)}</span>`}], rows);
+  el.scrollIntoView({block: "start"});
+}
+async function loadEvents() {
+  if (!SUITE) return;
+  const qs = new URLSearchParams({name: SUITE.name, device: $("sevdev").value, q: $("sevq").value});
+  const d = await get("/api/suite-events?" + qs);
+  $("sevcount").textContent = `${d.rows.length} of ${d.total}${d.capped ? " (first 5000 shown)" : ""}`;
+  grid($("sevents"), [{k: "device"}, {k: "config"}, {k: "boot", n: 1}, {k: "line_no", h: "UART line", n: 1}, {k: "event", f: x => tag(x.event || x.kind)},
+    {k: "detail", f: x => `<span class="muted" style="word-break:break-all">${esc(x.detail)}</span>`}], d.rows);
+}
+$("sevdev").onchange = loadEvents; let _evt; $("sevq").oninput = () => { clearTimeout(_evt); _evt = setTimeout(loadEvents, 250); };
+function srun(r) {
+  $("sfilebtns").innerHTML = `<b style="margin-right:8px">${esc(r.run)}</b>` + r.files.map(f =>
+    `<button onclick="sview('benchmarks/simulation/results/${esc(SUITE.name)}/devices/${esc(r.device)}/${esc(r.run)}/${esc(f.name)}')">${esc(f.name)} <span class="muted">${(f.bytes / 1024).toFixed(1)} KiB</span></button>`).join(" ");
+  sview(`benchmarks/simulation/results/${SUITE.name}/devices/${r.device}/${r.run}/transcript.log`);
+}
+async function sview(p) {
+  const t = await (await fetch("/api/file?path=" + encodeURIComponent(p))).text();
+  $("sfileview").textContent = p + "\n\n" + t; $("sfileview").scrollIntoView({block: "nearest"});
+}
+setInterval(() => { if ($("t-benchmarks").classList.contains("on")) loadSuite(false); }, 5000);
+
+/* ---------- boot ---------- */
+show(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview");
+loadStatus(); loadBoards();
+setInterval(loadStatus, 3000);
+setInterval(loadBoards, 10000);
+setInterval(tail, 1500);
+</script>
+</body>
+</html>

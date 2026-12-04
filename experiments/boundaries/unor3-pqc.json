@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "board": "unor3",
+  "mcu": "ATmega328P",
+  "sram_bytes": 2048,
+  "flash_bytes": 32768,
+  "configuration": "ML-KEM-512 + ML-DSA-44 through shared/crypto_adapter.h",
+  "classification": "UNSUPPORTED",
+  "reason": "no PQC port attempted (HARDWARE_UNO_GUIDE); the adapter's own input/output buffers for every required role exceed the chip's total SRAM before any stack, working memory or protocol state is counted",
+  "method": "lower bound = sum of simultaneously live adapter buffers (shared/crypto_adapter.h); deficit = bound - 2048",
+  "adapter_header_sha256": "c123029dbee0414a855ba8935c0d35b2cf1ea44e6bbaced45a5d64f234c2b94b",
+  "roles": {
+    "kem_device": {
+      "algorithm": "ML-KEM-512",
+      "ops": {
+        "keygen": {
+          "buffers": {
+            "PQC_KEM_PUBLICKEYBYTES": 800,
+            "PQC_KEM_SECRETKEYBYTES": 1632
+          },
+          "buffer_bytes": 2432,
+          "deficit_bytes": 384,
+          "fits_buffers_only": false
+        },
+        "decaps": {
+          "buffers": {
+            "PQC_KEM_SECRETKEYBYTES": 1632,
+            "PQC_KEM_CIPHERTEXTBYTES": 768,
+            "PQC_KEM_SHAREDSECRETBYTES": 32
+          },
+          "buffer_bytes": 2432,
+          "deficit_bytes": 384,
+          "fits_buffers_only": false
+        },
+        "encaps": {
+          "buffers": {
+            "PQC_KEM_PUBLICKEYBYTES": 800,
+            "PQC_KEM_CIPHERTEXTBYTES": 768,
+            "PQC_KEM_SHAREDSECRETBYTES": 32
+          },
+          "buffer_bytes": 1600,
+          "deficit_bytes": -448,
+          "fits_buffers_only": true
+        }
+      },
+      "required_ops": [
+        "keygen",
+        "decaps"
+      ],
+      "binding_op": "keygen",
+      "min_buffer_bytes": 2432,
+      "deficit_bytes_lower_bound": 384,
+      "classification": "UNSUPPORTED",
+      "memory_verdict": "FAIL_MEMORY",
+      "esp32_qemu_stack_hwm_bytes": {
+        "ML-KEM-512/keygen": 9728.0,
+        "ML-KEM-512/decaps": 15872.0,
+        "ML-KEM-512/encaps": 12384.0
+      }
+    },
+    "firmware_verification": {
+      "algorithm": "ML-DSA-44",
+      "ops": {
+        "verify": {
+          "buffers": {
+            "PQC_SIG_PUBLICKEYBYTES": 1312,
+            "PQC_SIG_BYTES": 2420
+          },
+          "buffer_bytes": 3732,
+          "deficit_bytes": 1684,
+          "fits_buffers_only": false
+        }
+      },
+      "required_ops": [
+        "verify"
+      ],
+      "binding_op": "verify",
+      "min_buffer_bytes": 3732,
+      "deficit_bytes_lower_bound": 1684,
+      "classification": "UNSUPPORTED",
+      "memory_verdict": "FAIL_MEMORY",
+      "esp32_qemu_stack_hwm_bytes": {
+        "ML-DSA-44/verify": 30352.0,
+        "ML-DSA-44+SHA-256/fw_verify_valid": 31760.0
+      }
+    },
+    "device_signing": {
+      "algorithm": "ML-DSA-44",
+      "ops": {
+        "sign": {
+          "buffers": {
+            "PQC_SIG_SECRETKEYBYTES": 2560,
+            "PQC_SIG_BYTES": 2420
+          },
+          "buffer_bytes": 4980,
+          "deficit_bytes": 2932,
+          "fits_buffers_only": false
+        }
+      },
+      "required_ops": [
+        "sign"
+      ],
+      "binding_op": "sign",
+      "min_buffer_bytes": 4980,
+      "deficit_bytes_lower_bound": 2932,
+      "classification": "UNSUPPORTED",
+      "memory_verdict": "FAIL_MEMORY",
+      "esp32_qemu_stack_hwm_bytes": {
+        "ML-DSA-44/sign": 50944.0
+      }
+    }
+  },
+  "combined_application_deficit_bytes_lower_bound": 2932,
+  "classical_baseline_context": {
+    "source_run": "sim_unor3-simavr_classical_20261204T102630Z_2f0d1f6c",
+    "environment": "simulation",
+    "simulator": "simavr 1.6+dfsg-3+b3",
+    "static_ram_bytes": 1072,
+    "peak_stack_bytes": 894,
+    "peak_sram_bytes": 1966,
+    "flash_bytes": 12776,
+    "sram_free_at_peak_bytes": 82,
+    "note": "measured P-256 baseline under simavr (simulation); painted-stack scan relative to RAMEND"
+  },
+  "esp32_working_memory_context": {
+    "source_run": "sim_esp32-qemu_selftest_20261204T094813Z_952f0ed0",
+    "environment": "simulation",
+    "board": "esp32-qemu (Xtensa LX6)",
+    "stack_hwm_bytes": {
+      "ML-KEM-512/keygen": 9728.0,
+      "ML-KEM-512/encaps": 12384.0,
+      "ML-KEM-512/decaps": 15872.0,
+      "ML-DSA-44/keygen": 28448.0,
+      "ML-DSA-44/sign": 50944.0,
+      "ML-DSA-44/verify": 30352.0,
+      "ECDH-P256/keygen": 1104.0,
+      "ECDH-P256/shared": 1040.0,
+      "ECDSA-P256/sign": 1152.0,
+      "ECDSA-P256/verify": 1088.0,
+      "ML-DSA-44+SHA-256/fw_verify_valid": 31760.0,
+      "ML-DSA-44+SHA-256/fw_verify_tampered": 31760.0
+    },
+    "note": "painted-stack peaks from Espressif QEMU; other ISA and compiler, so indicative of the working-memory scale only, NOT an Uno figure"
+  },
+  "generated_utc": "2026-12-04T10:26:48+00:00",
+  "limits": [
+    "lower bound only: real deficit is larger (stack, Keccak state, polynomial vectors)",
+    "not a measured FAIL_MEMORY: nothing was built or run for PQC on this chip",
+    "says nothing about a hypothetical reduced-memory PQC implementation"
+  ]
+}

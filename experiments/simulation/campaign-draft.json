@@ -1,0 +1,890 @@
+{
+  "name": "simulation-campaign-v1",
+  "environment": "simulation",
+  "description": "Simulated campaign: fabricated Renode profiles, ESP32 under Espressif QEMU, Uno under simavr. Boots are separate simulator processes, NOT power cycles; no result of this plan is a hardware minimum.",
+  "pilot": "results/processed/renode-sweep.json",
+  "repetitions": {
+    "warmups": 10,
+    "iterations": 100,
+    "boots_required": 3
+  },
+  "reliability": {
+    "max_failure_upper95": 0.05
+  },
+  "deadline_budgets_ms": {
+    "ML-KEM-512/keygen": 1000,
+    "ML-KEM-512/encaps": 1000,
+    "ML-KEM-512/decaps": 1000,
+    "ML-DSA-44+SHA-256/fw_verify_valid": 5000,
+    "ML-DSA-44+SHA-256/fw_verify_tampered": 5000,
+    "ML-DSA-44/keygen": 2000,
+    "ML-DSA-44/sign": 2000,
+    "ML-DSA-44/verify": 2000,
+    "ECDH-P256/keygen": 5000,
+    "ECDH-P256/shared": 5000,
+    "ECDSA-P256/sign": 5000,
+    "ECDSA-P256/verify": 5000
+  },
+  "budget_basis": "Declared deployment profile for the SIMULATION campaign (policy chosen by the lab on 2026-12-04, not derived from data): a device must finish its side of a KEM exchange within 1 s per operation, verify a 64 KiB firmware image within 5 s at boot, produce a signature within 2 s, and complete a P-256 operation within 5 s; at most a 5 % one-sided 95 % upper failure bound. Deadlines are checked against SIMULATED time (p95), which is not physical time. Change these only by writing a new draft and freezing it again (new digest).",
+  "role_ops": {
+    "kem": [
+      "ML-KEM-512/keygen",
+      "ML-KEM-512/encaps",
+      "ML-KEM-512/decaps"
+    ],
+    "sign": [
+      "ML-DSA-44/keygen",
+      "ML-DSA-44/sign",
+      "ML-DSA-44/verify"
+    ],
+    "verify": [
+      "ML-DSA-44+SHA-256/fw_verify_valid",
+      "ML-DSA-44+SHA-256/fw_verify_tampered"
+    ],
+    "classical": [
+      "ECDH-P256/keygen",
+      "ECDH-P256/shared",
+      "ECDSA-P256/sign",
+      "ECDSA-P256/verify"
+    ]
+  },
+  "configurations": [
+    {
+      "id": "renode-cm4-256k/kem/256k",
+      "runner": "renode",
+      "board": "renode-cm4-256k",
+      "run_profile": "kem-256k",
+      "profile": "cm4-256k",
+      "role": "kem",
+      "ram_kib": 256,
+      "flash_kib": 1024,
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "aac4f59d77d8c005a395cbaab2746aa4ee42e34d1c0d4431d8742b4a1f92711a",
+      "memory_budget": {
+        "ram_bytes": 262144,
+        "flash_bytes": 1048576
+      }
+    },
+    {
+      "id": "renode-cm4-256k/kem/20k",
+      "runner": "renode",
+      "board": "renode-cm4-256k",
+      "run_profile": "kem-20k",
+      "profile": "cm4-256k",
+      "role": "kem",
+      "ram_kib": 20,
+      "flash_kib": 1024,
+      "kind": "boundary_min_ok",
+      "linked": true,
+      "elf_sha256": "71576f2a621a52a81c929d674f97d6d0794b0075619dd8fb4d0518c50c5b74e7",
+      "memory_budget": {
+        "ram_bytes": 20480,
+        "flash_bytes": 1048576
+      }
+    },
+    {
+      "id": "renode-cm4-256k/kem/19k",
+      "runner": "renode",
+      "board": "renode-cm4-256k",
+      "run_profile": "kem-19k",
+      "profile": "cm4-256k",
+      "role": "kem",
+      "ram_kib": 19,
+      "flash_kib": 1024,
+      "kind": "boundary_max_fail",
+      "linked": true,
+      "elf_sha256": "dec6372ca0ca4b675d63b4115bb40da8879e976d89e9d7db092099e257caa25d",
+      "memory_budget": {
+        "ram_bytes": 19456,
+        "flash_bytes": 1048576
+      }
+    },
+    {
+      "id": "renode-cm4-256k/verify/256k",
+      "runner": "renode",
+      "board": "renode-cm4-256k",
+      "run_profile": "verify-256k",
+      "profile": "cm4-256k",
+      "role": "verify",
+      "ram_kib": 256,
+      "flash_kib": 1024,
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "0c2a78454582eaf78990f7abce5989e87099145cfd6584b5cc90ab6761a63a97",
+      "memory_budget": {
+        "ram_bytes": 262144,
+        "flash_bytes": 1048576
+      }
+    },
+    {
+      "id": "renode-cm4-256k/verify/32k",
+      "runner": "renode",
+      "board": "renode-cm4-256k",
+      "run_profile": "verify-32k",
+      "profile": "cm4-256k",
+      "role": "verify",
+      "ram_kib": 32,
+      "flash_kib": 1024,
+      "kind": "boundary_min_ok",
+      "linked": true,
+      "elf_sha256": "818d35ac10089fcc3824962e057471b1e61bc591db9d281c824229f9286bcb33",
+      "memory_budget": {
+        "ram_bytes": 32768,
+        "flash_bytes": 1048576
+      }
+    },
+    {
+      "id": "renode-cm4-256k/verify/31k",
+      "runner": "renode",
+      "board": "renode-cm4-256k",
+      "run_profile": "verify-31k",
+      "profile": "cm4-256k",
+      "role": "verify",
+      "ram_kib": 31,
+      "flash_kib": 1024,
+      "kind": "boundary_max_fail",
+      "linked": true,
+      "elf_sha256": "147e5956cf0e8455808586b752e8e7d107ebf509543bed8c4670144df53ac989",
+      "memory_budget": {
+        "ram_bytes": 31744,
+        "flash_bytes": 1048576
+      }
+    },
+    {
+      "id": "renode-cm4-256k/sign/256k",
+      "runner": "renode",
+      "board": "renode-cm4-256k",
+      "run_profile": "sign-256k",
+      "profile": "cm4-256k",
+      "role": "sign",
+      "ram_kib": 256,
+      "flash_kib": 1024,
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "98193fa335b9fcf4a86806ec1fa012e527daa8d8c3b9a87f6ea3cdeed1a91035",
+      "memory_budget": {
+        "ram_bytes": 262144,
+        "flash_bytes": 1048576
+      }
+    },
+    {
+      "id": "renode-cm4-256k/sign/57k",
+      "runner": "renode",
+      "board": "renode-cm4-256k",
+      "run_profile": "sign-57k",
+      "profile": "cm4-256k",
+      "role": "sign",
+      "ram_kib": 57,
+      "flash_kib": 1024,
+      "kind": "boundary_min_ok",
+      "linked": true,
+      "elf_sha256": "989c651d5161bdc15caaf2e21aef7c504b38d15ecb9040079c854f496bc053c5",
+      "memory_budget": {
+        "ram_bytes": 58368,
+        "flash_bytes": 1048576
+      }
+    },
+    {
+      "id": "renode-cm4-256k/sign/56k",
+      "runner": "renode",
+      "board": "renode-cm4-256k",
+      "run_profile": "sign-56k",
+      "profile": "cm4-256k",
+      "role": "sign",
+      "ram_kib": 56,
+      "flash_kib": 1024,
+      "kind": "boundary_max_fail",
+      "linked": true,
+      "elf_sha256": "15e64bb3837cfdb0d7d9e0b18e0a285c856750e6f8628caaadca6d440fdb3829",
+      "memory_budget": {
+        "ram_bytes": 57344,
+        "flash_bytes": 1048576
+      }
+    },
+    {
+      "id": "renode-cm4-256k/classical/256k",
+      "runner": "renode",
+      "board": "renode-cm4-256k",
+      "run_profile": "classical-256k",
+      "profile": "cm4-256k",
+      "role": "classical",
+      "ram_kib": 256,
+      "flash_kib": 1024,
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "2c72d177ab51b26aeb5a9dde505a6d4f75cfd5ef22bf4bb855eaca31c7092b16",
+      "memory_budget": {
+        "ram_bytes": 262144,
+        "flash_bytes": 1048576
+      }
+    },
+    {
+      "id": "renode-cm4-256k/classical/2k",
+      "runner": "renode",
+      "board": "renode-cm4-256k",
+      "run_profile": "classical-2k",
+      "profile": "cm4-256k",
+      "role": "classical",
+      "ram_kib": 2,
+      "flash_kib": 1024,
+      "kind": "boundary_min_ok",
+      "linked": true,
+      "elf_sha256": "b424a8006b0b5c5a1897f9447bfbcfccfb6e57c82cf71c2ee3d58610c380f908",
+      "memory_budget": {
+        "ram_bytes": 2048,
+        "flash_bytes": 1048576
+      }
+    },
+    {
+      "id": "renode-cm4-256k/classical/1k",
+      "runner": "renode",
+      "board": "renode-cm4-256k",
+      "run_profile": "classical-1k",
+      "profile": "cm4-256k",
+      "role": "classical",
+      "ram_kib": 1,
+      "flash_kib": 1024,
+      "kind": "boundary_max_fail",
+      "linked": true,
+      "elf_sha256": "0e80a41d6a5cb769253b0a346417ed91ef2af7a9895180124f0cacb9fe92600e",
+      "memory_budget": {
+        "ram_bytes": 1024,
+        "flash_bytes": 1048576
+      }
+    },
+    {
+      "id": "renode-cm0p-32k/kem/32k",
+      "runner": "renode",
+      "board": "renode-cm0p-32k",
+      "run_profile": "kem-32k",
+      "profile": "cm0p-32k",
+      "role": "kem",
+      "ram_kib": 32,
+      "flash_kib": 256,
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "33b21fb7903163fb6718bd03fa42101e8577d7291739fa4d62b7b09e64cc3cab",
+      "memory_budget": {
+        "ram_bytes": 32768,
+        "flash_bytes": 262144
+      }
+    },
+    {
+      "id": "renode-cm0p-32k/kem/20k",
+      "runner": "renode",
+      "board": "renode-cm0p-32k",
+      "run_profile": "kem-20k",
+      "profile": "cm0p-32k",
+      "role": "kem",
+      "ram_kib": 20,
+      "flash_kib": 256,
+      "kind": "boundary_min_ok",
+      "linked": true,
+      "elf_sha256": "ca63da347cbd6440c0d5f0d1f872a9c1355e61d1fb9636f4998d35c03b9d0240",
+      "memory_budget": {
+        "ram_bytes": 20480,
+        "flash_bytes": 262144
+      }
+    },
+    {
+      "id": "renode-cm0p-32k/kem/19k",
+      "runner": "renode",
+      "board": "renode-cm0p-32k",
+      "run_profile": "kem-19k",
+      "profile": "cm0p-32k",
+      "role": "kem",
+      "ram_kib": 19,
+      "flash_kib": 256,
+      "kind": "boundary_max_fail",
+      "linked": true,
+      "elf_sha256": "9f583185347b54e412dd263a3f79a1e08493704ee4c948fab713b9a019d9e1ea",
+      "memory_budget": {
+        "ram_bytes": 19456,
+        "flash_bytes": 262144
+      }
+    },
+    {
+      "id": "renode-cm0p-32k/verify/32k",
+      "runner": "renode",
+      "board": "renode-cm0p-32k",
+      "run_profile": "verify-32k",
+      "profile": "cm0p-32k",
+      "role": "verify",
+      "ram_kib": 32,
+      "flash_kib": 256,
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "15d2d1e5364da6f1a3ad176868227f4cbf54eee8377b3325e569c7ec499cf3e6",
+      "memory_budget": {
+        "ram_bytes": 32768,
+        "flash_bytes": 262144
+      }
+    },
+    {
+      "id": "renode-cm0p-32k/verify/31k",
+      "runner": "renode",
+      "board": "renode-cm0p-32k",
+      "run_profile": "verify-31k",
+      "profile": "cm0p-32k",
+      "role": "verify",
+      "ram_kib": 31,
+      "flash_kib": 256,
+      "kind": "boundary_max_fail",
+      "linked": true,
+      "elf_sha256": "34014109524931f523cf392f06c2bdf7b4fe743989b66d1f550bea5754a17ada",
+      "memory_budget": {
+        "ram_bytes": 31744,
+        "flash_bytes": 262144
+      }
+    },
+    {
+      "id": "renode-cm0p-32k/sign/32k",
+      "runner": "renode",
+      "board": "renode-cm0p-32k",
+      "run_profile": "sign-32k",
+      "profile": "cm0p-32k",
+      "role": "sign",
+      "ram_kib": 32,
+      "flash_kib": 256,
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "ab07c7f007b70bd61ec1a1819bfc178dcdb5553673791f28a26dd3a46faf82a9",
+      "memory_budget": {
+        "ram_bytes": 32768,
+        "flash_bytes": 262144
+      }
+    },
+    {
+      "id": "renode-cm0p-32k/sign/57k",
+      "runner": "renode",
+      "board": "renode-cm0p-32k",
+      "run_profile": "sign-57k",
+      "profile": "cm0p-32k",
+      "role": "sign",
+      "ram_kib": 57,
+      "flash_kib": 256,
+      "kind": "boundary_min_ok",
+      "linked": true,
+      "elf_sha256": "8894763056078cbbc06f1787d31ac8afaac1eebc0d038262480c4515781676b7",
+      "memory_budget": {
+        "ram_bytes": 58368,
+        "flash_bytes": 262144
+      }
+    },
+    {
+      "id": "renode-cm0p-32k/sign/56k",
+      "runner": "renode",
+      "board": "renode-cm0p-32k",
+      "run_profile": "sign-56k",
+      "profile": "cm0p-32k",
+      "role": "sign",
+      "ram_kib": 56,
+      "flash_kib": 256,
+      "kind": "boundary_max_fail",
+      "linked": true,
+      "elf_sha256": "5682e432fb56d1550588bcc49223ad2e9fcd7ad175d5db8aeb2c6be8995791be",
+      "memory_budget": {
+        "ram_bytes": 57344,
+        "flash_bytes": 262144
+      }
+    },
+    {
+      "id": "renode-cm0p-32k/classical/32k",
+      "runner": "renode",
+      "board": "renode-cm0p-32k",
+      "run_profile": "classical-32k",
+      "profile": "cm0p-32k",
+      "role": "classical",
+      "ram_kib": 32,
+      "flash_kib": 256,
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "26ddee3a9f8b1e4b2c8cf87905b9db3b6d0913dbed190d7a3edfd67438ce24d8",
+      "memory_budget": {
+        "ram_bytes": 32768,
+        "flash_bytes": 262144
+      }
+    },
+    {
+      "id": "renode-cm0p-32k/classical/2k",
+      "runner": "renode",
+      "board": "renode-cm0p-32k",
+      "run_profile": "classical-2k",
+      "profile": "cm0p-32k",
+      "role": "classical",
+      "ram_kib": 2,
+      "flash_kib": 256,
+      "kind": "boundary_min_ok",
+      "linked": true,
+      "elf_sha256": "bb693d12cee7e838c84c53d7ceb917ec62c94918fe5e50343d173c6348d87fc2",
+      "memory_budget": {
+        "ram_bytes": 2048,
+        "flash_bytes": 262144
+      }
+    },
+    {
+      "id": "renode-cm0p-32k/classical/1k",
+      "runner": "renode",
+      "board": "renode-cm0p-32k",
+      "run_profile": "classical-1k",
+      "profile": "cm0p-32k",
+      "role": "classical",
+      "ram_kib": 1,
+      "flash_kib": 256,
+      "kind": "boundary_max_fail",
+      "linked": true,
+      "elf_sha256": "97615c048b2a4cdab24767d28d1793098b7f1685658c49d4697d069e3db750b8",
+      "memory_budget": {
+        "ram_bytes": 1024,
+        "flash_bytes": 262144
+      }
+    },
+    {
+      "id": "renode-rv32-400k/kem/400k",
+      "runner": "renode",
+      "board": "renode-rv32-400k",
+      "run_profile": "kem-400k",
+      "profile": "rv32-400k",
+      "role": "kem",
+      "ram_kib": 400,
+      "flash_kib": 4096,
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "a3aa3c395fda3181e671e24d57f12337f23189e590573eb118809af0c20a3e7c",
+      "memory_budget": {
+        "ram_bytes": 409600,
+        "flash_bytes": 4194304
+      }
+    },
+    {
+      "id": "renode-rv32-400k/kem/20k",
+      "runner": "renode",
+      "board": "renode-rv32-400k",
+      "run_profile": "kem-20k",
+      "profile": "rv32-400k",
+      "role": "kem",
+      "ram_kib": 20,
+      "flash_kib": 4096,
+      "kind": "boundary_min_ok",
+      "linked": true,
+      "elf_sha256": "f1a09333ee29b9b14803ee0a0e3fe545dfc4f986952b87cd011dd00302dad7c8",
+      "memory_budget": {
+        "ram_bytes": 20480,
+        "flash_bytes": 4194304
+      }
+    },
+    {
+      "id": "renode-rv32-400k/kem/16k",
+      "runner": "renode",
+      "board": "renode-rv32-400k",
+      "run_profile": "kem-16k",
+      "profile": "rv32-400k",
+      "role": "kem",
+      "ram_kib": 16,
+      "flash_kib": 4096,
+      "kind": "boundary_max_fail",
+      "linked": true,
+      "elf_sha256": "ec8e9ad4afea8f57628161dcc346f187375beff5b6035b0e2870e5ee323ef4d4",
+      "memory_budget": {
+        "ram_bytes": 16384,
+        "flash_bytes": 4194304
+      }
+    },
+    {
+      "id": "renode-rv32-400k/verify/400k",
+      "runner": "renode",
+      "board": "renode-rv32-400k",
+      "run_profile": "verify-400k",
+      "profile": "rv32-400k",
+      "role": "verify",
+      "ram_kib": 400,
+      "flash_kib": 4096,
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "bf94b6ea015bed6305c32fe807272cdc7d0f9a9892097974dd5e94c3ba7f37e4",
+      "memory_budget": {
+        "ram_bytes": 409600,
+        "flash_bytes": 4194304
+      }
+    },
+    {
+      "id": "renode-rv32-400k/verify/32k",
+      "runner": "renode",
+      "board": "renode-rv32-400k",
+      "run_profile": "verify-32k",
+      "profile": "rv32-400k",
+      "role": "verify",
+      "ram_kib": 32,
+      "flash_kib": 4096,
+      "kind": "boundary_min_ok",
+      "linked": true,
+      "elf_sha256": "b5ebedd4102c9965317bd9fd37b37c91713f76e24709df6b1b8363783647c667",
+      "memory_budget": {
+        "ram_bytes": 32768,
+        "flash_bytes": 4194304
+      }
+    },
+    {
+      "id": "renode-rv32-400k/verify/28k",
+      "runner": "renode",
+      "board": "renode-rv32-400k",
+      "run_profile": "verify-28k",
+      "profile": "rv32-400k",
+      "role": "verify",
+      "ram_kib": 28,
+      "flash_kib": 4096,
+      "kind": "boundary_max_fail",
+      "linked": true,
+      "elf_sha256": "11bba384160a317ec18070e46aebe7783f1ea387d1fde0448d6b089a87fc1955",
+      "memory_budget": {
+        "ram_bytes": 28672,
+        "flash_bytes": 4194304
+      }
+    },
+    {
+      "id": "renode-rv32-400k/sign/400k",
+      "runner": "renode",
+      "board": "renode-rv32-400k",
+      "run_profile": "sign-400k",
+      "profile": "rv32-400k",
+      "role": "sign",
+      "ram_kib": 400,
+      "flash_kib": 4096,
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "2caa0d298f36f28a10f4c00f541f0bf4f6304ebee7b8295f89c9d9d682a1149e",
+      "memory_budget": {
+        "ram_bytes": 409600,
+        "flash_bytes": 4194304
+      }
+    },
+    {
+      "id": "renode-rv32-400k/sign/60k",
+      "runner": "renode",
+      "board": "renode-rv32-400k",
+      "run_profile": "sign-60k",
+      "profile": "rv32-400k",
+      "role": "sign",
+      "ram_kib": 60,
+      "flash_kib": 4096,
+      "kind": "boundary_min_ok",
+      "linked": true,
+      "elf_sha256": "a92634294a89374cfbdfec84f1f1ca0101e6ed10ea4370f6371a3c35e8ee2aaa",
+      "memory_budget": {
+        "ram_bytes": 61440,
+        "flash_bytes": 4194304
+      }
+    },
+    {
+      "id": "renode-rv32-400k/sign/56k",
+      "runner": "renode",
+      "board": "renode-rv32-400k",
+      "run_profile": "sign-56k",
+      "profile": "rv32-400k",
+      "role": "sign",
+      "ram_kib": 56,
+      "flash_kib": 4096,
+      "kind": "boundary_max_fail",
+      "linked": true,
+      "elf_sha256": "25963ca9c9fb233d2ff6a57d24203d9a89d26209c998776388db488700bcfe55",
+      "memory_budget": {
+        "ram_bytes": 57344,
+        "flash_bytes": 4194304
+      }
+    },
+    {
+      "id": "renode-rv32-400k/classical/400k",
+      "runner": "renode",
+      "board": "renode-rv32-400k",
+      "run_profile": "classical-400k",
+      "profile": "rv32-400k",
+      "role": "classical",
+      "ram_kib": 400,
+      "flash_kib": 4096,
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "3e7124bf147e4ec97cd216ac60b4e79367a212be7cd331c2b27f82a1572ae5fb",
+      "memory_budget": {
+        "ram_bytes": 409600,
+        "flash_bytes": 4194304
+      }
+    },
+    {
+      "id": "renode-rv32-400k/classical/4k",
+      "runner": "renode",
+      "board": "renode-rv32-400k",
+      "run_profile": "classical-4k",
+      "profile": "rv32-400k",
+      "role": "classical",
+      "ram_kib": 4,
+      "flash_kib": 4096,
+      "kind": "boundary_min_ok",
+      "linked": true,
+      "elf_sha256": "1239ec56cb2d4cdb811b31cfc0c160b07df01ac37a7f468b11413821f5638600",
+      "memory_budget": {
+        "ram_bytes": 4096,
+        "flash_bytes": 4194304
+      }
+    },
+    {
+      "id": "renode-cm4-256k/all/256k",
+      "runner": "renode",
+      "board": "renode-cm4-256k",
+      "run_profile": "all-256k",
+      "profile": "cm4-256k",
+      "role": "all",
+      "ram_kib": 256,
+      "flash_kib": 1024,
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "43743eec00ad38d3792bc2eddb4953af010123f966b4989862773933dc2ab2aa",
+      "memory_budget": {
+        "ram_bytes": 262144,
+        "flash_bytes": 1048576
+      }
+    },
+    {
+      "id": "renode-cm4-256k/all/60k",
+      "runner": "renode",
+      "board": "renode-cm4-256k",
+      "run_profile": "all-60k",
+      "profile": "cm4-256k",
+      "role": "all",
+      "ram_kib": 60,
+      "flash_kib": 1024,
+      "kind": "boundary_min_ok",
+      "linked": true,
+      "elf_sha256": "fe1f6500b515e968652ef8bf5398d4d093b0aeb2f769e8313690a2b0bf15bdaa",
+      "memory_budget": {
+        "ram_bytes": 61440,
+        "flash_bytes": 1048576
+      }
+    },
+    {
+      "id": "renode-cm4-256k/all/59k",
+      "runner": "renode",
+      "board": "renode-cm4-256k",
+      "run_profile": "all-59k",
+      "profile": "cm4-256k",
+      "role": "all",
+      "ram_kib": 59,
+      "flash_kib": 1024,
+      "kind": "boundary_max_fail",
+      "linked": true,
+      "elf_sha256": "077529500da2328c1568a3f228e29ed1e9876fbf209bd3d5855cd61f65ba5782",
+      "memory_budget": {
+        "ram_bytes": 60416,
+        "flash_bytes": 1048576
+      }
+    },
+    {
+      "id": "renode-cm0p-32k/all/32k",
+      "runner": "renode",
+      "board": "renode-cm0p-32k",
+      "run_profile": "all-32k",
+      "profile": "cm0p-32k",
+      "role": "all",
+      "ram_kib": 32,
+      "flash_kib": 256,
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "8818484d39860d9bb3dea5d5a8cb5d0e69775c4e348fad50295886dce3be17a8",
+      "memory_budget": {
+        "ram_bytes": 32768,
+        "flash_bytes": 262144
+      }
+    },
+    {
+      "id": "renode-cm0p-32k/all/61k",
+      "runner": "renode",
+      "board": "renode-cm0p-32k",
+      "run_profile": "all-61k",
+      "profile": "cm0p-32k",
+      "role": "all",
+      "ram_kib": 61,
+      "flash_kib": 256,
+      "kind": "boundary_min_ok",
+      "linked": true,
+      "elf_sha256": "10d880cd8e74ba6a2759a9fbd886dc3ab14dd6fd80a23f216ab251d2edfe31e5",
+      "memory_budget": {
+        "ram_bytes": 62464,
+        "flash_bytes": 262144
+      }
+    },
+    {
+      "id": "renode-cm0p-32k/all/60k",
+      "runner": "renode",
+      "board": "renode-cm0p-32k",
+      "run_profile": "all-60k",
+      "profile": "cm0p-32k",
+      "role": "all",
+      "ram_kib": 60,
+      "flash_kib": 256,
+      "kind": "boundary_max_fail",
+      "linked": true,
+      "elf_sha256": "1caaf1707546068d588f9f611cb45dec8174691fcda1a3b102a952707e6c0e20",
+      "memory_budget": {
+        "ram_bytes": 61440,
+        "flash_bytes": 262144
+      }
+    },
+    {
+      "id": "renode-rv32-400k/all/400k",
+      "runner": "renode",
+      "board": "renode-rv32-400k",
+      "run_profile": "all-400k",
+      "profile": "rv32-400k",
+      "role": "all",
+      "ram_kib": 400,
+      "flash_kib": 4096,
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "6caeac90c18b7318138455ba3b8a7aaab8bc00a421d1beac5ebde097bd22f876",
+      "memory_budget": {
+        "ram_bytes": 409600,
+        "flash_bytes": 4194304
+      }
+    },
+    {
+      "id": "renode-rv32-400k/all/60k",
+      "runner": "renode",
+      "board": "renode-rv32-400k",
+      "run_profile": "all-60k",
+      "profile": "rv32-400k",
+      "role": "all",
+      "ram_kib": 60,
+      "flash_kib": 4096,
+      "kind": "boundary_min_ok",
+      "linked": true,
+      "elf_sha256": "3267db16e1386ec2cb16a85a9638be528831fa8c6d59b821b9372a72e77825f8",
+      "memory_budget": {
+        "ram_bytes": 61440,
+        "flash_bytes": 4194304
+      }
+    },
+    {
+      "id": "renode-rv32-400k/all/56k",
+      "runner": "renode",
+      "board": "renode-rv32-400k",
+      "run_profile": "all-56k",
+      "profile": "rv32-400k",
+      "role": "all",
+      "ram_kib": 56,
+      "flash_kib": 4096,
+      "kind": "boundary_max_fail",
+      "linked": true,
+      "elf_sha256": "da2ff6afc1da40ac49efc4a1794be4542a445736f92544334bd8b70f95b0bbbf",
+      "memory_budget": {
+        "ram_bytes": 57344,
+        "flash_bytes": 4194304
+      }
+    },
+    {
+      "id": "esp32-qemu/kem",
+      "runner": "qemu",
+      "board": "esp32-qemu",
+      "run_profile": "selftest",
+      "role": "kem",
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "ce9ff0a044c8f7be3913ed2fc8e30e3940a7058a5ac73e139c242ad2755685c6",
+      "memory_budget": {
+        "stack_bytes": 65536,
+        "note": "operations run in a statically allocated 64 KiB task stack; the image links and boots, so static RAM fits the chip"
+      }
+    },
+    {
+      "id": "esp32-qemu/sign",
+      "runner": "qemu",
+      "board": "esp32-qemu",
+      "run_profile": "selftest",
+      "role": "sign",
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "ce9ff0a044c8f7be3913ed2fc8e30e3940a7058a5ac73e139c242ad2755685c6",
+      "memory_budget": {
+        "stack_bytes": 65536,
+        "note": "operations run in a statically allocated 64 KiB task stack; the image links and boots, so static RAM fits the chip"
+      }
+    },
+    {
+      "id": "esp32-qemu/verify",
+      "runner": "qemu",
+      "board": "esp32-qemu",
+      "run_profile": "selftest",
+      "role": "verify",
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "ce9ff0a044c8f7be3913ed2fc8e30e3940a7058a5ac73e139c242ad2755685c6",
+      "memory_budget": {
+        "stack_bytes": 65536,
+        "note": "operations run in a statically allocated 64 KiB task stack; the image links and boots, so static RAM fits the chip"
+      }
+    },
+    {
+      "id": "esp32-qemu/classical",
+      "runner": "qemu",
+      "board": "esp32-qemu",
+      "run_profile": "selftest",
+      "role": "classical",
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "ce9ff0a044c8f7be3913ed2fc8e30e3940a7058a5ac73e139c242ad2755685c6",
+      "memory_budget": {
+        "stack_bytes": 65536,
+        "note": "operations run in a statically allocated 64 KiB task stack; the image links and boots, so static RAM fits the chip"
+      }
+    },
+    {
+      "id": "unor3-simavr/classical",
+      "runner": "simavr",
+      "board": "unor3-simavr",
+      "run_profile": "classical",
+      "role": "classical",
+      "kind": "nominal",
+      "linked": true,
+      "elf_sha256": "011ce16a511e93ae18e693b1a57d033a5fd27e7122b3f3378fae8cf246d37e56",
+      "memory_budget": {
+        "ram_bytes": 2048,
+        "flash_bytes": 32256
+      }
+    },
+    {
+      "id": "unor3/kem",
+      "runner": null,
+      "board": "unor3",
+      "role": "kem",
+      "kind": "nominal",
+      "fixed_classification": "UNSUPPORTED",
+      "evidence": "experiments/boundaries/unor3-pqc.json",
+      "memory_budget": {
+        "ram_bytes": 2048
+      }
+    },
+    {
+      "id": "unor3/verify",
+      "runner": null,
+      "board": "unor3",
+      "role": "verify",
+      "kind": "nominal",
+      "fixed_classification": "UNSUPPORTED",
+      "evidence": "experiments/boundaries/unor3-pqc.json",
+      "memory_budget": {
+        "ram_bytes": 2048
+      }
+    },
+    {
+      "id": "unor3/sign",
+      "runner": null,
+      "board": "unor3",
+      "role": "sign",
+      "kind": "nominal",
+      "fixed_classification": "UNSUPPORTED",
+      "evidence": "experiments/boundaries/unor3-pqc.json",
+      "memory_budget": {
+        "ram_bytes": 2048
+      }
+    }
+  ]
+}

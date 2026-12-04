@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# ESP32 lab CLI (docs/HARDWARE_ESP32_GUIDE.md). Thin wrapper over scripts/run_hw_esp32*.py.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+PY=${PYTHON:-.venv/bin/python}; [ -x "$PY" ] || PY=python3
+cmd=${1:-help}; shift || true
+case "$cmd" in
+  ports)  "$PY" -c 'from serial.tools import list_ports
+for p in list_ports.comports():
+    if p.vid in (0x10c4, 0x1a86, 0x0403, 0x303a): print(p.device, f"{p.vid:04x}:{p.pid:04x}", p.product)' ;;
+  build)  "$PY" -c 'import sys; sys.path.insert(0,"scripts"); import run_qemu as q; q.build(q.idf_env(), q.PROFILES["selftest"], "selftest")' ;;
+  install-pqc|bench-pqc|check)
+          "$PY" scripts/run_hw_esp32.py --port "${1:?port}" "${@:2}" ;;
+  configure)
+          [ "${1:-}" = full ] || { echo "usage: hardware-lab/esp32 configure full"; exit 2; }
+          mkdir -p .secrets; f=.secrets/esp32-wifi.env
+          read -r -p "2.4 GHz Wi-Fi SSID: " ssid; read -r -s -p "password (not echoed): " pw; echo
+          umask 077; printf 'PQC_WIFI_SSID=%s\nPQC_WIFI_PASSWORD=%s\n' "$ssid" "$pw" > "$f"; echo "wrote $f (gitignored)" ;;
+  gateway) # standalone gateway with the hardware key, for manual sessions
+          "$PY" -m host.gateway --key .secrets/hw-gateway --bind "${1:-0.0.0.0}" ;;
+  install-full|check-full)
+          "$PY" scripts/run_hw_esp32_net.py --port "${1:?port}" "${@:2}" ;;
+  *) echo "usage: hardware-lab/esp32 ports|build|check PORT|configure full|check-full PORT|gateway [BIND]" ;;
+esac

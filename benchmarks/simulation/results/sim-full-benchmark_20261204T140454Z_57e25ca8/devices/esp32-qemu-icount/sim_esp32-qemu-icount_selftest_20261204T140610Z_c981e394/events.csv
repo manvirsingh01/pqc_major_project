@@ -1,0 +1,66 @@
+line_no,kind,detail
+1,text,Adding SPI flash device
+2,text,ets Jul 29 2019 12:21:46
+4,text,"rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)"
+5,text,"configsip: 0, SPIWP:0xee"
+6,text,"clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00"
+7,text,"mode:DIO, clock div:2"
+8,text,"load:0x3fff0030,len:6380"
+9,text,ho 0 tail 12 room 4
+10,text,"load:0x40078000,len:15916"
+11,text,"load:0x40080400,len:3860"
+12,text,entry 0x40080638
+13,text,I (601) boot: ESP-IDF v5.5.1 2nd stage bootloader
+14,text,I (601) boot: compile time Dec  4 2026 15:17:57
+15,text,I (602) boot: Multicore bootloader
+16,text,I (602) boot: chip revision: v3.0
+17,text,I (602) boot.esp32: SPI Speed      : 40MHz
+18,text,I (602) boot.esp32: SPI Mode       : DIO
+19,text,I (602) boot.esp32: SPI Flash Size : 4MB
+20,text,I (602) boot: Enabling RNG early entropy source...
+21,text,I (602) boot: Partition Table:
+22,text,I (602) boot: ## Label            Usage          Type ST Offset   Length
+23,text,I (602) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+24,text,I (602) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+25,text,I (602) boot:  2 factory          factory app      00 00 00010000 00100000
+26,text,I (602) boot: End of partition table
+27,text,I (602) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0bba8h ( 48040) map
+28,text,I (604) esp_image: segment 1: paddr=0001bbd0 vaddr=3ffb0000 size=022d0h (  8912) load
+29,text,I (604) esp_image: segment 2: paddr=0001dea8 vaddr=40080000 size=02170h (  8560) load
+30,text,I (605) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=2349ch (144540) map
+31,text,I (611) esp_image: segment 4: paddr=000434c4 vaddr=40082170 size=0a3c4h ( 41924) load
+32,text,I (613) esp_image: segment 5: paddr=0004d890 vaddr=50000000 size=00020h (    32) load
+33,text,I (613) boot: Loaded app from partition at offset 0x10000
+34,text,I (613) boot: Disabling RNG early entropy source...
+35,text,I (613) cpu_start: Multicore app
+36,text,I (1630) cpu_start: Pro cpu start user code
+37,text,I (1630) cpu_start: cpu freq: 240000000 Hz
+38,text,I (1630) app_init: Application information:
+39,text,I (1630) app_init: Project name:     pqc_iot_selftest
+40,text,I (1630) app_init: App version:      1
+41,text,I (1630) app_init: Compile time:     Dec  4 2026 19:35:22
+42,text,I (1630) app_init: ELF file SHA256:  38d997e3a...
+43,text,I (1630) app_init: ESP-IDF:          v5.5.1
+44,text,I (1630) efuse_init: Min chip rev:     v0.0
+45,text,I (1630) efuse_init: Max chip rev:     v3.99 
+46,text,I (1630) efuse_init: Chip rev:         v3.0
+47,text,I (1630) heap_init: Initializing. RAM available for dynamic allocation:
+48,text,I (1630) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+49,text,I (1630) heap_init: At 3FFC8528 len 00017AD8 (94 KiB): DRAM
+50,text,I (1630) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+51,text,I (1630) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+52,text,I (1630) heap_init: At 4008C534 len 00013ACC (78 KiB): IRAM
+53,text,I (1635) spi_flash: detected chip: gd
+54,text,I (1729) spi_flash: flash io: dio
+55,text,I (1736) main_task: Started on CPU0
+56,text,I (1736) main_task: Calling app_main()
+57,text,I (1737) main_task: Returned from app_main()
+58,info,"{""app_version"": ""1"", ""bench_stack_bytes"": 65536, ""board"": ""esp32"", ""core"": 1, ""cpu_mhz"": 240, ""elf_sha256_prefix"": ""38d997e3a"", ""event"": ""boot"", ""fixture_image_sha256"": ""f16ee87d38c088aeb2144b79046cfd58f7c263ed572c6299ea49bc57592e1051"", ""idf"": ""v5.5.1"", ""rng"": ""esp_fill_random (hardware RNG, SAR-ADC entropy via bootloader_random_enable)""}"
+59,info,"{""clock"": ""esp_timer_us"", ""crypto"": ""mlkem-native v2.1.0 / mldsa-native v2.1.0 / micro-ecc v2.1"", ""event"": ""start"", ""failures"": 0, ""iterations"": 100, ""platform"": ""esp32"", ""sha256"": ""mbedtls (ESP32 SHA engine enabled, sw fallback if busy)"", ""stage"": ""A"", ""warmups"": 10}"
+1160,info,"{""clock"": ""esp_timer_us"", ""crypto"": ""mlkem-native v2.1.0 / mldsa-native v2.1.0 / micro-ecc v2.1"", ""event"": ""done"", ""failures"": 0, ""iterations"": 100, ""platform"": ""esp32"", ""sha256"": ""mbedtls (ESP32 SHA engine enabled, sw fallback if busy)"", ""stage"": ""A"", ""warmups"": 10}"
+1161,info,"{""clock"": ""esp_timer_us"", ""crypto"": ""mlkem-native v2.1.0 / mldsa-native v2.1.0 / micro-ecc v2.1"", ""event"": ""start"", ""failures"": 0, ""iterations"": 100, ""platform"": ""esp32"", ""sha256"": ""mbedtls (ESP32 SHA engine enabled, sw fallback if busy)"", ""stage"": ""D"", ""warmups"": 10}"
+1382,info,"{""clock"": ""esp_timer_us"", ""crypto"": ""mlkem-native v2.1.0 / mldsa-native v2.1.0 / micro-ecc v2.1"", ""event"": ""done"", ""failures"": 0, ""iterations"": 100, ""platform"": ""esp32"", ""sha256"": ""mbedtls (ESP32 SHA engine enabled, sw fallback if busy)"", ""stage"": ""D"", ""warmups"": 10}"
+1383,info,"{""clock"": ""esp_timer_us"", ""crypto"": ""mlkem-native v2.1.0 / mldsa-native v2.1.0 / micro-ecc v2.1"", ""event"": ""start"", ""failures"": 0, ""iterations"": 100, ""platform"": ""esp32"", ""sha256"": ""mbedtls (ESP32 SHA engine enabled, sw fallback if busy)"", ""stage"": ""B"", ""warmups"": 10}"
+2484,info,"{""clock"": ""esp_timer_us"", ""crypto"": ""mlkem-native v2.1.0 / mldsa-native v2.1.0 / micro-ecc v2.1"", ""event"": ""done"", ""failures"": 0, ""iterations"": 100, ""platform"": ""esp32"", ""sha256"": ""mbedtls (ESP32 SHA engine enabled, sw fallback if busy)"", ""stage"": ""B"", ""warmups"": 10}"
+2518,info,"{""clock_anomalies"": 0, ""deadline_misses"": 0, ""deadline_us"": 10000, ""dropped"": 0, ""event"": ""sensor_summary"", ""jobs"": 33, ""release_clock"": ""esp_timer"", ""stage"": ""B"", ""worst_response_us"": 24}"
+2519,info,"{""bench_stack_capacity_bytes"": 65536, ""event"": ""selftest_done"", ""failures"": 0, ""failures_by_stage"": {""A"": 0, ""B"": 0, ""C"": 0, ""D"": 0, ""E"": 0}, ""net_up"": null, ""profile"": ""selftest""}"

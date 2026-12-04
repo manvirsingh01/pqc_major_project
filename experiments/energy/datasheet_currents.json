@@ -1,0 +1,38 @@
+{
+  "_comment": "Inputs to scripts/estimate_energy.py. Fill a value ONLY from a datasheet you have open, and cite it in `source` (document, revision, table/figure, operating conditions). Leave null otherwise: the script then reports the operation as not estimated rather than guessing. Fabricated Renode profiles have no datasheet; map one to a real part only deliberately and say so in `source`.",
+  "unor3-simavr": {
+    "part": "ATmega328P @ 16 MHz",
+    "voltage_v": null,
+    "active_current_a": null,
+    "f_cpu_hz": 16000000,
+    "source": null
+  },
+  "esp32-qemu": {
+    "part": "ESP32 (WROOM) CPU active, 240 MHz, radio off",
+    "voltage_v": null,
+    "active_current_a": null,
+    "f_cpu_hz": 240000000,
+    "source": null
+  },
+  "renode-cm4-256k": {
+    "part": "fabricated Cortex-M4 profile (no datasheet)",
+    "voltage_v": null,
+    "active_current_a": null,
+    "f_cpu_hz": 64000000,
+    "source": null
+  },
+  "renode-cm0p-32k": {
+    "part": "fabricated Cortex-M0+ profile (no datasheet)",
+    "voltage_v": null,
+    "active_current_a": null,
+    "f_cpu_hz": 48000000,
+    "source": null
+  },
+  "renode-rv32-400k": {
+    "part": "fabricated RV32IMAC profile (no datasheet)",
+    "voltage_v": null,
+    "active_current_a": null,
+    "f_cpu_hz": 160000000,
+    "source": null
+  }
+}

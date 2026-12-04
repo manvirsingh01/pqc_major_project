@@ -1,0 +1,23 @@
+# Secrets never enter source control (docs/PROJECT_RULES.md)
+.secrets/
+firmware/sdkconfig
+firmware/sdkconfig.old
+*.key
+*.pem
+wifi_credentials*
+# Build output and toolchains
+build/
+firmware/build/
+.pio/
+.venv/
+.toolchains/
+__pycache__/
+*.pyc
+.DS_Store
+# Raw result trees stay local (can hold serial transcripts); processed summaries are committed
+results/raw/
+prototype/results/raw/
+
+# Local exports (zips may contain raw transcripts) and stray editor files
+exports/
+.vscode/

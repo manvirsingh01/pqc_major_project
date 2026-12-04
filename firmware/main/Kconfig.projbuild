@@ -1,0 +1,49 @@
+menu "PQC-IoT self-test"
+    config PQC_WARMUPS
+        int "Warm-up iterations per operation"
+        default 10
+    config PQC_ITERATIONS
+        int "Measured iterations per operation (Stages A, B, D)"
+        default 100
+        range 1 100000
+    config PQC_BENCH_STACK_KB
+        int "Benchmark task stack (KiB, statically allocated)"
+        default 64
+    config PQC_STAGE_B
+        bool "Run Stage B (primitives with a concurrent 1 Hz sensor task)"
+        default y
+    config PQC_SENSOR_DEADLINE_MS
+        int "Sensor job deadline after its release (ms)"
+        default 10
+    config PQC_POWER_MARKER_GPIO
+        int "Energy marker GPIO, high during each probed operation (-1 = off)"
+        default -1
+        range -1 33
+        help
+            Drives a GPIO high just before each timed operation's start timestamp and low
+            right after its stop timestamp, for an external current trace
+            (scripts/integrate_energy.py). Off by default so images are unchanged.
+    config PQC_NET
+        bool "Networked image: Stage C and Stage E against the host gateway"
+        default n
+    config PQC_GATEWAY_IP
+        string "Gateway IPv4 address (QEMU user networking: host = 10.0.2.2)"
+        default "10.0.2.2"
+        depends on PQC_NET
+    config PQC_GATEWAY_PORT
+        int "Gateway TCP port"
+        default 8765
+        depends on PQC_NET
+    config PQC_STAGE_C_ITERATIONS
+        int "Stage C measured fresh sessions"
+        default 100
+        depends on PQC_NET
+    config PQC_STAGE_E_SESSIONS
+        int "Stage E measured sessions (methodology floor: 1000)"
+        default 1000
+        depends on PQC_NET
+    config PQC_STAGE_E_INTERRUPT_EVERY
+        int "Stage E: inject one interrupted hello (extra trial) per N measured sessions"
+        default 100
+        depends on PQC_NET
+endmenu

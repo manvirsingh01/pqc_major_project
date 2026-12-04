@@ -1,0 +1,316 @@
+{
+  "suite": {
+    "name": "sim-full-benchmark",
+    "description": "Complete simulated benchmark: every simulated device, PQC (ML-KEM-512, ML-DSA-44) and classical (ECDH/ECDSA P-256), every UART line, event and per-iteration record captured. SIMULATION ONLY: no number here is a physical timing, energy or hardware minimum.",
+    "repetitions": {
+      "warmups": 10,
+      "iterations": 100
+    },
+    "devices": [
+      {
+        "id": "esp32-qemu-icount",
+        "label": "ESP32 (Espressif QEMU, icount)",
+        "runner": "qemu",
+        "profile": "selftest",
+        "clock": "icount",
+        "boots": 1,
+        "stages": "A (primitives) + D (firmware verify) + B (primitives with a 1 Hz sensor task)",
+        "arch": "Xtensa LX6",
+        "clock_model": "instructions x 4 ns (~250 MHz at IPC 1); CCOUNT reported at 240 MHz"
+      },
+      {
+        "id": "esp32-qemu-net",
+        "label": "ESP32 networked (QEMU, icount)",
+        "runner": "qemu",
+        "profile": "net",
+        "clock": "icount",
+        "boots": 1,
+        "stages": "C (100 authenticated sessions) + E (1000 sessions, 10 injected interruptions) vs the host gateway",
+        "arch": "Xtensa LX6",
+        "clock_model": "instructions x 4 ns on the device; while it idles waiting for the real-time host gateway, virtual time follows host time"
+      },
+      {
+        "id": "renode-cm4-256k",
+        "label": "Cortex-M4 64 MHz, 256 KiB (Renode)",
+        "runner": "renode",
+        "profile": "cm4-256k",
+        "roles": [
+          [
+            "all",
+            256
+          ]
+        ],
+        "boots": 3,
+        "stages": "A + D",
+        "arch": "ARMv7E-M",
+        "clock_model": "instructions at IPC 1"
+      },
+      {
+        "id": "renode-cm0p-32k",
+        "label": "Cortex-M0+ 48 MHz, 32 KiB (Renode)",
+        "runner": "renode",
+        "profile": "cm0p-32k",
+        "roles": [
+          [
+            "kem",
+            32
+          ],
+          [
+            "verify",
+            32
+          ],
+          [
+            "classical",
+            32
+          ],
+          [
+            "sign",
+            32
+          ],
+          [
+            "sign",
+            64
+          ]
+        ],
+        "boots": 3,
+        "stages": "A + D per role image; sign does not fit 32 KiB (recorded), also run at 64 KiB",
+        "arch": "ARMv6-M",
+        "clock_model": "instructions at IPC 1"
+      },
+      {
+        "id": "renode-rv32-400k",
+        "label": "RV32IMAC 160 MHz, 400 KiB (Renode)",
+        "runner": "renode",
+        "profile": "rv32-400k",
+        "roles": [
+          [
+            "all",
+            400
+          ]
+        ],
+        "boots": 3,
+        "stages": "A + D",
+        "arch": "RV32IMAC",
+        "clock_model": "instructions at IPC 1"
+      },
+      {
+        "id": "unor3-simavr",
+        "label": "Arduino Uno R3, ATmega328P 16 MHz (simavr)",
+        "runner": "simavr",
+        "boots": 1,
+        "stages": "A classical only; PQC UNSUPPORTED (experiments/boundaries/unor3-pqc.json)",
+        "arch": "AVR8",
+        "clock_model": "AVR core cycles (simavr)"
+      }
+    ]
+  },
+  "suite_sha256": "8e4a1f0fe8ca3992cd403a22bc37a3863ebd5bb1179821e1486452c4ad499487",
+  "started_utc": "2026-12-04T17:22:35Z",
+  "host": {
+    "os": "Linux-7.0.14-sailor.8-arm64-16k-aarch64-with-glibc2.41",
+    "machine": "aarch64",
+    "python": "3.14.10"
+  },
+  "raw_root": "/Users/manvirsingh/Developer/pqc/results/raw",
+  "finished_utc": "2026-12-04T17:35:57Z",
+  "device_runs": [
+    {
+      "device": "esp32-qemu-icount",
+      "run": "sim_esp32-qemu-icount_selftest_20261204T172317Z_456d5a36",
+      "config": "selftest",
+      "role": "all",
+      "ram_kib": null,
+      "boot": 1,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-rv32-400k",
+      "run": "sim_renode-rv32-400k_all-400k_20261204T172354Z_b019003c",
+      "config": "all@400k",
+      "role": "all",
+      "ram_kib": 400,
+      "boot": 1,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-rv32-400k",
+      "run": "sim_renode-rv32-400k_all-400k_20261204T172529Z_7c110578",
+      "config": "all@400k",
+      "role": "all",
+      "ram_kib": 400,
+      "boot": 2,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-rv32-400k",
+      "run": "sim_renode-rv32-400k_all-400k_20261204T172651Z_4f88bc7f",
+      "config": "all@400k",
+      "role": "all",
+      "ram_kib": 400,
+      "boot": 3,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-cm4-256k",
+      "run": "sim_renode-cm4-256k_all-256k_20261204T172418Z_4a95cc97",
+      "config": "all@256k",
+      "role": "all",
+      "ram_kib": 256,
+      "boot": 1,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-cm4-256k",
+      "run": "sim_renode-cm4-256k_all-256k_20261204T172605Z_feac136e",
+      "config": "all@256k",
+      "role": "all",
+      "ram_kib": 256,
+      "boot": 2,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-cm4-256k",
+      "run": "sim_renode-cm4-256k_all-256k_20261204T172750Z_12c7e042",
+      "config": "all@256k",
+      "role": "all",
+      "ram_kib": 256,
+      "boot": 3,
+      "outcome": "ok"
+    },
+    {
+      "device": "unor3-simavr",
+      "run": "sim_unor3-simavr_classical_20261204T172750Z_84fc47ed",
+      "config": "classical",
+      "role": "classical",
+      "ram_kib": 2,
+      "boot": 1,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-cm0p-32k",
+      "run": "sim_renode-cm0p-32k_kem-32k_20261204T172249Z_4479046e",
+      "config": "kem@32k",
+      "role": "kem",
+      "ram_kib": 32,
+      "boot": 1,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-cm0p-32k",
+      "run": "sim_renode-cm0p-32k_kem-32k_20261204T172302Z_79a11ff3",
+      "config": "kem@32k",
+      "role": "kem",
+      "ram_kib": 32,
+      "boot": 2,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-cm0p-32k",
+      "run": "sim_renode-cm0p-32k_kem-32k_20261204T172315Z_cc92f041",
+      "config": "kem@32k",
+      "role": "kem",
+      "ram_kib": 32,
+      "boot": 3,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-cm0p-32k",
+      "run": "sim_renode-cm0p-32k_verify-32k_20261204T172417Z_df9c6c1c",
+      "config": "verify@32k",
+      "role": "verify",
+      "ram_kib": 32,
+      "boot": 1,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-cm0p-32k",
+      "run": "sim_renode-cm0p-32k_verify-32k_20261204T172522Z_4c2a24c3",
+      "config": "verify@32k",
+      "role": "verify",
+      "ram_kib": 32,
+      "boot": 2,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-cm0p-32k",
+      "run": "sim_renode-cm0p-32k_verify-32k_20261204T172625Z_59ed9cc0",
+      "config": "verify@32k",
+      "role": "verify",
+      "ram_kib": 32,
+      "boot": 3,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-cm0p-32k",
+      "run": "sim_renode-cm0p-32k_classical-32k_20261204T172813Z_2dbc16eb",
+      "config": "classical@32k",
+      "role": "classical",
+      "ram_kib": 32,
+      "boot": 1,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-cm0p-32k",
+      "run": "sim_renode-cm0p-32k_classical-32k_20261204T172958Z_768d8e80",
+      "config": "classical@32k",
+      "role": "classical",
+      "ram_kib": 32,
+      "boot": 2,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-cm0p-32k",
+      "run": "sim_renode-cm0p-32k_classical-32k_20261204T173144Z_21086dc5",
+      "config": "classical@32k",
+      "role": "classical",
+      "ram_kib": 32,
+      "boot": 3,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-cm0p-32k",
+      "run": "sim_renode-cm0p-32k_sign-32k_20261204T173147Z_8fefbc42",
+      "config": "sign@32k",
+      "role": "sign",
+      "ram_kib": 32,
+      "boot": 1,
+      "outcome": "FAIL_MEMORY_runtime"
+    },
+    {
+      "device": "renode-cm0p-32k",
+      "run": "sim_renode-cm0p-32k_sign-64k_20261204T173254Z_fd45ca2d",
+      "config": "sign@64k",
+      "role": "sign",
+      "ram_kib": 64,
+      "boot": 1,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-cm0p-32k",
+      "run": "sim_renode-cm0p-32k_sign-64k_20261204T173400Z_48a79386",
+      "config": "sign@64k",
+      "role": "sign",
+      "ram_kib": 64,
+      "boot": 2,
+      "outcome": "ok"
+    },
+    {
+      "device": "renode-cm0p-32k",
+      "run": "sim_renode-cm0p-32k_sign-64k_20261204T173506Z_71d48fd6",
+      "config": "sign@64k",
+      "role": "sign",
+      "ram_kib": 64,
+      "boot": 3,
+      "outcome": "ok"
+    },
+    {
+      "device": "esp32-qemu-net",
+      "run": "sim_esp32-qemu-icount_net_20261204T173557Z_139787a3",
+      "config": "net",
+      "role": "all",
+      "ram_kib": null,
+      "boot": 1,
+      "outcome": "ok"
+    }
+  ]
+}
